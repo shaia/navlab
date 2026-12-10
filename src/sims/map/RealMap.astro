@@ -1,0 +1,71 @@
+---
+/**
+ * A real map excerpt: a mosaic of OpenTopoMap tiles around a point, with the licence's attribution shown under it.
+ * OpenTopoMap is CC-BY-SA (map data © OpenStreetMap contributors, SRTM); see .claude/sources/facts-2026-12-10.md.
+ * Use it only as an example in a lesson: exercises and questions use generated maps.
+ *
+ * Use:   <RealMap lat={31.7767} lon={35.2345} zoom={14} cols={3} rows={2} alt="…" caption="…" />
+ * The tiles load from the OpenTopoMap servers when the reader scrolls to them (lazy), a few per page.
+ */
+interface Props {
+  lat: number;
+  lon: number;
+  /** tile zoom, 12–16 */
+  zoom?: number;
+  cols?: number;
+  rows?: number;
+  /** what the excerpt shows, for a screen reader: required */
+  alt: string;
+}
+const { lat, lon, zoom = 14, cols = 3, rows = 2, alt } = Astro.props;
+// slippy-map tile numbers of the point (Web Mercator)
+const n = 2 ** zoom;
+const xf = ((lon + 180) / 360) * n;
+const latR = (lat * Math.PI) / 180;
+const yf = ((1 - Math.log(Math.tan(latR) + 1 / Math.cos(latR)) / Math.PI) / 2) * n;
+const x0 = Math.floor(xf - cols / 2 + 0.5);
+const y0 = Math.floor(yf - rows / 2 + 0.5);
+const servers = ['a', 'b', 'c'];
+const tiles = Array.from({ length: rows }, (_, j) =>
+  Array.from({ length: cols }, (_, i) => {
+    const x = x0 + i;
+    const y = y0 + j;
+    return `https://${servers[(x + y) % 3]}.tile.opentopomap.org/${zoom}/${x}/${y}.png`;
+  }),
+).flat();
+---
+
+<figure class="real-map">
+  <div class="tiles ltr-space" role="img" aria-label={alt} style={`grid-template-columns: repeat(${cols}, minmax(0, 1fr))`}>
+    {tiles.map((src) => <img src={src} alt="" loading="lazy" decoding="async" width="256" height="256" referrerpolicy="no-referrer" />)}
+  </div>
+  <figcaption class="attrib">
+    נתוני מפה: © <a href="https://www.openstreetmap.org/copyright">תורמי OpenStreetMap</a>, SRTM · עיצוב המפה: ©
+    <a href="https://opentopomap.org">OpenTopoMap</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC-BY-SA</a>)
+  </figcaption>
+</figure>
+
+<style>
+  .real-map {
+    margin: 0;
+  }
+  .tiles {
+    display: grid;
+    gap: 0;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--rule);
+    background: #f2efe6;
+  }
+  .tiles img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .attrib {
+    font-family: var(--font-ui);
+    font-size: 0.75rem;
+    color: var(--ink-3);
+    margin-top: 4px;
+  }
+</style>

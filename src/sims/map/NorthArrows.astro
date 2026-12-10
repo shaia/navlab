@@ -1,0 +1,116 @@
+---
+/**
+ * The three norths, as on the margin of a sheet: true north (a star), grid north (GN) and magnetic north (a half
+ * arrow), with the angles between them. Exaggerated: the true angles in Israel (declination about 5° east,
+ * convergence under 0.5°, .claude/sources/facts-2026-12-10.md) would be too thin to read, so the figure says so.
+ *
+ * Use:   <NorthArrows declination={5} convergence={0.3} />   (degrees; east positive)
+ */
+interface Props {
+  /** magnetic declination from true north, degrees, east positive */
+  declination?: number;
+  /** grid convergence: grid north from true north, degrees, east positive */
+  convergence?: number;
+  /** drawing exaggeration of the angles */
+  exaggerate?: number;
+}
+const { declination = 5, convergence = 0.3, exaggerate = 3 } = Astro.props;
+const W = 320;
+const H = 300;
+const ox = W / 2;
+const oy = H - 40;
+const L = 210;
+const tip = (deg: number, len = L) => {
+  const r = (deg * exaggerate * Math.PI) / 180;
+  return [ox + len * Math.sin(r), oy - len * Math.cos(r)] as const;
+};
+const [tx, ty] = tip(0);
+const [gx, gy] = tip(convergence);
+const [mx, my] = tip(declination);
+const arc = (a: number, b: number, r: number) => {
+  const [x1, y1] = tip(a, r);
+  const [x2, y2] = tip(b, r);
+  return `M${x1} ${y1} A${r} ${r} 0 0 1 ${x2} ${y2}`;
+};
+const fmt = (x: number) => (Math.round(x * 10) / 10).toString();
+---
+
+<figure class="north-arrows">
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`שלושת הצפונים: צפון אמיתי, צפון רשת סוטה ממנו ב-${fmt(convergence)} מעלות, וצפון מגנטי סוטה ממנו ב-${fmt(declination)} מעלות מזרחה. הזוויות מוגדלות פי ${exaggerate}.`}>
+    <line x1={ox} y1={oy} x2={tx} y2={ty} class="true" />
+    <path d={`M${tx} ${ty - 14} l4 9 l10 1 l-8 6 l3 10 l-9 -6 l-9 6 l3 -10 l-8 -6 l10 -1 z`} class="star" />
+    <line x1={ox} y1={oy} x2={gx} y2={gy} class="grid" />
+    <text x={gx + 10} y={gy + 8} class="lbl grid-l">GN</text>
+    <line x1={ox} y1={oy} x2={mx} y2={my} class="mag" />
+    <path d={`M${mx} ${my} l-7 20 l7 -4 z`} class="mag-head" />
+    <path d={arc(0, declination, 90)} class="arc" />
+    <text x={tip(declination / 2, 104)[0]} y={tip(declination / 2, 104)[1]} class="lbl ang">{fmt(declination)}°</text>
+    <circle cx={ox} cy={oy} r="3.5" class="o" />
+  </svg>
+  <figcaption>
+    <span><b>★ צפון אמיתי</b>: הכיוון לקוטב הצפוני הגאוגרפי.</span>
+    <span><b>GN צפון רשת</b>: הכיוון של קווי הרשת האנכיים במפה.</span>
+    <span><b>חץ חצוי, צפון מגנטי</b>: הכיוון שמחט המצפן מראה.</span>
+    <span class="note">הזוויות מוגדלות פי {exaggerate}, כדי שאפשר יהיה לראות אותן.</span>
+  </figcaption>
+</figure>
+
+<style>
+  .north-arrows {
+    margin: 0;
+  }
+  .north-arrows svg {
+    width: 100%;
+    max-width: 320px;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+    direction: ltr;
+  }
+  line {
+    stroke-width: 2.2;
+  }
+  .true {
+    stroke: var(--ink);
+  }
+  .star {
+    fill: var(--ink);
+  }
+  .grid {
+    stroke: #2a4f7a;
+  }
+  .grid-l {
+    fill: #2a4f7a;
+  }
+  .mag {
+    stroke: #c62f6b;
+  }
+  .mag-head {
+    fill: #c62f6b;
+  }
+  .arc {
+    fill: none;
+    stroke: var(--ink-3);
+    stroke-width: 1.2;
+  }
+  .o {
+    fill: var(--ink);
+  }
+  .lbl {
+    font: 700 14px var(--font-ui);
+  }
+  .ang {
+    fill: var(--ink-2);
+    text-anchor: middle;
+  }
+  figcaption {
+    display: grid;
+    gap: 2px;
+    font-family: var(--font-ui);
+    font-size: 0.9rem;
+    color: var(--ink-2);
+  }
+  .note {
+    color: var(--ink-3);
+  }
+</style>

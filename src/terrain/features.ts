@@ -347,8 +347,15 @@ export function placeFeatures(t: Terrain, o: FeatureOptions = {}): MapFeatures {
   }
   const track = ways.find((w) => w.kind === 'track');
   if (track && track.points.length > 4) {
-    const p = track.points[Math.floor(track.points.length * 0.6)];
-    points.push({ id: 'building-1', kind: 'building', at: [p[0] + 45, p[1] + 25] });
+    // beside the track, on gentle dry ground, as far along it as such ground allows
+    for (let f = 0.6; f < 0.95; f += 0.05) {
+      const p = track.points[Math.floor(track.points.length * f)];
+      const b: Pt = [p[0] + 45, p[1] + 25];
+      if (inside(b) && t.slopeAt(b[0], b[1]) < 0.15 && !wet[t.nodeAt(b[0], b[1])]) {
+        points.push({ id: 'building-1', kind: 'building', at: b });
+        break;
+      }
+    }
   }
 
   // land cover: woods on the steeper north-facing slopes, the top `woodCover` share of them; orchards on flat
