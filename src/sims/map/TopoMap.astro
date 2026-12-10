@@ -1,0 +1,8 @@
+---
+/** <Spread figure={TopoMap} figureProps={{…}}>. The API (props, tools, step keys, tasks) is in the header of TopoMap.tsx. */
+import TopoMap, { type TopoMapProps } from './TopoMap';
+import './map.css';
+type Props = TopoMapProps;
+---
+
+<TopoMap client:visible {...Astro.props} />

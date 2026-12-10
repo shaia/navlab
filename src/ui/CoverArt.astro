@@ -1,0 +1,144 @@
+---
+/**
+ * Cover illustration: a window of the course's first map (preset 'hills'), drawn at build time from the map engine
+ * as SVG: contour lines (index contours thicker), the wadis, the main road, and a navigation route with three
+ * checkpoints whose legs follow the terrain. The picture is the real map of chapter 1, not a decoration: a learner
+ * meets the same hills again in lesson 1.1.
+ */
+import { buildMap } from '~/terrain/map';
+import { PRESETS } from '~/terrain/presets';
+import { simplify } from '~/terrain/features';
+import type { Pt } from '~/terrain/geo';
+
+const m = buildMap(PRESETS.hills);
+const W = 640;
+const H = 440;
+// the window: the sheet's centre, 3 km wide
+const span = 3000;
+const cx = m.terrain.width / 2;
+const cy = m.terrain.height / 2;
+const ppm = W / span;
+const x0 = cx - span / 2;
+const y1 = cy + (H / ppm) / 2;
+const sx = (x: number) => (x - x0) * ppm;
+const sy = (y: number) => (y1 - y) * ppm;
+const inWin = (p: Pt) => sx(p[0]) > -20 && sx(p[0]) < W + 20 && sy(p[1]) > -20 && sy(p[1]) < H + 20;
+const d = (pts: Pt[]) =>
+  simplify(pts, 4 / ppm)
+    .map((p, i) => `${i ? 'L' : 'M'}${sx(p[0]).toFixed(1)} ${sy(p[1]).toFixed(1)}`)
+    .join('');
+const contours = m.contours.filter((c) => c.points.some(inWin)).map((c) => ({ index: c.index, d: d(c.points as Pt[]) }));
+const wadis = m.features.wadis.filter((w) => w.points.some(inWin)).map((w) => ({ order: w.order, d: d(w.points) }));
+const roads = m.features.ways.filter((w) => w.kind === 'road' && w.points.some(inWin)).map((w) => d(w.points));
+// the route: three checkpoints spread over the window
+const cps: Pt[] = [
+  [cx - span * 0.32, cy - span * 0.12],
+  [cx - span * 0.02, cy + span * 0.14],
+  [cx + span * 0.3, cy - span * 0.06],
+];
+const route = cps.map((p, i) => `${i ? 'L' : 'M'}${sx(p[0]).toFixed(1)} ${sy(p[1]).toFixed(1)}`).join('');
+---
+
+<svg class="cover-art" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="קטע ממפה טופוגרפית: קווי גובה חומים, ואדיות כחולים, כביש, ועליהם ציר ניווט מקווקו עם שלוש נקודות ציון">
+  <rect class="sheet-bg" x="0" y="0" width={W} height={H} rx="10" />
+  <g class="contours">
+    {contours.map((c) => <path class={c.index ? 'index' : ''} d={c.d} />)}
+  </g>
+  <g class="wadis">
+    {wadis.map((w) => <path d={w.d} style={`stroke-width:${0.8 + 0.5 * (w.order - 1)}`} />)}
+  </g>
+  <g class="roads">
+    {roads.map((r) => <path class="case" d={r} />)}
+    {roads.map((r) => <path class="fill" d={r} />)}
+  </g>
+  <path class="route" d={route} />
+  <g class="cps">
+    {cps.map((p, i) => (
+      <g style={`--i:${i}`}>
+        <circle cx={sx(p[0])} cy={sy(p[1])} r="9" />
+        <text x={sx(p[0]) + 14} y={sy(p[1]) - 12}>{i + 1}</text>
+      </g>
+    ))}
+  </g>
+  <g class="north" transform={`translate(${W - 46} 54)`}>
+    <path d="M0 -30 L9 8 L0 2 L-9 8 Z" />
+    <text y="26">צ</text>
+  </g>
+</svg>
+
+<style>
+  .cover-art {
+    width: 100%;
+    height: auto;
+    direction: ltr;
+  }
+  .sheet-bg {
+    fill: #f8f4e6;
+    stroke: var(--rule);
+  }
+  .contours path {
+    fill: none;
+    stroke: #a8653a;
+    stroke-width: 0.8;
+    stroke-linejoin: round;
+  }
+  .contours path.index {
+    stroke: #8f4f26;
+    stroke-width: 1.6;
+  }
+  .wadis path {
+    fill: none;
+    stroke: #2f78c4;
+    stroke-linecap: round;
+  }
+  .roads path {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .roads .case {
+    stroke: #222;
+    stroke-width: 5;
+  }
+  .roads .fill {
+    stroke: #e39a2e;
+    stroke-width: 3;
+  }
+  .route {
+    fill: none;
+    stroke: #c62f6b;
+    stroke-width: 3;
+    stroke-dasharray: 10 7;
+    stroke-linecap: round;
+  }
+  .cps circle {
+    fill: #f8f4e6;
+    stroke: #c62f6b;
+    stroke-width: 3;
+  }
+  .cps text,
+  .north text {
+    font: 700 18px var(--font-ui);
+    fill: #c62f6b;
+  }
+  .north path {
+    fill: #1d1d1d;
+  }
+  .north text {
+    fill: #1d1d1d;
+    text-anchor: middle;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .route {
+      animation: march 2.4s linear infinite;
+    }
+  }
+  :global(html[data-still='1']) .route {
+    animation: none;
+  }
+  @keyframes march {
+    to {
+      stroke-dashoffset: -34;
+    }
+  }
+</style>

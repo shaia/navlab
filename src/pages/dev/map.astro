@@ -1,0 +1,21 @@
+---
+/** Dev page: every map preset with its legend and tools, for visual checks (not linked from the course). */
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import TopoMap from '~/sims/map/TopoMap.astro';
+import { PRESETS } from '~/terrain/presets';
+import '~/styles/lesson.css';
+const names = Object.keys(PRESETS) as (keyof typeof PRESETS)[];
+---
+
+<BaseLayout title="מפות (פיתוח)">
+  <div class="lesson">
+    {
+      names.map((n) => (
+        <section class="sheet" data-preset={n}>
+          <h2 class="ltr">{n}</h2>
+          <TopoMap id={`dev-${n}`} preset={n} tools={['ruler', 'grid', 'azimuth']} layerChips={['contours', 'water', 'ways', 'cover', 'grid', 'names', 'hillshade']} legend={n === 'hills'} />
+        </section>
+      ))
+    }
+  </div>
+</BaseLayout>

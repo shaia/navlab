@@ -1,0 +1,191 @@
+/**
+ * The map's symbols, drawn in screen pixels. The map body (src/sims/map/draw.ts) and the legend (Legend.tsx)
+ * both draw through these functions, so the legend always shows exactly what the map shows.
+ *
+ * The map is a sheet of paper: its colours are fixed and do not follow the dark theme.
+ */
+
+export const MAP = {
+  paper: '#f8f4e6',
+  margin: '#ffffff',
+  contour: '#a8653a',
+  contourIndex: '#8f4f26',
+  water: '#2f78c4',
+  wood: 'rgba(108, 170, 92, 0.38)',
+  orchard: '#4f8f3f',
+  road: '#e39a2e',
+  roadCase: '#222222',
+  ink: '#1d1d1d',
+  grid: '#2a4f7a',
+  village: 'rgba(120, 120, 120, 0.22)',
+  label: '#1d1d1d',
+  halo: 'rgba(248, 244, 230, 0.92)',
+  overlay: '#c62f6b',
+  overlay2: '#5b3fc4',
+} as const;
+
+type Ctx = CanvasRenderingContext2D;
+
+export function strokePath(ctx: Ctx, pts: readonly (readonly [number, number])[]) {
+  ctx.beginPath();
+  pts.forEach(([x, y], i) => (i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y)));
+  ctx.stroke();
+}
+
+export type WayKind = 'road' | 'track' | 'path';
+
+/** A way along screen points. */
+export function wayStroke(ctx: Ctx, kind: WayKind, pts: readonly (readonly [number, number])[]) {
+  ctx.save();
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  if (kind === 'road') {
+    ctx.strokeStyle = MAP.roadCase;
+    ctx.lineWidth = 4;
+    strokePath(ctx, pts);
+    ctx.strokeStyle = MAP.road;
+    ctx.lineWidth = 2.4;
+    strokePath(ctx, pts);
+  } else if (kind === 'track') {
+    ctx.strokeStyle = MAP.ink;
+    ctx.lineWidth = 1.4;
+    ctx.lineCap = 'butt';
+    ctx.setLineDash([6, 3]);
+    strokePath(ctx, pts);
+  } else {
+    ctx.strokeStyle = MAP.ink;
+    ctx.lineWidth = 1.2;
+    ctx.setLineDash([1.5, 3]);
+    strokePath(ctx, pts);
+  }
+  ctx.restore();
+}
+
+export function wadiStroke(ctx: Ctx, order: number, pts: readonly (readonly [number, number])[]) {
+  ctx.save();
+  ctx.strokeStyle = MAP.water;
+  ctx.lineWidth = 0.7 + 0.45 * (order - 1);
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  strokePath(ctx, pts);
+  ctx.restore();
+}
+
+export function contourStroke(ctx: Ctx, index: boolean, pts: readonly (readonly [number, number])[]) {
+  ctx.save();
+  ctx.strokeStyle = index ? MAP.contourIndex : MAP.contour;
+  ctx.lineWidth = index ? 1.35 : 0.65;
+  ctx.lineJoin = 'round';
+  strokePath(ctx, pts);
+  ctx.restore();
+}
+
+/** Text with a paper halo, so it reads over contours. */
+export function label(ctx: Ctx, text: string, x: number, y: number, opts: { size?: number; weight?: number; color?: string; align?: CanvasTextAlign; font?: string; italic?: boolean } = {}) {
+  ctx.save();
+  const size = opts.size ?? 12;
+  ctx.font = `${opts.italic ? 'italic ' : ''}${opts.weight ?? 500} ${size}px ${opts.font ?? 'Heebo, system-ui, sans-serif'}`;
+  ctx.textAlign = opts.align ?? 'center';
+  ctx.textBaseline = 'middle';
+  ctx.direction = /[֐-׿]/.test(text) ? 'rtl' : 'ltr';
+  ctx.lineWidth = 3;
+  ctx.strokeStyle = MAP.halo;
+  ctx.lineJoin = 'round';
+  ctx.strokeText(text, x, y);
+  ctx.fillStyle = opts.color ?? MAP.label;
+  ctx.fillText(text, x, y);
+  ctx.restore();
+}
+
+export type PointKind = 'peak' | 'trig' | 'spring' | 'ruin' | 'antenna' | 'building' | 'watertower';
+
+/** A point symbol centred on (x, y). `s` scales it (1 = the map's size). */
+export function pointSymbol(ctx: Ctx, kind: PointKind, x: number, y: number, s = 1) {
+  ctx.save();
+  ctx.fillStyle = MAP.ink;
+  ctx.strokeStyle = MAP.ink;
+  ctx.lineWidth = 1.2 * s;
+  switch (kind) {
+    case 'peak':
+      ctx.beginPath();
+      ctx.arc(x, y, 1.9 * s, 0, Math.PI * 2);
+      ctx.fill();
+      break;
+    case 'trig':
+      ctx.beginPath();
+      ctx.moveTo(x, y - 6 * s);
+      ctx.lineTo(x + 5.5 * s, y + 3.5 * s);
+      ctx.lineTo(x - 5.5 * s, y + 3.5 * s);
+      ctx.closePath();
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(x, y + 0.5 * s, 1.4 * s, 0, Math.PI * 2);
+      ctx.fill();
+      break;
+    case 'spring':
+      ctx.fillStyle = MAP.water;
+      ctx.beginPath();
+      ctx.arc(x, y, 3.2 * s, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = MAP.paper;
+      ctx.lineWidth = 1 * s;
+      ctx.stroke();
+      break;
+    case 'ruin':
+      ctx.lineWidth = 1 * s;
+      ctx.setLineDash([1.6 * s, 1.6 * s]);
+      ctx.strokeRect(x - 4 * s, y - 4 * s, 8 * s, 8 * s);
+      break;
+    case 'antenna':
+      ctx.beginPath();
+      ctx.moveTo(x, y + 5 * s);
+      ctx.lineTo(x, y - 6 * s);
+      ctx.moveTo(x - 3.5 * s, y + 5 * s);
+      ctx.lineTo(x, y - 2 * s);
+      ctx.lineTo(x + 3.5 * s, y + 5 * s);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(x, y - 6 * s, 1.3 * s, 0, Math.PI * 2);
+      ctx.fill();
+      break;
+    case 'building':
+      ctx.fillRect(x - 2.6 * s, y - 2.6 * s, 5.2 * s, 5.2 * s);
+      break;
+    case 'watertower':
+      ctx.beginPath();
+      ctx.arc(x, y, 3.6 * s, 0, Math.PI * 2);
+      ctx.lineWidth = 1.1 * s;
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(x, y, 1.2 * s, 0, Math.PI * 2);
+      ctx.fill();
+      break;
+  }
+  ctx.restore();
+}
+
+/** A building footprint: a filled square of half-size `half` px, rotated. */
+export function buildingBlock(ctx: Ctx, x: number, y: number, half: number, rot: number) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(rot);
+  ctx.fillStyle = MAP.ink;
+  ctx.fillRect(-half, -half, 2 * half, 2 * half);
+  ctx.restore();
+}
+
+/** An overlay marker: a ring with a letter, in the overlay colour (not a map symbol). */
+export function marker(ctx: Ctx, x: number, y: number, text: string, color: string = MAP.overlay) {
+  ctx.save();
+  ctx.strokeStyle = color;
+  ctx.lineWidth = 2.2;
+  ctx.beginPath();
+  ctx.arc(x, y, 7, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(x, y, 1.6, 0, Math.PI * 2);
+  ctx.fillStyle = color;
+  ctx.fill();
+  ctx.restore();
+  if (text) label(ctx, text, x + 13, y - 12, { size: 14, weight: 700, color });
+}
