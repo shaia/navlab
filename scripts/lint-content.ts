@@ -118,7 +118,16 @@ const lessons: Lesson[] = walk(join(CONTENT, 'lessons'))
       fail(rel(file), 'no frontmatter');
       return null;
     }
-    const fm = parse(m[1]) as { id: string; objectives: { id: string; text: string }[]; videos?: string[]; figures?: string[]; minutes: number; order: number };
+    type Fm = { id: string; objectives: { id: string; text: string }[]; videos?: string[]; figures?: string[]; minutes: number; order: number };
+    let fm: Fm;
+    // a front matter that does not parse is a finding, not a crash: one bad lesson must not hide every other problem
+    try {
+      fm = parse(m[1]) as Fm;
+      if (!fm || !Array.isArray(fm.objectives)) throw new Error('no objectives list');
+    } catch (e) {
+      fail(rel(file), `front matter does not parse: ${(e as Error).message.split('\n')[0]}`);
+      return null;
+    }
     return {
       file: rel(file),
       id: fm.id,

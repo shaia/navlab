@@ -47,6 +47,10 @@ export const mapRef = z.object({
   routes: z.array(z.object({ points: z.array(z.tuple([z.number(), z.number()])), label: z.string().optional(), dashed: z.boolean().default(false) })).default([]),
   /** measuring tools the learner may use on this map */
   tools: z.array(z.enum(['ruler', 'grid', 'azimuth'])).default([]),
+  /** digits per axis the grid tool reports */
+  digits: z.number().int().min(3).max(6).default(4),
+  /** false: the grid tool marks a point but shows no coordinates (a gridref question must not show its answer) */
+  gridReadout: z.boolean().default(true),
   /** what the map shows, for a screen reader: required */
   alt: z.string(),
 });
@@ -305,7 +309,7 @@ export const workbookSchema = z.object({
     challenge: z.array(
       z.object({
         id: z.string().regex(/^W-\d+\.\d+-c\d$/),
-        /** 1 = hard (a past university exam, a classic textbook problem), 2 = very hard (Putnam, IMC, olympiad) */
+        /** 1 = hard (a navigation test or a published training exercise: שלח lessons, orienteering federations, army manuals), 2 = very hard (an orienteering competition problem) */
         stars: z.union([z.literal(1), z.literal(2)]),
         ...workbookItem,
         /** where the problem comes from; only a source actually opened and read is cited */

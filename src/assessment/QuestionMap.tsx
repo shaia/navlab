@@ -29,6 +29,8 @@ export default function QuestionMap({ id, map, pick, onPick }: Props) {
         markers={map.markers}
         routes={map.routes}
         tools={map.tools as Tool[]}
+        digits={map.digits}
+        gridReadout={map.gridReadout}
         alt={map.alt}
         pick={pick}
         onPick={onPick}

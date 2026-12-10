@@ -24,11 +24,11 @@ const groups = chapters
 const total = groups.reduce((s, g) => s + g.lessons.reduce((t, l) => t + l.formulas.length, 0), 0);
 ---
 
-<BaseLayout title="דף נוסחאות" description="כל הנוסחאות של הקורס, לפי פרק ושיעור">
+<BaseLayout title="כללים ונוסחאות" description="כללי האצבע והנוסחאות של הקורס, לפי פרק ושיעור">
   <div class="platform">
     <header class="sheet sheet-narrow">
-      <p class="kicker">דף נוסחאות</p>
-      <h1>כל הנוסחאות במקום אחד</h1>
+      <p class="kicker">כללים ונוסחאות</p>
+      <h1>כל הכללים והנוסחאות במקום אחד</h1>
       <p class="p-lede">
         הנוסחאות שמופיעות בשיעורים, לפי פרק ולפי שיעור, ועם קישור אל השיעור שמסביר מאיפה הן באות. הדף מתעדכן לבד כשנוספים שיעורים.
         עד עכשיו <span class="ltr">{total}</span> נוסחאות.

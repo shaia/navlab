@@ -7,7 +7,7 @@ const path = Astro.url.pathname;
 const links = [
   { page: '', label: 'תוכן העניינים' },
   { page: 'me/', label: 'המסלול שלי' },
-  { page: 'formulas/', label: 'דף נוסחאות' },
+  { page: 'formulas/', label: 'כללים ונוסחאות' },
   { page: 'glossary/', label: 'מילון' },
 ]
   .filter((l) => l.page === '' || pageExists(l.page))
@@ -16,7 +16,7 @@ const links = [
 
 <header class="site-header">
   <a class="brand" href={url('')}>
-    <span class="brand-mark" aria-hidden="true">ε</span>
+    <span class="brand-mark" aria-hidden="true">✦</span>
     <span>ניווט</span>
   </a>
   <nav aria-label="ניווט ראשי">

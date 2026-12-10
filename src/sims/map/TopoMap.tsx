@@ -19,11 +19,12 @@
  *   routes      overlay lines: { points: [[x, y], …], label?, dashed? }
  *   scale       the scale denominator the ruler reports map centimetres at. Default: the preset's (50 000).
  *   digits      digits per axis of the grid probe's reference. Default 4.
+ *   gridReadout false: the grid probe marks a point but shows no coordinates (a question that asks for them).
  *   legend      show the legend under the map. Default false.
  *   layerChips  layer names offered as toggles. Default none.
  *   tasks       task ids (below)
  *
- * STEP-SETTABLE KEYS: center, span, layers, tool, markers, routes, ruler (a list of points), probe ([x, y]),
+ * STEP-SETTABLE KEYS: center, span, layers, tool, markers, routes, scale, ruler (a list of points), probe ([x, y]),
  * azimuth ([[x, y], [x, y]]). A step never ticks a task.
  *
  * READOUTS carry data-readout = "ruler" (metres, data-metres), "ruler-cm", "grid" (data-e, data-n), "gridref",
@@ -84,6 +85,8 @@ export interface TopoMapProps {
   onPick?: (p: [number, number]) => void;
   /** accessible description; the default describes a generic sheet */
   alt?: string;
+  /** false: the grid tool marks a point without showing its coordinates (questions that ask for them) */
+  gridReadout?: boolean;
 }
 
 const TOOL_LABEL: Record<Tool, string> = { pan: 'הזזה', ruler: 'סרגל', grid: 'נ״צ', azimuth: 'אזימוט' };
@@ -121,6 +124,7 @@ export default function TopoMap(props: TopoMapProps) {
   const [ruler, setRuler] = useState<Pt[]>([]);
   const [probe, setProbe] = useState<Pt | null>(null);
   const [az, setAz] = useState<Pt[]>([]);
+  const [scaleNow, setScaleNow] = useState<number>(props.scale ?? map.scale);
   const fromStep = useRef(false);
 
   const reset = () => {
@@ -133,6 +137,7 @@ export default function TopoMap(props: TopoMapProps) {
     setRuler([]);
     setProbe(null);
     setAz([]);
+    setScaleNow(props.scale ?? map.scale);
   };
 
   useEffect(
@@ -148,6 +153,7 @@ export default function TopoMap(props: TopoMapProps) {
         setRuler(Array.isArray(st.ruler) ? (st.ruler as Pt[]) : []);
         setProbe(Array.isArray(st.probe) ? (st.probe as unknown as Pt) : null);
         setAz(Array.isArray(st.azimuth) ? (st.azimuth as Pt[]) : []);
+        setScaleNow(typeof st.scale === 'number' && st.scale > 0 ? st.scale : (props.scale ?? map.scale));
       }),
     [],
   );
@@ -318,7 +324,7 @@ export default function TopoMap(props: TopoMapProps) {
     else if (e.key === '-') zoom(1.25);
   };
 
-  const scale = props.scale ?? map.scale;
+  const scale = scaleNow;
   const rulerM = pathLength(ruler);
   const probeGrid = probe ? map.toGrid(probe) : null;
   const azDeg = az.length === 2 ? azimuth(az[0], az[1]) : null;
@@ -342,7 +348,9 @@ export default function TopoMap(props: TopoMapProps) {
       )}
       {tool === 'grid' && (
         <p>
-          {probeGrid ? (
+          {probeGrid && props.gridReadout === false ? (
+            <span>סימנתם נקודה. קראו את הקואורדינטות שלה מקווי הרשת.</span>
+          ) : probeGrid ? (
             <>
               <span>מזרח </span>
               <b data-readout="grid" data-e={Math.floor(probeGrid.e)} data-n={Math.floor(probeGrid.n)}>
@@ -420,7 +428,7 @@ export default function TopoMap(props: TopoMapProps) {
 
   const tasks: TaskDef[] = (props.tasks ?? []).filter((t) => TASKS[t]).map((t) => ({ id: t, label: TASKS[t] }));
   const live =
-    tool === 'ruler' ? `אורך המדידה ${fmtM(rulerM)}` : tool === 'grid' && probeGrid ? `נ״צ ${formatGridRef(probeGrid, props.digits ?? 4)}` : azDeg !== null ? `אזימוט ${fmtDeg(azDeg)}` : '';
+    tool === 'ruler' ? `אורך המדידה ${fmtM(rulerM)}` : tool === 'grid' && probeGrid && props.gridReadout !== false ? `נ״צ ${formatGridRef(probeGrid, props.digits ?? 4)}` : azDeg !== null ? `אזימוט ${fmtDeg(azDeg)}` : '';
 
   return (
     <div class="topomap">
