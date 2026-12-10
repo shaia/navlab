@@ -1,0 +1,8 @@
+---
+/** <Spread figure={CompassSim} figureProps={{…}}>. API is in the header of CompassSim.tsx. */
+import CompassSim, { type CompassSimProps } from './CompassSim';
+import './compass.css';
+type Props = CompassSimProps;
+---
+
+<CompassSim client:visible {...Astro.props} />

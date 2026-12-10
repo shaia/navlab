@@ -1,0 +1,48 @@
+# Terms first defined in lesson 3.1 (the compass principle).
+# Verified facts: .claude/sources/facts-2026-12-10.md §3 & Chapter 3 Addendum.
+- id: compass-needle
+  term: מחט המצפן
+  en: compass needle
+  definition: >-
+    מגנט מוארך וקל המשוחרר להסתובב על ציר דל-חיכוך, לרוב בתוך קופסית מלאה בנוזל שיכוך. כשהמצפן מוחזק אופקי ורחוק
+    מהפרעות, הקצה הצפוני שלה (לרוב צבוע אדום) מתיישר עם הרכיב האופקי של השדה המגנטי של כדור הארץ ומצביע לצפון המגנטי.
+  reject: []
+  lesson: '3.1'
+
+- id: magnetic-interference
+  term: הפרעה מגנטית
+  en: magnetic interference
+  definition: >-
+    הטיה של מחט המצפן שנגרמת משדה מגנטי זר קרוב, חזק יותר מהשדה החלש של כדור הארץ: חפצי ברזל ופלדה, מגנטים קבועים
+    (כגון רמקול של טלפון או אבזם מגנטי), כלי רכב וקווי חשמל. שומרים ממקורות כאלה מרחקי ביטחון קבועים לפני כל מדידה.
+  reject: []
+  lesson: '3.1'
+
+- id: magnetic-azimuth
+  term: אזימוט מגנטי
+  en: magnetic azimuth
+  symbol: '\theta_{\text{mag}}'
+  definition: >-
+    אזימוט שנמדד בכיוון השעון מן הצפון המגנטי (הכיוון שמחט המצפן מראה). בישראל (סטייה מגנטית של כ-5 מעלות מזרחה, 2026),
+    האזימוט המגנטי קטן ב-5 מעלות מאזימוט הרשת: $\theta_{\text{mag}}=\theta_{\text{grid}}-5^\circ$ (במעגל של $360^\circ$).
+  reject: []
+  lesson: '3.1'
+
+- id: grid-azimuth
+  term: אזימוט רשת
+  en: grid azimuth
+  symbol: '\theta_{\text{grid}}'
+  definition: >-
+    אזימוט שנמדד על גבי המפה, בכיוון השעון מן צפון הרשת (קווי הרשת האנכיים). בישראל (סטייה של כ-5 מעלות מזרחה), עוברים
+    מאזימוט מגנטי לאזימוט רשת בהוספת 5 מעלות: $\theta_{\text{grid}}=\theta_{\text{mag}}+5^\circ$ (במעגל של $360^\circ$).
+  reject: []
+  lesson: '3.1'
+
+- id: local-attraction
+  term: משיכה מקומית
+  en: local attraction
+  definition: >-
+    הטיה מקומית של מחט המצפן שנגרמת מריכוז טבעי של ברזל בקרקע או בסלעים (כגון סלעי בזלת ברמת הגולן) או מתשתיות מתכת
+    חבויות. מאתרים אותה כשמתרחקים כמה מטרים ומודדים שוב את אותו עצם רחוק: שינוי בקריאה חושף הפרעה מקומית.
+  reject: []
+  lesson: '3.1'

@@ -1,0 +1,8 @@
+---
+/** <Spread figure={FieldToolsSim} figureProps={{…}}>. API is in the header of FieldToolsSim.tsx. */
+import FieldToolsSim, { type FieldToolsSimProps } from './FieldToolsSim';
+import './compass.css';
+type Props = FieldToolsSimProps;
+---
+
+<FieldToolsSim client:visible {...Astro.props} />
