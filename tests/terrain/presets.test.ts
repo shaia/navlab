@@ -19,7 +19,7 @@ const facts = (name: keyof typeof PRESETS) => {
 };
 
 describe('the maps the questions rely on', () => {
-  for (const name of ['hills', 'hills2'] as const) {
+  for (const name of ['hills', 'hills2', 'ridges', 'desert'] as const) {
     it(`${name} is unchanged`, () => {
       expect(facts(name)).toMatchSnapshot();
     });

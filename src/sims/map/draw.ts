@@ -8,6 +8,7 @@ import type { View } from '~/sims/core/canvas';
 import { toScreen } from '~/sims/core/canvas';
 import type { GeneratedMap } from '~/terrain/map';
 import { labelSpots } from '~/terrain/contours';
+import { drainageBasins, type DrainageBasinInfo } from '~/terrain/relief';
 import type { Pt } from '~/terrain/geo';
 import { MAP, buildingBlock, contourStroke, label, pointSymbol, wadiStroke, wayStroke } from './symbols';
 
@@ -24,6 +25,7 @@ export interface Layers {
   grid: boolean;
   gridLabels: boolean;
   hillshade: boolean;
+  divides: boolean;
 }
 
 export const ALL_LAYERS: Layers = {
@@ -39,6 +41,7 @@ export const ALL_LAYERS: Layers = {
   grid: true,
   gridLabels: true,
   hillshade: false,
+  divides: false,
 };
 
 /** Grid label of a coordinate in metres: the whole kilometres (the convention is set in src/terrain/gridref.ts). */
@@ -46,6 +49,15 @@ export type GridLabel = (metres: number, axis: 'e' | 'n') => string;
 const kmLabel: GridLabel = (m) => String(Math.round(m / 1000));
 
 const rasterCache = new WeakMap<GeneratedMap, { cover: HTMLCanvasElement; shade: HTMLCanvasElement }>();
+const basinCache = new WeakMap<GeneratedMap, DrainageBasinInfo>();
+const getBasins = (m: GeneratedMap) => {
+  let hit = basinCache.get(m);
+  if (!hit) {
+    hit = drainageBasins(m.terrain);
+    basinCache.set(m, hit);
+  }
+  return hit;
+};
 
 /** Land cover and hill shading at grid resolution, as images to stretch over the map. */
 function rasters(m: GeneratedMap) {
@@ -164,7 +176,23 @@ export function drawMap(ctx: CanvasRenderingContext2D, v: View, m: GeneratedMap,
   }
 
   if (layers.contours) {
-    for (const c of m.contours) contourStroke(ctx, c.index, scr(v, c.points));
+    for (const c of m.contours) contourStroke(ctx, c.index, scr(v, c.points), !!c.depression);
+  }
+
+  if (layers.divides) {
+    const b = getBasins(m);
+    ctx.save();
+    ctx.strokeStyle = 'rgba(182, 42, 78, 0.72)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    for (const [p0, p1] of b.divides) {
+      const [sx0, sy0] = toScreen(v, p0[0], p0[1]);
+      const [sx1, sy1] = toScreen(v, p1[0], p1[1]);
+      ctx.moveTo(sx0, sy0);
+      ctx.lineTo(sx1, sy1);
+    }
+    ctx.stroke();
+    ctx.restore();
   }
 
   if (layers.water) {

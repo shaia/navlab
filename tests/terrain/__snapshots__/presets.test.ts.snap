@@ -1,5 +1,188 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
+exports[`the maps the questions rely on > desert is unchanged 1`] = `
+{
+  "points": [
+    {
+      "at": [
+        2500,
+        3325,
+      ],
+      "id": "trig",
+      "kind": "trig",
+      "name": "הר אשחר",
+      "z": 481,
+    },
+    {
+      "at": [
+        4575,
+        1475,
+      ],
+      "id": "peak-1",
+      "kind": "peak",
+      "name": "גבעת הסלעים",
+      "z": 446,
+    },
+    {
+      "at": [
+        625,
+        1975,
+      ],
+      "id": "peak-2",
+      "kind": "peak",
+      "name": undefined,
+      "z": 430,
+    },
+    {
+      "at": [
+        1625,
+        1150,
+      ],
+      "id": "peak-3",
+      "kind": "peak",
+      "name": undefined,
+      "z": 405,
+    },
+    {
+      "at": [
+        3700,
+        1500,
+      ],
+      "id": "peak-4",
+      "kind": "peak",
+      "name": undefined,
+      "z": 405,
+    },
+    {
+      "at": [
+        5125,
+        2600,
+      ],
+      "id": "peak-5",
+      "kind": "peak",
+      "name": undefined,
+      "z": 399,
+    },
+    {
+      "at": [
+        4525,
+        3450,
+      ],
+      "id": "peak-6",
+      "kind": "peak",
+      "name": undefined,
+      "z": 371,
+    },
+    {
+      "at": [
+        3625,
+        3900,
+      ],
+      "id": "peak-7",
+      "kind": "peak",
+      "name": undefined,
+      "z": 363,
+    },
+    {
+      "at": [
+        4615,
+        1505,
+      ],
+      "id": "antenna",
+      "kind": "antenna",
+      "name": undefined,
+      "z": undefined,
+    },
+    {
+      "at": [
+        3910,
+        2690,
+      ],
+      "id": "watertower-1",
+      "kind": "watertower",
+      "name": undefined,
+      "z": undefined,
+    },
+    {
+      "at": [
+        2825,
+        1175,
+      ],
+      "id": "spring-1",
+      "kind": "spring",
+      "name": "עין חרוב",
+      "z": undefined,
+    },
+    {
+      "at": [
+        700,
+        950,
+      ],
+      "id": "spring-2",
+      "kind": "spring",
+      "name": "עין הנקרה",
+      "z": undefined,
+    },
+    {
+      "at": [
+        565,
+        1935,
+      ],
+      "id": "ruin-1",
+      "kind": "ruin",
+      "name": "ח׳ סלעית",
+      "z": undefined,
+    },
+    {
+      "at": [
+        3758,
+        438,
+      ],
+      "id": "building-1",
+      "kind": "building",
+      "name": undefined,
+      "z": undefined,
+    },
+  ],
+  "range": [
+    51.8,
+    485.1,
+  ],
+  "villages": [
+    {
+      "at": [
+        3700,
+        2600,
+      ],
+      "id": "village-1",
+      "name": "רמת אשחר",
+    },
+  ],
+  "ways": [
+    {
+      "id": "road-1",
+      "kind": "road",
+      "length": 4688,
+    },
+    {
+      "id": "road-2",
+      "kind": "road",
+      "length": 3108,
+    },
+    {
+      "id": "track-2",
+      "kind": "track",
+      "length": 3757,
+    },
+    {
+      "id": "path-1",
+      "kind": "path",
+      "length": 1695,
+    },
+  ],
+}
+`;
+
 exports[`the maps the questions rely on > hills is unchanged 1`] = `
 {
   "points": [
@@ -437,6 +620,182 @@ exports[`the maps the questions rely on > hills2 is unchanged 1`] = `
       "id": "path-1",
       "kind": "path",
       "length": 4730,
+    },
+  ],
+}
+`;
+
+exports[`the maps the questions rely on > ridges is unchanged 1`] = `
+{
+  "points": [
+    {
+      "at": [
+        2900,
+        2575,
+      ],
+      "id": "trig",
+      "kind": "trig",
+      "name": "הר הנץ",
+      "z": 676,
+    },
+    {
+      "at": [
+        2600,
+        900,
+      ],
+      "id": "peak-1",
+      "kind": "peak",
+      "name": "הר אשחר",
+      "z": 644,
+    },
+    {
+      "at": [
+        3575,
+        3450,
+      ],
+      "id": "peak-2",
+      "kind": "peak",
+      "name": undefined,
+      "z": 616,
+    },
+    {
+      "at": [
+        725,
+        2000,
+      ],
+      "id": "peak-3",
+      "kind": "peak",
+      "name": undefined,
+      "z": 512,
+    },
+    {
+      "at": [
+        1450,
+        3425,
+      ],
+      "id": "peak-4",
+      "kind": "peak",
+      "name": undefined,
+      "z": 510,
+    },
+    {
+      "at": [
+        2640,
+        930,
+      ],
+      "id": "antenna",
+      "kind": "antenna",
+      "name": undefined,
+      "z": undefined,
+    },
+    {
+      "at": [
+        1010,
+        2390,
+      ],
+      "id": "watertower-1",
+      "kind": "watertower",
+      "name": undefined,
+      "z": undefined,
+    },
+    {
+      "at": [
+        4610,
+        2790,
+      ],
+      "id": "watertower-2",
+      "kind": "watertower",
+      "name": undefined,
+      "z": undefined,
+    },
+    {
+      "at": [
+        2050,
+        1425,
+      ],
+      "id": "spring-1",
+      "kind": "spring",
+      "name": "עין חרוב",
+      "z": undefined,
+    },
+    {
+      "at": [
+        2100,
+        275,
+      ],
+      "id": "spring-2",
+      "kind": "spring",
+      "name": "עין הנקרה",
+      "z": undefined,
+    },
+    {
+      "at": [
+        3515,
+        3410,
+      ],
+      "id": "ruin-1",
+      "kind": "ruin",
+      "name": "ח׳ אל-בוטם",
+      "z": undefined,
+    },
+    {
+      "at": [
+        1031,
+        2370,
+      ],
+      "id": "building-1",
+      "kind": "building",
+      "name": undefined,
+      "z": undefined,
+    },
+  ],
+  "range": [
+    315.2,
+    712.9,
+  ],
+  "villages": [
+    {
+      "at": [
+        800,
+        2300,
+      ],
+      "id": "village-1",
+      "name": "כפר שקדייה",
+    },
+    {
+      "at": [
+        4400,
+        2700,
+      ],
+      "id": "village-2",
+      "name": "רמת אשחר",
+    },
+  ],
+  "ways": [
+    {
+      "id": "road-1",
+      "kind": "road",
+      "length": 1097,
+    },
+    {
+      "id": "road-2",
+      "kind": "road",
+      "length": 6550,
+    },
+    {
+      "id": "track-1",
+      "kind": "track",
+      "length": 4673,
+    },
+    {
+      "id": "track-2",
+      "kind": "track",
+      "length": 4019,
+    },
+    {
+      "id": "path-1",
+      "kind": "path",
+      "length": 2493,
     },
   ],
 }

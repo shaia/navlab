@@ -1,0 +1,69 @@
+/* Styles for chapter 2 relief simulations (TerrainView3D and ProfileSim). */
+
+.relief-sim .sim-stage canvas {
+  background: #ede6d5;
+  touch-action: none;
+}
+
+.profile-sim {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.profile-sim .profile-split {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.profile-sim .profile-chart-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 7;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--paper);
+  direction: ltr;
+}
+
+.profile-sim .profile-chart-wrap canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.relief-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.relief-badge.ok {
+  background: rgba(25, 135, 84, 0.14);
+  color: #146c43;
+}
+
+.relief-badge.blocked {
+  background: rgba(198, 47, 107, 0.14);
+  color: #a61e4d;
+}
+
+.relief-sim .view-hint {
+  position: absolute;
+  bottom: 8px;
+  left: 10px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgba(248, 244, 230, 0.88);
+  color: #2c2620;
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  pointer-events: none;
+  direction: rtl;
+}

@@ -1,0 +1,51 @@
+# Terms first defined in lesson 2.1 (contour lines).
+# Facts: .claude/sources/facts-2026-12-10.md §1 (10 m interval, 100 m index, dashed 0 m, upright numbers) & §6 (של״ח b2).
+- id: contour-interval
+  term: רווח אנכי
+  en: contour interval
+  unit: מטר
+  definition: >-
+    הפרש הגבהים הקבוע בין שני קווי גובה סמוכים במפה (נקרא גם מרווח בין קווי גובה). במפות טופוגרפיות בקנה מידה
+    $1{:}50{,}000$ בישראל הרווח האנכי הוא $10$ מטרים.
+  reject: []
+  lesson: '2.1'
+
+- id: absolute-height
+  term: גובה מוחלט
+  en: absolute height (elevation)
+  unit: מטר
+  definition: >-
+    גובהה של נקודה ביחס לפני הים התיכון. נקודה מעל פני הים מקבלת מספר חיובי, ונקודה מתחת לפני הים מקבלת מספר שלילי עם
+    סימן מינוס. כל המספרים על קווי הגובה ובנקודות הגובה במפה הם גבהים מוחלטים.
+  reject: []
+  lesson: '2.1'
+
+- id: relative-height
+  term: גובה יחסי
+  en: relative height
+  unit: מטר
+  definition: >-
+    הפרש הגבהים בין נקודה אחת לנקודה אחרת בשטח, למשל גובהה של פסגה מעל הכפר או מעל הוואדי שלרגליה, ולא מעל פני הים.
+  reject: []
+  lesson: '2.1'
+
+- id: elevation-difference
+  term: הפרש גובה
+  en: elevation difference
+  symbol: \Delta h
+  unit: מטר
+  definition: >-
+    השינוי בגובה בין נקודת מוצא לנקודת יעד: $\Delta h = h_2 - h_1$. תוצאה חיובית מציינת עלייה, ותוצאה שלילית מציינת
+    ירידה.
+  reject: []
+  lesson: '2.1'
+
+- id: sea-level-contour
+  term: קו גובה אפס
+  en: sea-level contour (0 m contour)
+  unit: מטר
+  definition: >-
+    קו הגובה שגובהו המוחלט הוא $0$ מטרים (גובה פני הים). במפות טופוגרפיות בישראל הוא מסומן בקו חום מקווקו, ומפריד בין
+    שטחים שמעל פני הים לשטחים שמתחת לפני הים, כמו בקעת הירדן, הכנרת וים המלח.
+  reject: []
+  lesson: '2.1'

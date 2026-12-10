@@ -15,6 +15,8 @@ export interface Contour {
   index: boolean;
   points: Pt[];
   closed: boolean;
+  /** true for a closed depression contour (drawn with inward hachure ticks) */
+  depression?: boolean;
 }
 
 export function terrainContours(t: Terrain, interval: number, indexEvery = 5): Contour[] {

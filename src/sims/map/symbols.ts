@@ -71,12 +71,50 @@ export function wadiStroke(ctx: Ctx, order: number, pts: readonly (readonly [num
   ctx.restore();
 }
 
-export function contourStroke(ctx: Ctx, index: boolean, pts: readonly (readonly [number, number])[]) {
+export function contourStroke(ctx: Ctx, index: boolean, pts: readonly (readonly [number, number])[], depression = false) {
   ctx.save();
   ctx.strokeStyle = index ? MAP.contourIndex : MAP.contour;
   ctx.lineWidth = index ? 1.35 : 0.65;
   ctx.lineJoin = 'round';
   strokePath(ctx, pts);
+  if (depression && pts.length >= 6) {
+    // short hachure ticks pointing inward toward the depression centre
+    let cx = 0;
+    let cy = 0;
+    for (const [x, y] of pts) {
+      cx += x;
+      cy += y;
+    }
+    cx /= pts.length;
+    cy /= pts.length;
+    let acc = 0;
+    const step = 18;
+    ctx.lineWidth = 0.9;
+    ctx.beginPath();
+    for (let i = 1; i < pts.length; i++) {
+      const [x0, y0] = pts[i - 1];
+      const [x1, y1] = pts[i];
+      const d = Math.hypot(x1 - x0, y1 - y0);
+      acc += d;
+      if (acc < step) continue;
+      acc = 0;
+      const mx = (x0 + x1) / 2;
+      const my = (y0 + y1) / 2;
+      const tx = x1 - x0;
+      const ty = y1 - y0;
+      const len = Math.hypot(tx, ty) || 1;
+      // perpendicular pointing toward centroid
+      let nx = -ty / len;
+      let ny = tx / len;
+      if (nx * (cx - mx) + ny * (cy - my) < 0) {
+        nx = -nx;
+        ny = -ny;
+      }
+      ctx.moveTo(mx, my);
+      ctx.lineTo(mx + nx * 4.5, my + ny * 4.5);
+    }
+    ctx.stroke();
+  }
   ctx.restore();
 }
 

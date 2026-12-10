@@ -45,11 +45,12 @@ import { buildMap } from '~/terrain/map';
 import { PRESETS, isPreset, type PresetName } from '~/terrain/presets';
 import { azimuth, backAzimuth, degToMils, dist, mapCm, pathLength, type Pt } from '~/terrain/geo';
 import { formatGridRef } from '~/terrain/gridref';
+import { slopeDeg, traceFlow, type FlowTrace, type SheetEdge } from '~/terrain/relief';
 import { ALL_LAYERS, drawMap, scr, type Layers } from './draw';
 import { MAP, label, marker, strokePath } from './symbols';
 import Legend from './Legend';
 
-export type Tool = 'pan' | 'ruler' | 'grid' | 'azimuth';
+export type Tool = 'pan' | 'ruler' | 'grid' | 'azimuth' | 'height' | 'drop';
 
 export interface MarkerDef {
   id: string;
@@ -89,7 +90,8 @@ export interface TopoMapProps {
   gridReadout?: boolean;
 }
 
-const TOOL_LABEL: Record<Tool, string> = { pan: 'הזזה', ruler: 'סרגל', grid: 'נ״צ', azimuth: 'אזימוט' };
+const TOOL_LABEL: Record<Tool, string> = { pan: 'הזזה', ruler: 'סרגל', grid: 'נ״צ', azimuth: 'אזימוט', height: 'גובה', drop: 'טיפת גשם' };
+const EDGE_HE: Record<SheetEdge, string> = { north: 'צפוני', south: 'דרומי', east: 'מזרחי', west: 'מערבי' };
 const LAYER_LABEL: Partial<Record<keyof Layers, string>> = {
   contours: 'קווי גובה',
   water: 'ואדיות',
@@ -99,11 +101,14 @@ const LAYER_LABEL: Partial<Record<keyof Layers, string>> = {
   names: 'שמות',
   heights: 'גבהים',
   hillshade: 'הצללה',
+  divides: 'פרשת מים',
 };
 const TASKS: Record<string, string> = {
   'measure-road': 'מדדו בסרגל אורך של דרך מתפתלת: לפחות 3 נקודות ו-800 מטר.',
   'probe-trig': 'מצאו בכלי הנ״צ את הנקודה הטריגונומטרית.',
   'azimuth-any': 'מדדו אזימוט בין שתי נקודות שרחוקות זו מזו 300 מטר לפחות.',
+  'probe-height': 'בדקו בכלי הגובה שתי נקודות במפה שההפרש ביניהן לפחות 100 מטר.',
+  'drop-two-basins': 'הפילו טיפות גשם משני צדדים של קו פרשת מים, כך שייצאו משני קצוות שונים של הגיליון.',
 };
 
 const fmtM = (m: number) => (m >= 1000 ? `${(m / 1000).toFixed(2)} ק״מ` : `${Math.round(m)} מ׳`);
@@ -124,6 +129,8 @@ export default function TopoMap(props: TopoMapProps) {
   const [ruler, setRuler] = useState<Pt[]>([]);
   const [probe, setProbe] = useState<Pt | null>(null);
   const [az, setAz] = useState<Pt[]>([]);
+  const [heightPts, setHeightPts] = useState<Pt[]>([]);
+  const [drops, setDrops] = useState<FlowTrace[]>([]);
   const [scaleNow, setScaleNow] = useState<number>(props.scale ?? map.scale);
   const fromStep = useRef(false);
 
@@ -137,6 +144,8 @@ export default function TopoMap(props: TopoMapProps) {
     setRuler([]);
     setProbe(null);
     setAz([]);
+    setHeightPts([]);
+    setDrops([]);
     setScaleNow(props.scale ?? map.scale);
   };
 
@@ -153,6 +162,12 @@ export default function TopoMap(props: TopoMapProps) {
         setRuler(Array.isArray(st.ruler) ? (st.ruler as Pt[]) : []);
         setProbe(Array.isArray(st.probe) ? (st.probe as unknown as Pt) : null);
         setAz(Array.isArray(st.azimuth) ? (st.azimuth as Pt[]) : []);
+        setHeightPts(Array.isArray(st.heightPts) ? (st.heightPts as Pt[]) : []);
+        if (Array.isArray(st.drops)) {
+          setDrops((st.drops as Pt[]).map((p) => traceFlow(map.terrain, p)));
+        } else {
+          setDrops([]);
+        }
         setScaleNow(typeof st.scale === 'number' && st.scale > 0 ? st.scale : (props.scale ?? map.scale));
       }),
     [],
@@ -252,11 +267,39 @@ export default function TopoMap(props: TopoMapProps) {
       }
       ctx.restore();
     }
+    if (heightPts.length) {
+      heightPts.forEach((p, idx) => {
+        const [sx, sy] = toScreen(v, p[0], p[1]);
+        marker(ctx, sx, sy, `${idx === 0 ? 'א' : 'ב'} (${Math.round(map.terrain.at(p[0], p[1]))})`, idx === 0 ? MAP.overlay : MAP.overlay2);
+      });
+    }
+    if (drops.length) {
+      const dropColors = ['#0d6efd', '#b82e5c', '#198754', '#d97706'];
+      drops.forEach((tr, idx) => {
+        const col = dropColors[idx % dropColors.length];
+        const s = scr(v, tr.points);
+        ctx.save();
+        ctx.strokeStyle = col;
+        ctx.lineWidth = 3;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        strokePath(ctx, s);
+        const [sx, sy] = s[0];
+        ctx.fillStyle = col;
+        ctx.beginPath();
+        ctx.arc(sx, sy, 5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = MAP.paper;
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+        ctx.restore();
+      });
+    }
   };
 
   const viewNow = useRef<View | null>(null);
   const { canvasRef, invalidate } = useFigureCanvas(draw, { worldWidth: W, worldHeight: H, animate: false });
-  useEffect(invalidate, [center, span, layers, markers, routes, ruler, probe, az, props.pick]);
+  useEffect(invalidate, [center, span, layers, markers, routes, ruler, probe, az, heightPts, drops, props.pick]);
 
   // tasks: only the learner's own moves count
   const done = (task: string) => props.tasks?.includes(task) && markTask(`${props.id}:${task}`);
@@ -273,6 +316,16 @@ export default function TopoMap(props: TopoMapProps) {
     if (fromStep.current) return;
     if (az.length === 2 && dist(az[0], az[1]) >= 300) done('azimuth-any');
   }, [az]);
+  useEffect(() => {
+    if (fromStep.current || heightPts.length < 2) return;
+    const dz = Math.abs(map.terrain.at(heightPts[1][0], heightPts[1][1]) - map.terrain.at(heightPts[0][0], heightPts[0][1]));
+    if (dz >= 100) done('probe-height');
+  }, [heightPts]);
+  useEffect(() => {
+    if (fromStep.current || drops.length < 2) return;
+    const edges = new Set(drops.map((d) => d.exitEdge));
+    if (edges.size >= 2) done('drop-two-basins');
+  }, [drops]);
 
   // pointer: drag pans, a click uses the tool
   const drag = useRef<{ x: number; y: number; c: Pt; moved: boolean } | null>(null);
@@ -308,6 +361,8 @@ export default function TopoMap(props: TopoMapProps) {
     if (tool === 'ruler') setRuler((r) => [...r, p]);
     else if (tool === 'grid') setProbe(p);
     else if (tool === 'azimuth') setAz((a) => (a.length >= 2 ? [p] : [...a, p]));
+    else if (tool === 'height') setHeightPts((pts) => (pts.length >= 2 ? [p] : [...pts, p]));
+    else if (tool === 'drop') setDrops((ds) => [...ds.slice(-3), traceFlow(map.terrain, p)]);
     else if (props.onPick) props.onPick([Math.round(p[0]), Math.round(p[1])]);
   };
   const zoom = (f: number) => {
@@ -394,6 +449,77 @@ export default function TopoMap(props: TopoMapProps) {
           )}
         </p>
       )}
+      {tool === 'height' && (
+        <p>
+          {heightPts.length === 0 ? (
+            <span>לחצו על נקודה במפה כדי לבדוק את הגובה והשיפוע שלה, ועל נקודה שנייה להפרש הגובה.</span>
+          ) : heightPts.length === 1 ? (
+            <>
+              <span>גובה א: </span>
+              <b data-readout="height-a">
+                <bdi dir="ltr">{Math.round(map.terrain.at(heightPts[0][0], heightPts[0][1]))}</bdi> מ׳
+              </b>
+              <span> · שיפוע מקומי: </span>
+              <b>
+                <bdi dir="ltr">{Math.round(map.terrain.slopeAt(heightPts[0][0], heightPts[0][1]) * 100)}%</bdi> (
+                <bdi dir="ltr">{Math.round(slopeDeg(map.terrain.slopeAt(heightPts[0][0], heightPts[0][1]), 1))}°</bdi>)
+              </b>
+              <span> · לחצו על נקודה ב להפרש גובה.</span>
+            </>
+          ) : (
+            (() => {
+              const za = map.terrain.at(heightPts[0][0], heightPts[0][1]);
+              const zb = map.terrain.at(heightPts[1][0], heightPts[1][1]);
+              const dz = Math.round(zb - za);
+              const run = Math.round(dist(heightPts[0], heightPts[1]));
+              return (
+                <>
+                  <span>א: </span>
+                  <b>
+                    <bdi dir="ltr">{Math.round(za)}</bdi> מ׳
+                  </b>
+                  <span> · ב: </span>
+                  <b>
+                    <bdi dir="ltr">{Math.round(zb)}</bdi> מ׳
+                  </b>
+                  <span> · הפרש: </span>
+                  <b data-readout="height-diff">
+                    <bdi dir="ltr">{dz >= 0 ? `+${dz}` : `${dz}`}</bdi> מ׳
+                  </b>
+                  <span> · מרחק אופקי: </span>
+                  <b>{fmtM(run)}</b>
+                </>
+              );
+            })()
+          )}
+        </p>
+      )}
+      {tool === 'drop' && (
+        <p>
+          {drops.length > 0 ? (
+            (() => {
+              const last = drops[drops.length - 1];
+              return (
+                <>
+                  <span>הטיפה האחרונה: התחילה בגובה </span>
+                  <b>
+                    <bdi dir="ltr">{Math.round(last.startZ)}</bdi> מ׳
+                  </b>
+                  <span> · ירדה </span>
+                  <b>
+                    <bdi dir="ltr">{Math.round(last.drop)}</bdi> מ׳
+                  </b>
+                  <span> · יצאה מהקצה ה</span>
+                  <b data-readout="drop-edge">{EDGE_HE[last.exitEdge]}</b>
+                  <span>. (מוצגות עד 4 טיפות אחרונות.)</span>
+                </>
+              );
+            })()
+          ) : (
+            <span>לחצו על כל נקודה במפה כדי לראות לאן תזרום טיפת גשם שנופלת שם.</span>
+          )}
+        </p>
+      )}
     </>
   );
 
@@ -410,8 +536,8 @@ export default function TopoMap(props: TopoMapProps) {
         <button type="button" class="toggle" onClick={() => zoom(1.25)} aria-label="התרחקות">
           −
         </button>
-        {(ruler.length > 0 || az.length > 0 || probe) && (
-          <button type="button" class="toggle" onClick={() => (setRuler([]), setAz([]), setProbe(null))}>
+        {(ruler.length > 0 || az.length > 0 || probe || heightPts.length > 0 || drops.length > 0) && (
+          <button type="button" class="toggle" onClick={() => (setRuler([]), setAz([]), setProbe(null), setHeightPts([]), setDrops([]))}>
             ניקוי מדידה
           </button>
         )}

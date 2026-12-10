@@ -1,0 +1,8 @@
+---
+/** <Spread figure={ProfileSim} figureProps={{…}}>. API is in the header of ProfileSim.tsx. */
+import ProfileSim, { type ProfileSimProps } from './ProfileSim';
+import './relief.css';
+type Props = ProfileSimProps;
+---
+
+<ProfileSim client:visible {...Astro.props} />

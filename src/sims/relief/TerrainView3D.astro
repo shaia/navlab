@@ -1,0 +1,8 @@
+---
+/** <Spread figure={TerrainView3D} figureProps={{…}}>. API is in the header of TerrainView3D.tsx. */
+import TerrainView3D, { type TerrainView3DProps } from './TerrainView3D';
+import './relief.css';
+type Props = TerrainView3DProps;
+---
+
+<TerrainView3D client:visible {...Astro.props} />
