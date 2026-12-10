@@ -1,0 +1,41 @@
+# Terms first defined in lesson 4.3 (ground to map: where am I?).
+# Verified facts: .claude/sources/facts-2026-12-10.md, Chapter 4 Addendum (terrain association, TC 3-25.26 ch. 10).
+# The Hebrew names are the course's own terms (the Addendum lists "שטח למפה" as not attested in navigation sources).
+- id: ground-to-map
+  term: שטח למפה
+  en: ground to map (finding your position by terrain association)
+  definition: >-
+    מציאת המקום שבו אתם עומדים במפה מתוך מה שרואים בשטח: מכוונים את המפה, מזהים כמה עצמים בולטים בכיוונים שונים,
+    מצמצמים את האפשרויות לפי התבליט, הדרכים והקווים שבשטח ולפי מה שאינו נראה, ומאמתים את המיקום המשוער בבדיקה
+    נוספת לפני שממשיכים. זה הכיוון ההפוך של ״מפה לשטח״, שבו מוצאים בשטח עצם שמסומן במפה.
+  reject: []
+  lesson: '4.3'
+
+- id: position-elimination
+  term: צמצום אפשרויות
+  en: elimination of candidate positions
+  definition: >-
+    הדרך לקבוע מיקום בלי מדידה: כל תצפית בשטח פוסלת את כל המקומות במפה שאינם מתאימים לה. עצם בולט בכיוון מסוים
+    מצמצם לאזור, צורת התבליט (ראש גבעה, ערוץ, מדרון הפונה לכיוון מסוים) לרצועה, דרך או ערוץ שאתם עומדים בהם לקו, ועצם
+    שהמפה צופה שייראה ואינו נראה פוסל עוד מקומות. נשאר מקום אחד שמתאים לכל התצפיות.
+  reject: []
+  lesson: '4.3'
+
+- id: position-check
+  term: בדיקת מיקום
+  en: position check (independent check of an estimated position)
+  definition: >-
+    בדיקה של מיקום משוער בתצפית שלא שימשה לקביעתו: מחשבים מהמפה מה אמור להתקיים אם אתם באמת שם (אזימוט מגנטי לעצם
+    נוסף, פרט שטח שיופיע אחרי כמה עשרות מטרים, עצם שאמור להיות מוסתר), ומשווים לשטח. התאמה מחזקת את המיקום; סתירה
+    פוסלת אותו, גם אם הוא המקום שרציתם להיות בו.
+  reject: []
+  lesson: '4.3'
+
+- id: approximate-position
+  term: מיקום משוער
+  en: approximate (estimated) position
+  definition: >-
+    האזור שבו אתם כנראה נמצאים, לפני שמצאתם נקודה מדויקת: מתחילים מהנקודה הוודאית האחרונה, ומוסיפים את הכיוון שבו
+    הלכתם ואת הזמן או המרחק שעברו. זהו אזור ולא נקודה, ובתוכו מחפשים את המקום שמתאים למה שרואים.
+  reject: []
+  lesson: '4.3'

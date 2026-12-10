@@ -625,6 +625,192 @@ exports[`the maps the questions rely on > hills2 is unchanged 1`] = `
 }
 `;
 
+exports[`the maps the questions rely on > plain is unchanged 1`] = `
+{
+  "points": [
+    {
+      "at": [
+        3575,
+        1450,
+      ],
+      "id": "trig",
+      "kind": "trig",
+      "name": "גבעת השקד",
+      "z": 82,
+    },
+    {
+      "at": [
+        4275,
+        2300,
+      ],
+      "id": "peak-1",
+      "kind": "peak",
+      "name": "הר הנץ",
+      "z": 82,
+    },
+    {
+      "at": [
+        2375,
+        3325,
+      ],
+      "id": "peak-2",
+      "kind": "peak",
+      "name": undefined,
+      "z": 62,
+    },
+    {
+      "at": [
+        1150,
+        1550,
+      ],
+      "id": "peak-3",
+      "kind": "peak",
+      "name": undefined,
+      "z": 61,
+    },
+    {
+      "at": [
+        1750,
+        2325,
+      ],
+      "id": "peak-4",
+      "kind": "peak",
+      "name": undefined,
+      "z": 61,
+    },
+    {
+      "at": [
+        1325,
+        3275,
+      ],
+      "id": "peak-5",
+      "kind": "peak",
+      "name": undefined,
+      "z": 59,
+    },
+    {
+      "at": [
+        4315,
+        2330,
+      ],
+      "id": "antenna",
+      "kind": "antenna",
+      "name": undefined,
+      "z": undefined,
+    },
+    {
+      "at": [
+        2210,
+        690,
+      ],
+      "id": "watertower-1",
+      "kind": "watertower",
+      "name": undefined,
+      "z": undefined,
+    },
+    {
+      "at": [
+        1110,
+        3290,
+      ],
+      "id": "watertower-2",
+      "kind": "watertower",
+      "name": undefined,
+      "z": undefined,
+    },
+    {
+      "at": [
+        4500,
+        825,
+      ],
+      "id": "spring-1",
+      "kind": "spring",
+      "name": "עין חרוב",
+      "z": undefined,
+    },
+    {
+      "at": [
+        4800,
+        400,
+      ],
+      "id": "spring-2",
+      "kind": "spring",
+      "name": "עין הנקרה",
+      "z": undefined,
+    },
+    {
+      "at": [
+        2315,
+        3285,
+      ],
+      "id": "ruin-1",
+      "kind": "ruin",
+      "name": "ח׳ אל-בוטם",
+      "z": undefined,
+    },
+    {
+      "at": [
+        1083,
+        1073,
+      ],
+      "id": "building-1",
+      "kind": "building",
+      "name": undefined,
+      "z": undefined,
+    },
+  ],
+  "range": [
+    36.1,
+    89.8,
+  ],
+  "villages": [
+    {
+      "at": [
+        2000,
+        600,
+      ],
+      "id": "village-1",
+      "name": "עין צוקים",
+    },
+    {
+      "at": [
+        900,
+        3200,
+      ],
+      "id": "village-2",
+      "name": "מצפה סלעית",
+    },
+  ],
+  "ways": [
+    {
+      "id": "road-1",
+      "kind": "road",
+      "length": 2488,
+    },
+    {
+      "id": "road-2",
+      "kind": "road",
+      "length": 4438,
+    },
+    {
+      "id": "track-1",
+      "kind": "track",
+      "length": 3306,
+    },
+    {
+      "id": "track-2",
+      "kind": "track",
+      "length": 5125,
+    },
+    {
+      "id": "path-1",
+      "kind": "path",
+      "length": 1990,
+    },
+  ],
+}
+`;
+
 exports[`the maps the questions rely on > ridges is unchanged 1`] = `
 {
   "points": [

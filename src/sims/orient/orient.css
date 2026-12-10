@@ -1,0 +1,12 @@
+/* Styles for the chapter 4 view-from-a-point simulation. */
+
+.orient-sim .sim-stage canvas {
+  background: #e9e4d4;
+  touch-action: none;
+}
+
+.orient-bearings {
+  margin: 4px 0;
+  padding-inline-start: 1.4em;
+  font-size: 0.9rem;
+}

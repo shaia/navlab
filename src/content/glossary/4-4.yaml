@@ -1,0 +1,50 @@
+# Terms first defined in lesson 4.4 (resection, intersection and line of position).
+# Verified facts: .claude/sources/facts-2026-12-10.md §6 and the Chapter 4 Addendum (TC 3-25.26 6-17..6-21, USMC
+# 30°–150°, Ordnance Survey 120° and the triangle). The Hebrew names are the course's own terms: the Academy lists
+# חיתוך לאחור = resection as a surveying term only.
+- id: resection
+  term: חיתוך לאחור
+  en: resection
+  definition: >-
+    מציאת המיקום שלכם במפה מתוך אזימוטים שמדדתם אל שני עצמים מזוהים או אל שלושה. ממירים כל קריאה מגנטית לאזימוט רשת
+    (בישראל מוסיפים 5 מעלות), הופכים ב-180 מעלות, ומשרטטים מהעצם קו באזימוט החוזר. המיקום הוא נקודת החיתוך של הקווים.
+  reject: []
+  lesson: '4.4'
+
+- id: intersection
+  term: חיתוך קדימה
+  en: intersection
+  definition: >-
+    סימון במפה של עצם שרואים בשטח ואינו מסומן במפה (או שמקומו אינו ידוע), מתוך אזימוטים שנמדדו אליו משתי נקודות ידועות
+    או משלוש (תחנות). מכל תחנה משרטטים קו באזימוט הרשת עצמו, בלי היפוך, והעצם נמצא בנקודת החיתוך.
+  reject: []
+  lesson: '4.4'
+
+- id: line-of-position
+  term: קו מיקום
+  en: line of position (modified resection)
+  definition: >-
+    קו במפה שאתם יודעים שאתם עומדים עליו: דרך, נחל, תעלה או קו רכס. יחד עם אזימוט אחד אל עצם מזוהה הוא מספיק כדי לקבוע
+    מיקום: משרטטים מהעצם באזימוט החוזר עד שהקו פוגש את הדרך. בוחרים עצם שהקו אליו חוצה את הדרך כמעט בזווית ישרה.
+  reject: []
+  lesson: '4.4'
+
+- id: cut-angle
+  term: זווית החיתוך
+  en: angle of cut
+  symbol: '\gamma'
+  definition: >-
+    הזווית החדה שבין שני קווי אזימוט על המפה, בין 0 ל-90 מעלות. חיתוך טוב מתקבל כשהכיוונים אל שני העצמים נבדלים ב-30
+    עד 150 מעלות, והטוב ביותר קרוב ל-90 מעלות. בחיתוך צר, טעות קטנה בקריאה מזיזה את נקודת החיתוך רחוק:
+    $e\approx d\sin\varepsilon/\sin\gamma$.
+  reject: []
+  lesson: '4.4'
+
+- id: triangle-of-error
+  term: משולש הטעות
+  en: triangle of error
+  definition: >-
+    המשולש ששלושה קווי אזימוט יוצרים כשהם אינם נפגשים בנקודה אחת. משולש קטן (עשרות מטרים) נותן מיקום במרכזו ומראה
+    עד כמה אפשר לסמוך עליו. משולש גדול מעיד על טעות בזיהוי, בקריאה, בתיקון הסטייה המגנטית או בשרטוט, וצריך למדוד מחדש.
+  reject: []
+  lesson: '4.4'

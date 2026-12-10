@@ -1,0 +1,18 @@
+---
+/** Dev page: the chapter 4 view-from-a-point figure in each of its modes, for visual checks (not linked from the course). */
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import ViewFromPoint from '~/sims/orient/ViewFromPoint.astro';
+import '~/styles/lesson.css';
+---
+
+<BaseLayout title="מבט מנקודה (פיתוח)">
+  <div class="lesson">
+    <section class="sheet"><h2 class="ltr">orient</h2><ViewFromPoint id="dev-orient" mode="orient" preset="ridges" at={[2900, 2575]} heading={262} mapNorth={70} tasks={['orient-compass']} /></section>
+    <section class="sheet"><h2 class="ltr">identify</h2><ViewFromPoint id="dev-identify" mode="identify" preset="ridges" at={[2900, 2575]} heading={262} target="village-1" tasks={['map-to-field', 'dead-ground']} /></section>
+    <section class="sheet"><h2 class="ltr">whereami</h2><ViewFromPoint id="dev-where" mode="whereami" preset="ridges" at={[3500, 1000]} heading={265} tasks={['find-me']} /></section>
+    <section class="sheet"><h2 class="ltr">resection</h2><ViewFromPoint id="dev-resect" mode="resection" preset="ridges" at={[3500, 1000]} heading={339} bearings={[{ id: 'antenna', mag: 260 }, { id: 'trig', mag: 334 }]} reveal tasks={['resect-3']} /></section>
+    <section class="sheet"><h2 class="ltr">intersection</h2><ViewFromPoint id="dev-inter" mode="intersection" preset="ridges" stations={[[2900, 2575], [800, 2300]]} object={[2200, 3300]} tasks={['intersect']} /></section>
+    <section class="sheet"><h2 class="ltr">conditions</h2><ViewFromPoint id="dev-cond" mode="conditions" preset="plain" at={[2000, 1400]} heading={60} visibility={1500} tasks={['fog-night']} /></section>
+    <section class="sheet"><h2 class="ltr">night</h2><ViewFromPoint id="dev-night" mode="conditions" preset="ridges" at={[2900, 2575]} heading={85} night /></section>
+  </div>
+</BaseLayout>

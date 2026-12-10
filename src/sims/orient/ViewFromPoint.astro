@@ -1,0 +1,9 @@
+---
+/** <Spread figure={ViewFromPoint} figureProps={{…}}>. API is in the header of ViewFromPoint.tsx. */
+import ViewFromPoint, { type ViewFromPointProps } from './ViewFromPoint';
+import '../compass/compass.css';
+import './orient.css';
+type Props = ViewFromPointProps;
+---
+
+<ViewFromPoint client:visible {...Astro.props} />
