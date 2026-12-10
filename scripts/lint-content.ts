@@ -33,6 +33,11 @@ const CONTENT = join(ROOT, 'src/content');
 const fileArg = process.argv.indexOf('--file');
 const onlyFile = fileArg > 0 ? process.argv[fileArg + 1]?.replaceAll('\\', '/') : null;
 const problems: string[] = [];
+/**
+ * Gaps that wait for outside sources, listed but not failing: a lesson's <Watch> waits for a verified video, and a
+ * workbook's second challenge waits for a source that was opened and read (CLAUDE.md: never invent a source).
+ */
+const awaitingSources: string[] = [];
 const fail = (where: string, msg: string, completeness = false) => {
   if (onlyFile && (completeness || !where.startsWith(onlyFile))) return;
   problems.push(`${where}: ${msg}`);
@@ -486,7 +491,11 @@ for (const l of lessons) {
     if (joined || /[.?!:]\s+\([א-ח]\)\s/.test(line)) fail(l.file, `body line ${i + 1}: a part (א)/(ב) joins the previous paragraph; start it on its own line after a blank line`);
   });
   const blocks =[...l.body.matchAll(/<(Hook|Predict|Explore|Explain|Example|Check|Watch|Summary)\b/g)].map((m) => m[1]);
-  for (const b of TEMPLATE) if (!blocks.includes(b)) fail(l.file, `lesson template: missing <${b}>`, true);
+  for (const b of TEMPLATE) {
+    if (blocks.includes(b)) continue;
+    if (b === 'Watch') awaitingSources.push(`${l.file}: no <Watch> yet (waits for a verified video)`);
+    else fail(l.file, `lesson template: missing <${b}>`, true);
+  }
   let last = -1;
   for (const b of blocks) {
     const i = TEMPLATE.indexOf(b);
@@ -553,7 +562,8 @@ for (const { file, data } of workbooks) {
   const practice = data.practice ?? [];
   const challenge = data.challenge ?? [];
   if (practice.length !== 10) fail(file, `${practice.length} practice problems (a workbook has 10)`, true);
-  if (challenge.length !== 2) fail(file, `${challenge.length} challenge problems (a workbook has 2)`, true);
+  if (challenge.length > 2) fail(file, `${challenge.length} challenge problems (a workbook has 2)`, true);
+  else if (challenge.length < 2) awaitingSources.push(`${file}: ${challenge.length} of 2 challenge problems (waits for a sourced problem)`);
   for (const level of ['basic', 'mid', 'exam']) {
     const k = practice.filter((p) => p.level === level).length;
     if (k < 2) fail(file, `only ${k} practice problem(s) at level ${level} (aim for 3 basic, 4 mid, 3 exam)`, true);
@@ -684,6 +694,12 @@ if (unfinished.length && !onlyFile) {
   console.log(`lint-content: ${unfinished.length} lesson(s) in chapters without a summary still lack worked examples or a workbook:
 `);
   for (const u of unfinished) console.log(`  • ${u}`);
+  console.log('');
+}
+if (awaitingSources.length && !onlyFile) {
+  console.log(`lint-content: ${awaitingSources.length} gap(s) waiting for outside sources (not failures):
+`);
+  for (const p of awaitingSources) console.log(`  • ${p}`);
   console.log('');
 }
 if (problems.length) {
