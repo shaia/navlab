@@ -182,7 +182,7 @@ export function makeTerrain(input: TerrainSpec): Terrain {
   const cut = new Float32Array(h.length);
   for (let k = 0; k < cut.length; k++) cut[k] = h[k] - breached[k];
   blur(cut, nx, ny, 2);
-  let surface = new Float32Array(h.length);
+  let surface: Float32Array<ArrayBufferLike> = new Float32Array(h.length);
   for (let k = 0; k < cut.length; k++) surface[k] = h[k] - cut[k] * 1.6;
   if (erosion > 0) {
     let lo0 = Infinity;

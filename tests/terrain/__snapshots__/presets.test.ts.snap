@@ -1,0 +1,443 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`the maps the questions rely on > hills is unchanged 1`] = `
+{
+  "points": [
+    {
+      "at": [
+        5150,
+        2900,
+      ],
+      "id": "trig",
+      "kind": "trig",
+      "name": "הר כרכום",
+      "z": 663,
+    },
+    {
+      "at": [
+        5350,
+        1550,
+      ],
+      "id": "peak-1",
+      "kind": "peak",
+      "name": "ראש הצוק",
+      "z": 624,
+    },
+    {
+      "at": [
+        3450,
+        4025,
+      ],
+      "id": "peak-2",
+      "kind": "peak",
+      "name": undefined,
+      "z": 591,
+    },
+    {
+      "at": [
+        4700,
+        3450,
+      ],
+      "id": "peak-3",
+      "kind": "peak",
+      "name": undefined,
+      "z": 589,
+    },
+    {
+      "at": [
+        2325,
+        1675,
+      ],
+      "id": "peak-4",
+      "kind": "peak",
+      "name": undefined,
+      "z": 579,
+    },
+    {
+      "at": [
+        1075,
+        1475,
+      ],
+      "id": "peak-5",
+      "kind": "peak",
+      "name": undefined,
+      "z": 563,
+    },
+    {
+      "at": [
+        3200,
+        475,
+      ],
+      "id": "peak-6",
+      "kind": "peak",
+      "name": undefined,
+      "z": 521,
+    },
+    {
+      "at": [
+        2550,
+        2800,
+      ],
+      "id": "peak-7",
+      "kind": "peak",
+      "name": undefined,
+      "z": 507,
+    },
+    {
+      "at": [
+        1750,
+        3475,
+      ],
+      "id": "peak-8",
+      "kind": "peak",
+      "name": undefined,
+      "z": 481,
+    },
+    {
+      "at": [
+        3725,
+        1550,
+      ],
+      "id": "peak-9",
+      "kind": "peak",
+      "name": undefined,
+      "z": 445,
+    },
+    {
+      "at": [
+        5390,
+        1580,
+      ],
+      "id": "antenna",
+      "kind": "antenna",
+      "name": undefined,
+      "z": undefined,
+    },
+    {
+      "at": [
+        2410,
+        790,
+      ],
+      "id": "watertower-1",
+      "kind": "watertower",
+      "name": undefined,
+      "z": undefined,
+    },
+    {
+      "at": [
+        1810,
+        3190,
+      ],
+      "id": "watertower-2",
+      "kind": "watertower",
+      "name": undefined,
+      "z": undefined,
+    },
+    {
+      "at": [
+        4950,
+        2125,
+      ],
+      "id": "spring-1",
+      "kind": "spring",
+      "name": "עין חרוב",
+      "z": undefined,
+    },
+    {
+      "at": [
+        4100,
+        400,
+      ],
+      "id": "spring-2",
+      "kind": "spring",
+      "name": "עין הנקרה",
+      "z": undefined,
+    },
+    {
+      "at": [
+        3390,
+        3985,
+      ],
+      "id": "ruin-1",
+      "kind": "ruin",
+      "name": "ח׳ אל-בוטם",
+      "z": undefined,
+    },
+    {
+      "at": [
+        3164,
+        1328,
+      ],
+      "id": "building-1",
+      "kind": "building",
+      "name": undefined,
+      "z": undefined,
+    },
+  ],
+  "range": [
+    291.5,
+    663,
+  ],
+  "villages": [
+    {
+      "at": [
+        2200,
+        700,
+      ],
+      "id": "village-1",
+      "name": "כפר שקדייה",
+    },
+    {
+      "at": [
+        1600,
+        3100,
+      ],
+      "id": "village-2",
+      "name": "גבעת קורנית",
+    },
+  ],
+  "ways": [
+    {
+      "id": "road-1",
+      "kind": "road",
+      "length": 2694,
+    },
+    {
+      "id": "road-2",
+      "kind": "road",
+      "length": 4578,
+    },
+    {
+      "id": "track-1",
+      "kind": "track",
+      "length": 3935,
+    },
+    {
+      "id": "track-2",
+      "kind": "track",
+      "length": 5181,
+    },
+    {
+      "id": "path-1",
+      "kind": "path",
+      "length": 4573,
+    },
+  ],
+}
+`;
+
+exports[`the maps the questions rely on > hills2 is unchanged 1`] = `
+{
+  "points": [
+    {
+      "at": [
+        3975,
+        550,
+      ],
+      "id": "trig",
+      "kind": "trig",
+      "name": "הר אשחר",
+      "z": 639,
+    },
+    {
+      "at": [
+        5550,
+        2150,
+      ],
+      "id": "peak-1",
+      "kind": "peak",
+      "name": "גבעת הסלעים",
+      "z": 563,
+    },
+    {
+      "at": [
+        3425,
+        3225,
+      ],
+      "id": "peak-2",
+      "kind": "peak",
+      "name": undefined,
+      "z": 557,
+    },
+    {
+      "at": [
+        2750,
+        2850,
+      ],
+      "id": "peak-3",
+      "kind": "peak",
+      "name": undefined,
+      "z": 555,
+    },
+    {
+      "at": [
+        4075,
+        3150,
+      ],
+      "id": "peak-4",
+      "kind": "peak",
+      "name": undefined,
+      "z": 550,
+    },
+    {
+      "at": [
+        1325,
+        2725,
+      ],
+      "id": "peak-5",
+      "kind": "peak",
+      "name": undefined,
+      "z": 533,
+    },
+    {
+      "at": [
+        1175,
+        875,
+      ],
+      "id": "peak-6",
+      "kind": "peak",
+      "name": undefined,
+      "z": 521,
+    },
+    {
+      "at": [
+        5325,
+        875,
+      ],
+      "id": "peak-7",
+      "kind": "peak",
+      "name": undefined,
+      "z": 506,
+    },
+    {
+      "at": [
+        2575,
+        1700,
+      ],
+      "id": "peak-8",
+      "kind": "peak",
+      "name": undefined,
+      "z": 411,
+    },
+    {
+      "at": [
+        5590,
+        2180,
+      ],
+      "id": "antenna",
+      "kind": "antenna",
+      "name": undefined,
+      "z": undefined,
+    },
+    {
+      "at": [
+        810,
+        2990,
+      ],
+      "id": "watertower-1",
+      "kind": "watertower",
+      "name": undefined,
+      "z": undefined,
+    },
+    {
+      "at": [
+        1310,
+        690,
+      ],
+      "id": "watertower-2",
+      "kind": "watertower",
+      "name": undefined,
+      "z": undefined,
+    },
+    {
+      "at": [
+        2675,
+        3575,
+      ],
+      "id": "spring-1",
+      "kind": "spring",
+      "name": "עין חרוב",
+      "z": undefined,
+    },
+    {
+      "at": [
+        3150,
+        4250,
+      ],
+      "id": "spring-2",
+      "kind": "spring",
+      "name": "עין הנקרה",
+      "z": undefined,
+    },
+    {
+      "at": [
+        3365,
+        3185,
+      ],
+      "id": "ruin-1",
+      "kind": "ruin",
+      "name": "ח׳ אום רתם",
+      "z": undefined,
+    },
+    {
+      "at": [
+        1264,
+        1831,
+      ],
+      "id": "building-1",
+      "kind": "building",
+      "name": undefined,
+      "z": undefined,
+    },
+  ],
+  "range": [
+    299.2,
+    639,
+  ],
+  "villages": [
+    {
+      "at": [
+        600,
+        2900,
+      ],
+      "id": "village-1",
+      "name": "גבעת קורנית",
+    },
+    {
+      "at": [
+        1100,
+        600,
+      ],
+      "id": "village-2",
+      "name": "גבעת אלונים",
+    },
+  ],
+  "ways": [
+    {
+      "id": "road-1",
+      "kind": "road",
+      "length": 867,
+    },
+    {
+      "id": "road-2",
+      "kind": "road",
+      "length": 6849,
+    },
+    {
+      "id": "track-1",
+      "kind": "track",
+      "length": 2917,
+    },
+    {
+      "id": "track-2",
+      "kind": "track",
+      "length": 1182,
+    },
+    {
+      "id": "path-1",
+      "kind": "path",
+      "length": 4730,
+    },
+  ],
+}
+`;
