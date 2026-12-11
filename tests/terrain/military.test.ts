@@ -316,4 +316,42 @@ describe('chapter 9 scenes', () => {
       [4, '2348/5611', 201, 3573, 3080, '21:27', false],
     ]);
   });
+
+  it('lessons 9.2 and 9.3: the night plan trig → village-1 → (3125, 1790) → spring-1 at the course night factor 1.6, from 20:00', () => {
+    const plan = { points: [at('trig'), at('village-1'), [3125, 1790] as Pt, at('spring-1')] };
+    const eta = (controls: number[]) => pointTable(desert, plan, { start: '20:00', factor: 1.6, controls, breaksMin: 10 }).map((r) => r.eta);
+    expect(eta([3])).toEqual(['20:00', '20:30', '21:07', '21:36']);
+    expect(eta([2, 3])).toEqual(['20:00', '20:30', '21:17', '21:46']);
+    // the IDF cut-off for its 3080 m at night, with one or two 10-minute halts; heavier load; by day
+    const cut = (o: { night?: boolean; heavy?: boolean; breaksMin: number }) =>
+      cutoff({ lengthM: 3080, night: o.night ?? true, heavy: o.heavy ?? false, start: '20:00', breaksMin: o.breaksMin }).cutoff;
+    expect([cut({ breaksMin: 10 }), cut({ breaksMin: 20 }), cut({ breaksMin: 20, heavy: true }), cut({ breaksMin: 20, night: false })]).toEqual(['21:24', '21:34', '21:52', '21:06']);
+    expect(routeClear(desert, plan)).toBe(true);
+    // a clear route can still pass close to a hazard: leg 2 passes 29 m from the minefield; along track-2, 179 m
+    const mf = trainingAreas(desert).find((a) => a.kind === 'minefield')!;
+    const leg2 = (p: { points: Pt[]; follow?: (string | null)[] }) => pathPolygonDistance(routeFacts(desert, p).legs[0].path, mf.polygon).d;
+    expect(Math.round(leg2({ points: [at('village-1'), [3125, 1790]] }))).toBe(29);
+    expect(Math.round(leg2({ points: [at('village-1'), [3125, 1790]], follow: ['track-2'] }))).toBe(179);
+    expect(safetyCutoff([{ lengthM: 3080 }, { lengthM: 3650 }, { lengthM: 4240 }], { night: true, heavy: false, start: '20:00', breaksMin: 10 }).safety).toBe('22:52');
+  });
+
+  it('exam scenes (ridges): a night route past two controls against its cut-off; רמת אשחר → עין הנקרה through שטח אש א׳ and its clear detour', () => {
+    const R = (id: string): Pt => landmarkById(ridges, id)!.at;
+    // exam 1: village-1 along path-1 to trig, then village-2 and ruin-1; Naismith × 1.6 from 19:30 with 10-minute halts
+    const p1 = { points: [R('village-1'), R('trig'), R('village-2'), R('ruin-1')], follow: ['path-1', null, null] };
+    const rows = pointTable(ridges, p1, { start: '19:30', factor: 1.6, controls: [2, 3], breaksMin: 10 });
+    expect(rows.map((r) => r.eta)).toEqual(['19:30', '21:03', '21:45', '22:39']);
+    expect(Math.round(routeFacts(ridges, p1).length)).toBe(5158);
+    expect(routeClear(ridges, p1)).toBe(true);
+    expect(cutoff({ lengthM: 5158, night: true, heavy: false, start: '19:30', breaksMin: 20 }).cutoff).toBe('21:54');
+    // exam 2: the straight leg is inside fz-a from 2114 to 2382 m; along track-2 via (2625, 1163) it is clear, 3707 m, 64.5 min
+    const straight = { points: [R('village-2'), R('spring-2')] };
+    const c = routeConflicts(ridges, straight);
+    expect([Math.round(c.legs[0].spans[0].from), Math.round(c.legs[0].spans[0].to)]).toEqual([2114, 2382]);
+    const detour = { points: [R('village-2'), [2625, 1163] as Pt, R('spring-2')], follow: ['track-2', null] };
+    expect(routeClear(ridges, detour)).toBe(true);
+    const fd = routeFacts(ridges, detour);
+    expect([Math.round(fd.length), Math.round(fd.minutes * 10) / 10]).toEqual([3707, 64.5]);
+    expect(Math.round(routeFacts(ridges, straight).minutes * 10) / 10).toBe(69.1);
+  });
 });
