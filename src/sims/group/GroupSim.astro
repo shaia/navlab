@@ -1,0 +1,9 @@
+---
+/** <Spread figure={GroupSim} figureProps={{…}}>. The API (props, step keys, readouts, tasks) is in the header of GroupSim.tsx. */
+import GroupSim, { type GroupSimProps } from './GroupSim';
+import '../compass/compass.css';
+import './group.css';
+type Props = GroupSimProps;
+---
+
+<GroupSim client:visible {...Astro.props} />

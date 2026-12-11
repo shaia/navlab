@@ -1,0 +1,9 @@
+---
+/** <Spread figure={PhoneSim} figureProps={{…}}>. The API (props, step keys, readouts, tasks) is in the header of PhoneSim.tsx. */
+import PhoneSim, { type PhoneSimProps } from './PhoneSim';
+import '../compass/compass.css';
+import './phone.css';
+type Props = PhoneSimProps;
+---
+
+<PhoneSim client:visible {...Astro.props} />

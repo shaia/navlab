@@ -1,0 +1,76 @@
+/* Styles for the lesson 10.2 phone figure: the canvas is the phone; panels follow the page theme. */
+
+.phone-sim .sim-stage canvas {
+  background: #e9e4d4;
+  touch-action: none;
+}
+
+.phone-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+}
+.phone-panel p {
+  margin: 0;
+}
+.phone-panel .group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.phone-panel .toggle:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.phone-note {
+  padding: 6px 10px;
+  border-inline-start: 3px solid var(--ink-3);
+  background: var(--paper);
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+}
+.phone-msg {
+  padding: 8px 12px;
+  border: 1px solid var(--rule);
+  border-inline-start: 4px solid var(--accent);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+}
+.phone-hint {
+  font-size: 0.8rem;
+  color: var(--ink-2);
+}
+.phone-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 10px;
+}
+.phone-field {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.phone-field-label {
+  font-size: 0.85rem;
+  color: var(--ink-2);
+}
+.phone-field input {
+  width: 100%;
+  min-height: 34px;
+  padding: 4px 8px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 0.95rem;
+  box-sizing: border-box;
+}
+.phone-field input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}

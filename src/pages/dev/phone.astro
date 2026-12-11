@@ -1,0 +1,20 @@
+---
+/** Dev page: the lesson 10.2 phone figure in each of its modes, for visual checks (not linked from the course). */
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import PhoneSim from '~/sims/phone/PhoneSim.astro';
+import '~/styles/lesson.css';
+
+const route = { points: ['village-1', 'trig'] };
+const loop = { points: ['village-1', 'peak-9', 'spring-1', 'trig'] };
+---
+
+<BaseLayout title="הטלפון בטיול (פיתוח)">
+  <div class="lesson">
+    <section class="sheet"><h2 class="ltr">offline: village-1 to trig, download an area</h2><PhoneSim id="dev-offline" mode="offline" route={route} tasks={['offline-ready']} /></section>
+    <section class="sheet"><h2 class="ltr">offline, coverage shown, a download that misses the west end</h2><PhoneSim id="dev-offline2" mode="offline" route={route} showCoverage rect={[2250, 500, 5400, 3100]} tasks={['offline-ready']} /></section>
+    <section class="sheet"><h2 class="ltr">battery: no default drain (the reader enters their own)</h2><PhoneSim id="dev-battery" mode="battery" route={loop} tasks={['battery-plan']} /></section>
+    <section class="sheet"><h2 class="ltr">battery: illustrative inputs 20 %/h, reserve 20, bank 50</h2><PhoneSim id="dev-battery2" mode="battery" route={loop} battery={{ drainPctPerHour: 20, reservePct: 20, bankPct: 50 }} /></section>
+    <section class="sheet"><h2 class="ltr">share: tap the map to find a place with coverage</h2><PhoneSim id="dev-share" mode="share" tasks={['share-in-coverage']} startMin={600} center={[3600, 1900]} span={6000} /></section>
+    <section class="sheet"><h2 class="ltr">share along a route; GPS in a canyon (3 satellites: no fix)</h2><PhoneSim id="dev-share2" mode="share" route={route} env="canyon" satellites={3} /></section>
+  </div>
+</BaseLayout>

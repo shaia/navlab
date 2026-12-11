@@ -1,0 +1,82 @@
+/* Styles for the lesson 10.4 group figure: the canvas is the map; panels follow the page theme. */
+
+.group-sim .sim-stage canvas {
+  background: #e9e4d4;
+  touch-action: none;
+}
+
+.group-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+}
+.group-panel p {
+  margin: 0;
+}
+.group-panel .group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.group-panel .toggle:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.group-note {
+  padding: 6px 10px;
+  border-inline-start: 3px solid var(--ink-3);
+  background: var(--paper);
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+}
+.group-msg {
+  padding: 8px 12px;
+  border: 1px solid var(--rule);
+  border-inline-start: 4px solid var(--accent);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+}
+.group-legend {
+  font-size: 0.8rem;
+  color: var(--ink-2);
+}
+.group-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 12px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+  min-width: 0;
+}
+.group-steps-title {
+  font-weight: 600;
+}
+.group-steps ol {
+  margin: 0;
+  padding-inline-start: 1.4em;
+}
+.group-steps li {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 3px 0;
+}
+.group-step-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.group-step-btns {
+  display: inline-flex;
+  gap: 4px;
+  flex: none;
+}
+.group-lesson-order {
+  font-size: 0.9rem;
+  color: var(--ink-2);
+}

@@ -1,0 +1,21 @@
+---
+/** Dev page: the lesson 10.4 group figure in its scenes, for visual checks (not linked from the course). */
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import GroupSim from '~/sims/group/GroupSim.astro';
+import '~/styles/lesson.css';
+
+const route = { points: ['village-1', 'trig'], follow: ['path-1'] };
+const even = [1, 1, 1, 1, 1, 1, 1, 1];
+const fast = [1.2, 1, 1, 1, 1, 1, 1, 0.8];
+// placeholders: the lesson passes the real steps; these only exercise the ordering panel
+const steps = ['(צעד א׳ של השיעור)', '(צעד ב׳ של השיעור)', '(צעד ג׳ של השיעור)', '(צעד ד׳ של השיעור)'];
+---
+
+<BaseLayout title="הובלת קבוצה (פיתוח)">
+  <div class="lesson">
+    <section class="sheet"><h2 class="ltr">free: leader fast (1.2), the last 0.8; toggles to try</h2><GroupSim id="dev-group" route={route} speeds={fast} tasks={['no-gaps']} /></section>
+    <section class="sheet"><h2 class="ltr">straggler: one walker at half pace, no waiting, no sweep</h2><GroupSim id="dev-straggler" route={route} scene="straggler" speeds={even} steps={steps} tasks={['count-found', 'procedure-order', 'no-gaps']} /></section>
+    <section class="sheet"><h2 class="ltr">waiting at junctions with a sweep (revealed)</h2><GroupSim id="dev-wait" route={route} speeds={fast} waitAtJunctions sweep reveal /></section>
+    <section class="sheet"><h2 class="ltr">seeded speeds, default route (the longest footpath), hills2</h2><GroupSim id="dev-seed" preset="hills2" seed={3} /></section>
+  </div>
+</BaseLayout>
