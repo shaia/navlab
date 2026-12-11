@@ -153,7 +153,7 @@ if (cmd === "coverage") {
   const p = batteryPlan(input);
   console.log(`input ${JSON.stringify(input)}  (the numbers are inputs, not facts about a phone)`);
   console.log(`budget ${r1(p.budgetPct)} %, used ${r1(p.usedPct)} % over ${r1(input.hours)} h (average ${r1(p.averageDrain)} %/h)`);
-  console.log(`end ${r1(p.endPct)} %, margin over the reserve ${r1(p.marginPct)} %: ${p.stays ? "STAYS at or above the reserve" : "FALLS below the reserve"}; hours available ${Number.isFinite(p.hoursAvailable) ? r1(p.hoursAvailable) : "unlimited"}`);
+  console.log(`end ${r1(p.endPct)} %, margin over the reserve ${r1(p.marginPct)} %: ${p.stays ? "STAYS at or above the reserve" : "FALLS below the reserve"}; hours available ${Number.isFinite(p.hoursAvailable) ? r1(p.hoursAvailable) : "unlimited"}${p.diesAfterHours !== null ? `; THE PHONE DIES after ${r1(p.diesAfterHours)} h` : ""}`);
 } else if (cmd === "track") {
   const plan = route();
   const f = routeFacts(m, plan);

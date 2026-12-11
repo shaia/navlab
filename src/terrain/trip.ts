@@ -191,7 +191,7 @@ export function waterBySource(o: { walkMin: number; region: Region; day: DayType
     },
   ];
   const best = sources.reduce((a, s) => (s.litres > a.litres ? s : a));
-  return { sources, suggested: Math.ceil(best.litres / WATER_ROUND_L - 1e-9) * WATER_ROUND_L, basis: best.id, moeDay };
+  return { sources, suggested: Number((Math.ceil(best.litres / WATER_ROUND_L - 1e-9) * WATER_ROUND_L).toFixed(6)), basis: best.id, moeDay };
 }
 
 // ---------------------------------------------------------------------------------------------------------------

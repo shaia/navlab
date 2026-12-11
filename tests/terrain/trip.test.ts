@@ -126,3 +126,16 @@ describe('the route note', () => {
     expect(routeNote(desert, { ...base, hikers: 0 }).text).toContain('(מספר משתתפים)');
   });
 });
+
+describe('lesson 10.3 scene (hills, village-1 along trail-1 to trig and back)', () => {
+  it('158.4 min by Naismith; × 1.25 with 45 min of breaks from 12:00 it ends at 16:03 against a 16:34 sunset; water 3.3 L north', () => {
+    const hills = buildMap(PRESETS.hills);
+    const H = (id: string) => landmarkById(hills, id)!.at;
+    const c = routeTrailCheck(hills, { points: [H('village-1'), H('trig'), H('village-1')], follow: ['trail-1', 'trail-1'] }, 1);
+    expect(Math.round(c.length)).toBe(9196);
+    expect(Math.round(c.minutes * 10) / 10).toBe(158.4);
+    const t = tripTimes({ start: '12:00', sunset: '16:34', walkMin: c.minutes * 1.25, breaksMin: 45 });
+    expect([t.finish, t.moe!.ok, t.inpa!.ok, t.moe!.latest]).toEqual(['16:03', false, true, '15:34']);
+    expect(waterBySource({ walkMin: c.minutes * 1.25, region: 'north', day: 'normal', heat: 'none' }).suggested).toBe(3.3);
+  });
+});

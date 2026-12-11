@@ -785,7 +785,9 @@ export default function PhoneSim(props: PhoneSimProps) {
               </b>
               <span> · בסוף ({plan.highHours + plan.lowHours} ש׳): </span>
               <b data-readout="battery-end" data-pct={Math.round(plan.endPct * 10) / 10} data-stays={plan.stays ? 'yes' : 'no'}>
-                {Math.round(plan.endPct * 10) / 10}% — {plan.stays ? 'נשארת מעל הרזרבה' : 'יורדת מתחת לרזרבה'} ({batInput.reservePct}%)
+                {plan.diesAfterHours !== null
+                  ? `0% — הטלפון כבה אחרי כ-${Math.round(plan.diesAfterHours * 10) / 10} שעות, לפני סוף הטיול`
+                  : `${Math.round(plan.endPct * 10) / 10}% — ${plan.stays ? 'נשארת מעל הרזרבה' : 'יורדת מתחת לרזרבה'} (${batInput.reservePct}%)`}
               </b>
               <span> · שעות עד הרזרבה: </span>
               <b data-readout="battery-hours" data-hours={Number.isFinite(plan.hoursAvailable) ? Math.round(plan.hoursAvailable * 10) / 10 : 'inf'}>

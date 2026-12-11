@@ -216,3 +216,12 @@ describe("timeline", () => {
     expect(routeTimeline(hills, { points: [at("trig")] })).toBeNull();
   });
 });
+
+describe('a plan that runs out (lesson 10.2)', () => {
+  it('60 % at 15 %/h for 5 h: the phone dies after 4 h; a plan that lasts has no death time', () => {
+    const p = batteryPlan({ startPct: 60, drainPctPerHour: 15, hours: 5, reservePct: 20 });
+    expect(p.endPct).toBeLessThan(0);
+    expect(p.diesAfterHours).toBeCloseTo(4, 9);
+    expect(batteryPlan({ startPct: 100, drainPctPerHour: 10, hours: 5, reservePct: 20 }).diesAfterHours).toBeNull();
+  });
+});

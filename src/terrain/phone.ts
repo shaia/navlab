@@ -303,6 +303,8 @@ export interface BatteryPlan {
   stays: boolean;
   /** hours until the charge reaches the reserve at the average drain (Infinity at no drain) */
   hoursAvailable: number;
+  /** when the charge runs out before the end: after how many hours at the average drain; null when it lasts */
+  diesAfterHours: number | null;
 }
 
 /** What is wrong with a battery input, in words for a form, or null. */
@@ -345,6 +347,7 @@ export function batteryPlan(i: BatteryInput): BatteryPlan {
     marginPct: end - i.reservePct,
     stays: end >= i.reservePct,
     hoursAvailable: avg > 0 ? Math.max(0, (budget - i.reservePct) / avg) : Infinity,
+    diesAfterHours: end < 0 && avg > 0 ? budget / avg : null,
   };
 }
 
