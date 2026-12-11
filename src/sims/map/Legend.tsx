@@ -4,7 +4,7 @@
  */
 
 import { useEffect, useRef } from 'preact/hooks';
-import { MAP, contourStroke, pointSymbol, wadiStroke, wayStroke, buildingBlock, firingZoneSymbol, minefieldSymbol, targetAreaSymbol, type PointKind, type WayKind } from './symbols';
+import { MAP, contourStroke, pointSymbol, wadiStroke, wayStroke, buildingBlock, firingZoneSymbol, minefieldSymbol, reserveSymbol, targetAreaSymbol, trailNumber, trailStroke, type PointKind, type WayKind } from './symbols';
 
 type Swatch =
   | { kind: 'way'; way: WayKind }
@@ -17,7 +17,9 @@ type Swatch =
   | { kind: 'grid' }
   | { kind: 'fire' }
   | { kind: 'target' }
-  | { kind: 'mines' };
+  | { kind: 'mines' }
+  | { kind: 'trail' }
+  | { kind: 'reserve' };
 
 export const LEGEND: { id: string; label: string; swatch: Swatch }[] = [
   { id: 'road', label: 'כביש', swatch: { kind: 'way', way: 'road' } },
@@ -44,6 +46,12 @@ export const AREA_LEGEND: { id: string; label: string; swatch: Swatch }[] = [
   { id: 'fire-zone', label: 'שטח אש (גבול אדום וקווים אלכסוניים)', swatch: { kind: 'fire' } },
   { id: 'target-area', label: 'אזור מטרות (בקו מקווקו: 200 מ׳ סביבו)', swatch: { kind: 'target' } },
   { id: 'minefield', label: 'שדה מוקשים (גדר וסימני אזהרה)', swatch: { kind: 'mines' } },
+];
+
+/** The marked-trail entries (the course's own style): listed after the others only when the map shows the `trails` layer (`<Legend trails />`). */
+export const TRAIL_LEGEND: { id: string; label: string; swatch: Swatch }[] = [
+  { id: 'trail', label: 'שביל מסומן (בצבע השביל, עם המספר שלו)', swatch: { kind: 'trail' } },
+  { id: 'reserve', label: 'שמורת טבע (קו ירוק מקווקו)', swatch: { kind: 'reserve' } },
 ];
 
 function drawSwatch(ctx: CanvasRenderingContext2D, s: Swatch, w: number, h: number) {
@@ -95,6 +103,13 @@ function drawSwatch(ctx: CanvasRenderingContext2D, s: Swatch, w: number, h: numb
     case 'mines':
       minefieldSymbol(ctx, [[7, 4], [w - 7, 4], [w - 7, h - 4], [7, h - 4]]);
       break;
+    case 'trail':
+      trailStroke(ctx, 'red', line);
+      trailNumber(ctx, 'red', '1', w / 2, h / 2 - 3);
+      break;
+    case 'reserve':
+      reserveSymbol(ctx, [[5, 4], [w - 5, 4], [w - 5, h - 4], [5, h - 4]]);
+      break;
     case 'grid':
       ctx.strokeStyle = MAP.grid;
       ctx.lineWidth = 0.8;
@@ -126,9 +141,9 @@ function SwatchCanvas({ s }: { s: Swatch }) {
   return <canvas ref={ref} class="legend-swatch" width={44} height={22} aria-hidden="true" />;
 }
 
-export default function Legend({ only, areas }: { only?: string[]; areas?: boolean }) {
+export default function Legend({ only, areas, trails }: { only?: string[]; areas?: boolean; trails?: boolean }) {
   const base = only ? LEGEND.filter((l) => only.includes(l.id)) : LEGEND;
-  const items = areas ? [...base, ...AREA_LEGEND] : base;
+  const items = [...base, ...(areas ? AREA_LEGEND : []), ...(trails ? TRAIL_LEGEND : [])];
   return (
     <section class="map-legend" aria-label="מקרא">
       <h4>מקרא</h4>

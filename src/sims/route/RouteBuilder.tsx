@@ -63,9 +63,41 @@
  * Tasks added: clear-route (a route from the requirements' start to its end with no conflict), set-cutoff (the learner
  * types the cut-off, within 1 minute), two-controls (two control points marked on a clear route).
  *
+ * MODE 'trails' (lesson 10.1; the panel is in CivilianPanels.tsx, the engine in src/terrain/trails.ts). Editable like
+ * 'build'. The map shows the `trails` layer (fictional marked trails with their numbers, the nature reserve) unless
+ * `layers` says otherwise. A leg may follow a marked trail as it follows a way: a trail id (trail-1 …) in `follow`
+ * and in the leg's "how" select. In place of the leg table, the panel gives per leg the metres on a marked trail, on an
+ * unmarked way and cross-country, every forbidden stretch (inside the nature reserve and not on a marked trail:
+ * drawn red on the map) and a total line.
+ *   minTrailPct  the share of the route on marked trails the task asks for, percent. Default 80.
+ *   requirements start / end (as in 'workshop') give the trail-route task its two ends.
+ * Readouts: "route-length" (data-metres), "trail-share" (data-pct, data-metres), "way-metres", "open-metres",
+ * "forbidden-metres" (data-metres), "forbidden" (data-count), "trail-route-ok" (data-ok). Table cells carry data-leg and
+ * data-field (leg | route | how | length | trail | way | open | forbidden | minutes).
+ * Task: trail-route (a route from the requirements' start to its end with no forbidden stretch and at least
+ * minTrailPct percent on marked trails).
+ *
+ * MODE 'trip' (lesson 10.3; the panel is in CivilianPanels.tsx, the engine in src/terrain/trip.ts). Editable like
+ * 'build'; the `trails` layer is on. The leg table stays, and under it the hike plan: start time, breaks, hikers, the
+ * Naismith factor (a field, and the `factors` chips), region (north or south), the day (normal or hot) and the IMS
+ * heat-load level (the six levels, verbatim). It shows the walking time (Naismith × factor), the finish and the two
+ * daylight rules each labelled with its source (MoE for schools: about an hour before dark; INPA: before dark; dark =
+ * `sunset`), the water per person by each source side by side with the course's suggestion (the largest of them,
+ * labelled as the course's), the heat-load warning at heavy or extreme (MoE for schools, INPA for everyone) and the
+ * route note (הודעה על המסלול) with its points, grid references, start, expected finish, hikers and a phone placeholder.
+ *   sunset      'HH:MM'. Default '17:00'. startTime 'HH:MM'. Default '08:00'. breaks: minutes of rest. Default 0.
+ *   region      'north' | 'south'. Default 'north'. day: 'normal' | 'hot'. Default 'normal'.
+ *   heat        'none' | 'light' | 'moderate' | 'medium' | 'heavy' | 'extreme' (the IMS levels). Default 'none'.
+ *   hikers      the number of hikers. Default 4.
+ * Readouts: "walk-minutes", "trip-minutes", "finish-time" (data-minutes), "daylight-moe" / "daylight-inpa" (data-ok),
+ * "water-suggested" / "water-group" (data-litres), "water-check" (data-ok), "heat-level" (data-level), "heat-warning"
+ * (data-warn), "route-note" (data-complete). Table cells of the water table carry data-source and data-field="litres".
+ * Tasks: plan-daylight (a route whose finish is at least 60 minutes before sunset), plan-water (the learner types a
+ * water per person at least the course's suggestion), route-note (the learner made the note and every field is filled).
+ *
  * STEP-SETTABLE KEYS: center, span, route, follow (array, per leg), leg (1-based, null clears), show, aim, errDeg,
  * startTime, factor, markers, reveal ('fill': show the answers; 'review': show which cells were wrong); 'military' adds
- * controls, night, heavy, breaks, extra, overlay.
+ * controls, night, heavy, breaks, extra, overlay; 'trip' adds region, day, heat, hikers and breaks.
  * A step never ticks a task.
  *
  * READOUTS carry data-readout =
@@ -124,9 +156,12 @@ import {
 import { ALL_LAYERS, drawMap, scr, type Layers } from '~/sims/map/draw';
 import { MAP, label, marker, strokePath } from '~/sims/map/symbols';
 import { routeConflicts } from '~/terrain/military';
+import { DEFAULT_MIN_TRAIL_PCT, mapWithTrails, routeTrailCheck, trailById, trailLabel, trailRouteOk } from '~/terrain/trails';
+import type { DayType, HeatLevelId, Region } from '~/terrain/trip';
+import { TripPanel, TrailsPanel, drawForbidden, initTrip, tripFacts, type TripState } from './CivilianPanels';
 import { MilitaryPanel, cutoffMatches, drawConflicts, drawNumbered, drawSafetySheet, drawSector, initMil, milFacts, sectorPolygon, type MilInit, type MilState, type OverlayText, type SectorInit } from './MilitaryPanels';
 
-export type RouteMode = 'build' | 'fill' | 'review' | 'tactics' | 'safety' | 'workshop' | 'military';
+export type RouteMode = 'build' | 'fill' | 'review' | 'tactics' | 'safety' | 'workshop' | 'military' | 'trails' | 'trip';
 export type RouteOverlay = 'checkpoints' | 'catching' | 'cone' | 'aimoff' | 'profile' | 'refuge';
 
 export interface RouteInit {
@@ -192,6 +227,13 @@ export interface RouteBuilderProps {
   longest?: number;
   overlay?: boolean;
   overlayText?: OverlayText;
+  /** 'trails': share of the route on marked trails the task asks for, percent. Default 80 */
+  minTrailPct?: number;
+  /** 'trip': see the header */
+  region?: Region;
+  day?: DayType;
+  heat?: HeatLevelId;
+  hikers?: number;
 }
 
 interface Wp {
@@ -210,6 +252,9 @@ const TASKS: Record<string, string> = {
   'clear-route': 'בנו ציר מנקודת ההתחלה לנקודת הסיום בלי להיכנס לשטח אש או לשדה מוקשים, ובלי להתקרב ל-200 מ׳ מאזור מטרות.',
   'set-cutoff': 'חשבו את שעת הגג של הציר וכתבו אותה בתיבה: ההפרש מותר עד דקה.',
   'two-controls': 'סמנו לפחות שתי נקודות בקרה בציר נקי.',
+  'plan-daylight': 'בחרו שעת יציאה, הפסקות או גורם כך שהטיול מסתיים לפחות שעה לפני השקיעה.',
+  'plan-water': 'כתבו כמה מים לאדם אתם לוקחים: לפחות הצעת הקורס.',
+  'route-note': 'צרו הודעה על המסלול כשכל פרטיה מלאים: ציר, שעות, מספר מטיילים וטלפון.',
 };
 
 const FIELD_HE: Record<LegField, string> = {
@@ -221,7 +266,7 @@ const FIELD_HE: Record<LegField, string> = {
 };
 const LEG_FIELDS: LegField[] = ['gridAz', 'magAz', 'length', 'climb', 'minutes'];
 const DEFAULT_ASK: LegField[] = LEG_FIELDS;
-const EDIT_MODES: RouteMode[] = ['build', 'tactics', 'safety', 'workshop', 'military'];
+const EDIT_MODES: RouteMode[] = ['build', 'tactics', 'safety', 'workshop', 'military', 'trails', 'trip'];
 
 const C_COMPASS = MAP.overlay2;
 const C_FOLLOW = '#0f766e';
@@ -248,6 +293,8 @@ const resolvePts = (m: GeneratedMap, pts: readonly (Pt | string)[]): Wp[] =>
 
 /** A way's name in Hebrew: its kind, numbered when the map has several of that kind. */
 function wayName(m: GeneratedMap, id: string): string {
+  const tr = trailById(m, id);
+  if (tr) return trailLabel(tr);
   const w = m.features.ways.find((x) => x.id === id);
   if (!w) return 'דרך';
   const same = m.features.ways.filter((x) => x.kind === w.kind).length;
@@ -341,7 +388,10 @@ export default function RouteBuilder(props: RouteBuilderProps) {
   const mode: RouteMode = props.mode ?? 'build';
   const editable = props.editable ?? (EDIT_MODES.includes(mode) && !props.route);
   const ask = props.ask ?? DEFAULT_ASK;
-  const layers: Layers = useMemo(() => ({ ...ALL_LAYERS, ...(mode === 'military' ? { areas: true } : {}), ...props.layers }), []);
+  const civilian = mode === 'trails' || mode === 'trip';
+  // trails and trip: route facts and the follow choices see marked trails as ways; the map itself is drawn from `map`
+  const fmap = useMemo(() => (civilian ? mapWithTrails(map) : map), [map, civilian]);
+  const layers: Layers = useMemo(() => ({ ...ALL_LAYERS, ...(mode === 'military' ? { areas: true } : {}), ...(civilian ? { trails: true } : {}), ...props.layers }), []);
 
   const initial = () => ({
     wps: props.route ? resolvePts(map, props.route.points) : [],
@@ -358,6 +408,7 @@ export default function RouteBuilder(props: RouteBuilderProps) {
     factor: props.factor ?? 1,
     markers: props.markers ?? [],
     mil: initMil({ controls: props.controls, night: props.night, heavy: props.heavy, breaks: props.breaks, extra: props.extra, overlay: props.overlay } satisfies MilInit),
+    trip: initTrip({ breaks: props.breaks, hikers: props.hikers, region: props.region, day: props.day, heat: props.heat }),
   });
   const init = useMemo(initial, []);
   const [wps, setWps] = useState<Wp[]>(init.wps);
@@ -377,6 +428,11 @@ export default function RouteBuilder(props: RouteBuilderProps) {
   const setMil = (patch: Partial<MilState>) => {
     learner();
     setMilState((m) => ({ ...m, ...patch }));
+  };
+  const [trip, setTripState] = useState<TripState>(init.trip);
+  const setTrip = (patch: Partial<TripState>) => {
+    learner();
+    setTripState((t) => ({ ...t, ...patch }));
   };
   const [inputs, setInputs] = useState<Record<string, string>>({});
   const [results, setResults] = useState<Record<string, EntryDiagnosis | 'empty'>>({});
@@ -410,6 +466,7 @@ export default function RouteBuilder(props: RouteBuilderProps) {
     setFactor(s.factor);
     setMarkers(s.markers);
     setMilState(s.mil);
+    setTripState(s.trip);
     setInputs({});
     setResults({});
     setMarks([]);
@@ -452,6 +509,13 @@ export default function RouteBuilder(props: RouteBuilderProps) {
         for (const k of ['night', 'heavy', 'overlay'] as const) if (typeof st[k] === 'boolean') mp[k] = st[k] as boolean;
         for (const k of ['breaks', 'extra'] as const) if (typeof st[k] === 'number') mp[k] = st[k] as number;
         if (Object.keys(mp).length) setMilState((m) => ({ ...m, ...mp }));
+        const tp: Partial<TripState> = {};
+        if (typeof st.breaks === 'number') tp.breaks = st.breaks as number;
+        if (typeof st.hikers === 'number') tp.hikers = st.hikers as number;
+        if (st.region === 'north' || st.region === 'south') tp.region = st.region;
+        if (st.day === 'normal' || st.day === 'hot') tp.day = st.day;
+        if (typeof st.heat === 'string') tp.heat = st.heat as HeatLevelId;
+        if (Object.keys(tp).length) setTripState((t) => ({ ...t, ...tp }));
         if (typeof st.reveal === 'boolean') {
           setRevealed(st.reveal);
           setChecked(st.reveal);
@@ -467,12 +531,12 @@ export default function RouteBuilder(props: RouteBuilderProps) {
     () =>
       wps.slice(1).map((w, i) => {
         const f = follow[i];
-        return f && sharedWays(map, wps[i].at, w.at).includes(f) ? f : null;
+        return f && sharedWays(fmap, wps[i].at, w.at).includes(f) ? f : null;
       }),
-    [map, wps, follow],
+    [fmap, wps, follow],
   );
   const plan = useMemo(() => ({ points: wps.map((w) => w.at), follow: sf }), [wps, sf]);
-  const rf = useMemo(() => routeFacts(map, plan, factor), [map, plan, factor]);
+  const rf = useMemo(() => routeFacts(fmap, plan, factor), [fmap, plan, factor]);
   const legs = rf.legs;
   const labels = useMemo(() => {
     let k = 0;
@@ -482,9 +546,14 @@ export default function RouteBuilder(props: RouteBuilderProps) {
   const tacticIdx = selIdx ?? (legs.length ? 0 : null);
   const tLeg: LegFacts | null = tacticIdx !== null ? legs[tacticIdx] : null;
   const activeLegs = selIdx !== null ? [selIdx] : legs.map((_, i) => i);
-  const totalMinutes = rf.minutes + (mode === 'military' ? 0 : breaks);
+  const breaksNow = mode === 'trip' ? trip.breaks : breaks;
+  const totalMinutes = rf.minutes + (mode === 'military' ? 0 : breaksNow);
   const sectorPoly = useMemo(() => sectorPolygon(props.sector), []);
   const mc = useMemo(() => (mode === 'military' ? routeConflicts(map, plan) : null), [map, plan]);
+  const tc = useMemo(() => (mode === 'trails' ? routeTrailCheck(map, plan, factor) : null), [map, plan, factor]);
+  const minTrailPct = props.minTrailPct ?? DEFAULT_MIN_TRAIL_PCT;
+  const sunsetText = props.sunset ?? '17:00';
+  const tf = useMemo(() => (mode === 'trip' ? tripFacts(map, plan.points, rf.length, rf.minutes, trip, startTime, sunsetText) : null), [map, plan, rf, trip, startTime, sunsetText]);
   const mf = useMemo(() => (mode === 'military' ? milFacts(map, plan, rf.length, rf.minutes, mil, startTime, factor, props.longest) : null), [map, plan, rf, mil, startTime, factor]);
 
   const catchRes = useMemo(
@@ -567,6 +636,21 @@ export default function RouteBuilder(props: RouteBuilderProps) {
   useEffect(() => {
     if (mode === 'military' && byLearner.current && mf && cutoffMatches(mil.cutInput, mf.cutMin)) done('set-cutoff');
   }, [mil.cutInput, mf]);
+  useEffect(() => {
+    if (mode !== 'trails' || !byLearner.current || !tc || wps.length < 2 || !trailRouteOk(tc, minTrailPct)) return;
+    const r = props.requirements;
+    if (r?.start && r?.end && !(dist(wps[0].at, r.start) <= 80 && dist(wps[wps.length - 1].at, r.end) <= 80)) return;
+    done('trail-route');
+  }, [tc, wps]);
+  useEffect(() => {
+    if (mode === 'trip' && byLearner.current && legs.length && tf?.times.moe?.ok) done('plan-daylight');
+  }, [tf]);
+  useEffect(() => {
+    if (mode === 'trip' && byLearner.current && tf?.waterOk) done('plan-water');
+  }, [tf]);
+  useEffect(() => {
+    if (mode === 'trip' && byLearner.current && trip.noteShown && tf?.note.complete) done('route-note');
+  }, [tf, trip.noteShown]);
 
   // ------------------------------------------------------------------------------------------------------------
   // drawing
@@ -654,6 +738,7 @@ export default function RouteBuilder(props: RouteBuilderProps) {
     });
 
     if (mode === 'military' && mc) drawConflicts(ctx, v, legs, mc);
+    if (mode === 'trails' && tc) drawForbidden(ctx, v, tc);
 
     // tactics: checkpoints
     if (show.includes('checkpoints')) {
@@ -801,7 +886,7 @@ export default function RouteBuilder(props: RouteBuilderProps) {
   };
 
   const { canvasRef, invalidate } = useFigureCanvas(draw, { worldWidth: W, worldHeight: H, animate: false });
-  useEffect(invalidate, [map, center, span, wps, sf, selIdx, show, errDeg, aimDeg, aimSide, aimWayId, markers, failingLegs, refuges, catchRes, tLeg, aimRes, mil, mc]);
+  useEffect(invalidate, [map, center, span, wps, sf, selIdx, show, errDeg, aimDeg, aimSide, aimWayId, markers, failingLegs, refuges, catchRes, tLeg, aimRes, mil, mc, tc]);
 
   // ------------------------------------------------------------------------------------------------------------
   // pointer: drag pans or moves a waypoint, a click adds a waypoint (or picks a leg)
@@ -967,7 +1052,7 @@ export default function RouteBuilder(props: RouteBuilderProps) {
   // the table
 
   const fullTable = mode !== 'fill' && mode !== 'review';
-  const anyWay = legs.some((l) => sharedWays(map, l.from, l.to).length > 0 || l.follow);
+  const anyWay = legs.some((l) => sharedWays(fmap, l.from, l.to).length > 0 || l.follow);
   const showHow = (editable || legs.some((l) => l.follow)) && anyWay;
   const cellNum = (i: number, f: LegField) => {
     const v = shown(i, f);
@@ -1032,6 +1117,26 @@ export default function RouteBuilder(props: RouteBuilderProps) {
     </th>
   );
 
+  /** the "how to walk" select of a leg, for the trails panel (the leg table has its own copy of this cell) */
+  const howCell = (i: number) => {
+    const l = legs[i];
+    const shared = sharedWays(fmap, l.from, l.to);
+    return editable && shared.length > 0 ? (
+      <select class="route-select" aria-label={`אופן ההליכה ברגל ${i + 1}`} value={l.follow ?? ''} onChange={(e) => setLegFollow(i, (e.target as HTMLSelectElement).value || null)}>
+        <option value="">באזימוט</option>
+        {shared.map((id) => (
+          <option key={id} value={id}>
+            לאורך {wayName(map, id)}
+          </option>
+        ))}
+      </select>
+    ) : l.follow ? (
+      `לאורך ${wayName(map, l.follow)}`
+    ) : (
+      'באזימוט'
+    );
+  };
+
   const table =
     legs.length === 0 ? (
       <p class="route-empty">{editable ? 'לחצו על המפה כדי להוסיף את נקודת הציר הראשונה, ואחר כך את הבאות.' : 'אין ציר להצגה.'}</p>
@@ -1055,7 +1160,7 @@ export default function RouteBuilder(props: RouteBuilderProps) {
           </thead>
           <tbody>
             {legs.map((l, i) => {
-              const shared = sharedWays(map, l.from, l.to);
+              const shared = sharedWays(fmap, l.from, l.to);
               return (
                 <tr key={i} class={selIdx === i ? 'sel' : ''} onClick={() => setSelected(i)} data-leg={i + 1}>
                   <th scope="row" data-leg={i + 1} data-field="leg">
@@ -1330,8 +1435,23 @@ export default function RouteBuilder(props: RouteBuilderProps) {
 
       {mode === 'military' && mf ? (
         <MilitaryPanel map={map} facts={mf} conflicts={mc} mil={mil} startTime={startTime} overlayText={props.overlayText} hasSector={!!sectorPoly} onStartTime={(t) => (learner(), setStartTime(t))} onMil={setMil} />
+      ) : mode === 'trails' && tc ? (
+        <TrailsPanel map={map} check={tc} labels={labels} minPct={minTrailPct} howCell={howCell} selected={selIdx} onSelect={setSelected} />
       ) : (
         table
+      )}
+      {mode === 'trip' && tf && (
+        <TripPanel
+          facts={tf}
+          trip={trip}
+          startTime={startTime}
+          sunset={sunsetText}
+          factor={factor}
+          hasRoute={legs.length > 0}
+          onStartTime={(t) => (learner(), setStartTime(t))}
+          onFactor={(f) => (learner(), setFactor(f))}
+          onTrip={setTrip}
+        />
       )}
       {emptyCells > 0 && <p class="route-note">{emptyCells === 1 ? 'תא אחד נשאר ריק.' : `${emptyCells} תאים נשארו ריקים.`}</p>}
       {fillFeedback.length > 0 && <ul class="route-feedback">{fillFeedback}</ul>}
@@ -1504,7 +1624,8 @@ export default function RouteBuilder(props: RouteBuilderProps) {
     </div>
   );
 
-  const tasks: TaskDef[] = (props.tasks ?? []).filter((t) => TASKS[t]).map((t) => ({ id: t, label: TASKS[t] }));
+  const taskLabel = (t: string) => (t === 'trail-route' ? `בנו ציר מנקודת ההתחלה לנקודת הסיום, בלי קטע אסור בשמורה ולפחות ${minTrailPct}% על שבילים מסומנים.` : TASKS[t]);
+  const tasks: TaskDef[] = (props.tasks ?? []).filter((t) => TASKS[t] || t === 'trail-route').map((t) => ({ id: t, label: taskLabel(t) }));
   const live = legs.length
     ? `ציר של ${legs.length} רגליים, אורך ${fmtKm(rf.length)}, עלייה ${Math.round(rf.climb)} מטר, זמן ${fmtHM(totalMinutes)} שעות.${selIdx !== null ? ` רגל ${selIdx + 1} נבחרה.` : ''}`
     : 'אין ציר עדיין.';

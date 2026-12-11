@@ -6,6 +6,7 @@ import { PRESETS } from '~/terrain/presets';
 import '~/styles/lesson.css';
 const names = Object.keys(PRESETS) as (keyof typeof PRESETS)[];
 const withAreas = ['desert', 'ridges'];
+const withTrails = ['hills', 'hills2', 'desert'];
 ---
 
 <BaseLayout title="מפות (פיתוח)">
@@ -14,7 +15,18 @@ const withAreas = ['desert', 'ridges'];
       names.map((n) => (
         <section class="sheet" data-preset={n}>
           <h2 class="ltr">{n}</h2>
-          <TopoMap id={`dev-${n}`} preset={n} tools={['ruler', 'grid', 'azimuth']} layerChips={withAreas.includes(n) ? ['contours', 'water', 'ways', 'cover', 'grid', 'names', 'hillshade', 'areas'] : ['contours', 'water', 'ways', 'cover', 'grid', 'names', 'hillshade']} legend={n === 'hills' || withAreas.includes(n)} layers={withAreas.includes(n) ? { areas: true } : {}} />
+          <TopoMap
+            id={`dev-${n}`}
+            preset={n}
+            tools={['ruler', 'grid', 'azimuth']}
+            layerChips={[
+              'contours', 'water', 'ways', 'cover', 'grid', 'names', 'hillshade',
+              ...(withAreas.includes(n) ? (['areas'] as const) : []),
+              ...(withTrails.includes(n) ? (['trails'] as const) : []),
+            ]}
+            legend={n === 'hills' || withAreas.includes(n) || withTrails.includes(n)}
+            layers={{ ...(withAreas.includes(n) ? { areas: true } : {}), ...(withTrails.includes(n) ? { trails: true } : {}) }}
+          />
         </section>
       ))
     }

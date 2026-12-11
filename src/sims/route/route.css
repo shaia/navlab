@@ -253,3 +253,42 @@
   background: rgba(198, 47, 107, 0.14);
   color: #a61e4d;
 }
+
+/* chapter 10: the trails and trip panels */
+.route-civ,
+.route-trip {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+/* a long option in the heat-load select must not widen the panel at 412 px */
+.route-trip .route-block {
+  grid-template-columns: minmax(0, 1fr);
+}
+.route-trip .route-time {
+  flex-wrap: wrap;
+  max-width: 100%;
+}
+.route-trip .route-select {
+  max-width: 100%;
+  min-width: 0;
+}
+.route-bad {
+  color: #a61e4d;
+}
+.route-table tr.bad th,
+.route-table tr.bad td {
+  background: rgba(198, 47, 107, 0.07);
+}
+.route-notetext {
+  margin: 6px 0 0;
+  padding: 10px 12px;
+  border: 1px dashed var(--rule);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 0.9rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

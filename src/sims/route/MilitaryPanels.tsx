@@ -149,6 +149,7 @@ const NONE: Layers = {
   hillshade: false,
   divides: false,
   areas: true,
+  trails: false,
 };
 
 function strokeClosed(ctx: CanvasRenderingContext2D, pts: readonly (readonly [number, number])[]) {

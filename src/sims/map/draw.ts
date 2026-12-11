@@ -3,6 +3,9 @@
  * water, ways, buildings and points, the grid, then names. Each layer can be switched off, so a lesson can show
  * only contours, or the map without its grid. The `areas` layer (fictional firing zones, target areas with their
  * 200 m buffer, minefields: src/terrain/military.ts) is off by default and drawn over the points, under the names.
+ * The `trails` layer (chapter 10: fictional marked trails in their colour with a white casing and a number, and the
+ * nature reserve as a green outline with its name: src/terrain/trails.ts) is off by default; the trails are drawn over
+ * the ways, under the points, and their numbers and the reserve's name over the points.
  */
 
 import type { View } from '~/sims/core/canvas';
@@ -12,7 +15,9 @@ import { labelSpots } from '~/terrain/contours';
 import { drainageBasins, type DrainageBasinInfo } from '~/terrain/relief';
 import type { Pt } from '~/terrain/geo';
 import { TARGET_BUFFER_M, bufferOutline, trainingAreas } from '~/terrain/military';
-import { MAP, buildingBlock, contourStroke, firingZoneSymbol, label, minefieldSymbol, pointSymbol, targetAreaSymbol, wadiStroke, wayStroke } from './symbols';
+import { markedTrails, natureReserves } from '~/terrain/trails';
+import { pointAtArc } from '~/terrain/route';
+import { MAP, buildingBlock, contourStroke, firingZoneSymbol, label, minefieldSymbol, pointSymbol, reserveSymbol, targetAreaSymbol, trailNumber, trailStroke, wadiStroke, wayStroke } from './symbols';
 
 export interface Layers {
   cover: boolean;
@@ -30,6 +35,8 @@ export interface Layers {
   divides: boolean;
   /** the fictional training areas of chapter 9 (src/terrain/military.ts): firing zones, target areas, minefields */
   areas: boolean;
+  /** the fictional marked trails and nature reserve of chapter 10 (src/terrain/trails.ts) */
+  trails: boolean;
 }
 
 export const ALL_LAYERS: Layers = {
@@ -47,6 +54,7 @@ export const ALL_LAYERS: Layers = {
   hillshade: false,
   divides: false,
   areas: false,
+  trails: false,
 };
 
 /** Grid label of a coordinate in metres: the whole kilometres (the convention is set in src/terrain/gridref.ts). */
@@ -220,6 +228,11 @@ export function drawMap(ctx: CanvasRenderingContext2D, v: View, m: GeneratedMap,
     }
   }
 
+  if (layers.trails) {
+    for (const r of natureReserves(m)) reserveSymbol(ctx, scr(v, r.polygon));
+    for (const t of markedTrails(m)) trailStroke(ctx, t.colour, scr(v, t.points));
+  }
+
   if (layers.contours && layers.contourLabels) {
     // heights on index contours, upright toward the hilltop: the top of each number faces uphill
     const spacing = Math.max(900, 260 / v.ppm);
@@ -257,6 +270,24 @@ export function drawMap(ctx: CanvasRenderingContext2D, v: View, m: GeneratedMap,
       if (layers.heights && (p.kind === 'peak' || p.kind === 'trig') && p.z !== undefined) {
         label(ctx, String(p.z), sx + 6, sy + 1, { size: 11, weight: 600, align: 'left' });
       }
+    }
+  }
+
+  if (layers.trails) {
+    for (const t of markedTrails(m)) {
+      const [sx, sy] = toScreen(v, ...pointAtArc(t.points, t.length / 2));
+      if (sx < -10 || sy < -10 || sx > v.w + 10 || sy > v.h + 10) continue;
+      trailNumber(ctx, t.colour, t.number, sx, sy);
+    }
+    for (const r of natureReserves(m)) {
+      let top = r.polygon[0];
+      let cx = 0;
+      for (const p of r.polygon) {
+        cx += p[0];
+        if (p[1] > top[1]) top = p;
+      }
+      const [sx, sy] = toScreen(v, cx / r.polygon.length, top[1]);
+      label(ctx, r.nameHe, sx, sy + 14, { size: 13, weight: 700, color: MAP.reserve });
     }
   }
 

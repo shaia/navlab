@@ -90,8 +90,8 @@ const DI = [1, 1, 0, -1, -1, -1, 0, 1];
 const DJ = [0, 1, 1, 1, 0, -1, -1, -1];
 const DL = [1, Math.SQRT2, 1, Math.SQRT2, 1, Math.SQRT2, 1, Math.SQRT2];
 
-/** Least-cost path between two nodes; returns node indices from a to b. */
-function leastCostPath(t: Terrain, a: number, b: number, wet: Uint8Array, slopeWeight: number, onWay?: Uint8Array): number[] {
+/** Least-cost path between two nodes; returns node indices from a to b (exported for src/terrain/trails.ts). */
+export function leastCostPath(t: Terrain, a: number, b: number, wet: Uint8Array, slopeWeight: number, onWay?: Uint8Array): number[] {
   const { nx, ny, h, cell } = t;
   const n = nx * ny;
   const cost = new Float64Array(n).fill(Infinity);

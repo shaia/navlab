@@ -27,6 +27,13 @@ export const MAP = {
   target: '#6e0d12',
   mineYellow: '#f2c200',
   mineRed: '#c1272d',
+  /** marked trails (chapter 10): the course's own colours for the four local trail colours, and the reserve's outline */
+  trailRed: '#d12c2c',
+  trailBlue: '#1f5fbf',
+  trailGreen: '#2c8a3c',
+  trailBlack: '#1d1d1d',
+  trailCase: '#ffffff',
+  reserve: '#1b6b34',
 } as const;
 
 type Ctx = CanvasRenderingContext2D;
@@ -335,5 +342,60 @@ export function minefieldSymbol(ctx: Ctx, pts: readonly (readonly [number, numbe
     }
     mark += len;
   }
+  ctx.restore();
+}
+
+/** The screen colour of a marked trail's colour (the four local colours; src/terrain/trails.ts). */
+export const TRAIL_STROKE: Record<'red' | 'blue' | 'green' | 'black', string> = {
+  red: MAP.trailRed,
+  blue: MAP.trailBlue,
+  green: MAP.trailGreen,
+  black: MAP.trailBlack,
+};
+
+/** A marked trail: a line in its colour with a thin white casing (the course's own style, not any published map's). */
+export function trailStroke(ctx: Ctx, colour: keyof typeof TRAIL_STROKE, pts: readonly (readonly [number, number])[]) {
+  ctx.save();
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  ctx.strokeStyle = MAP.trailCase;
+  ctx.lineWidth = 4.6;
+  strokePath(ctx, pts);
+  ctx.strokeStyle = TRAIL_STROKE[colour];
+  ctx.lineWidth = 2.6;
+  strokePath(ctx, pts);
+  ctx.restore();
+}
+
+/** A trail's number in a small badge of its colour, centred on (x, y). */
+export function trailNumber(ctx: Ctx, colour: keyof typeof TRAIL_STROKE, text: string, x: number, y: number) {
+  ctx.save();
+  ctx.font = '700 11px Heebo, system-ui, sans-serif';
+  const w = Math.max(15, ctx.measureText(text).width + 8);
+  ctx.fillStyle = MAP.trailCase;
+  ctx.strokeStyle = TRAIL_STROKE[colour];
+  ctx.lineWidth = 1.8;
+  ctx.beginPath();
+  ctx.roundRect(x - w / 2, y - 8, w, 16, 4);
+  ctx.fill();
+  ctx.stroke();
+  ctx.fillStyle = TRAIL_STROKE[colour];
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(text, x, y + 0.5);
+  ctx.restore();
+}
+
+/** A nature reserve (שמורת טבע): a dark green dash-dot outline with a faint green wash inside. */
+export function reserveSymbol(ctx: Ctx, pts: readonly (readonly [number, number])[]) {
+  ctx.save();
+  polyPath(ctx, pts);
+  ctx.fillStyle = 'rgba(44, 138, 60, 0.07)';
+  ctx.fill();
+  ctx.strokeStyle = MAP.reserve;
+  ctx.lineWidth = 2.4;
+  ctx.lineJoin = 'round';
+  ctx.setLineDash([10, 4, 2, 4]);
+  ctx.stroke();
   ctx.restore();
 }

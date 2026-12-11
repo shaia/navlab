@@ -1,0 +1,8 @@
+---
+/** <Spread figure={TrailBlaze} figureProps={{…}}> or <TrailBlaze marks={[…]} />. A static drawing: the API (props) is in the header of TrailBlaze.tsx. */
+import TrailBlaze, { type TrailBlazeProps } from './TrailBlaze';
+import './trail.css';
+type Props = TrailBlazeProps;
+---
+
+<TrailBlaze {...Astro.props} />
