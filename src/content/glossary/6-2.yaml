@@ -1,0 +1,34 @@
+# Terms first defined in lesson 6.2 (methods of memorising a route).
+# Verified facts: .claude/sources/facts-2026-12-10.md, Chapters 6–7 Addendum: סיפור דרך [NIV], [4X4] (secondary);
+# chunking [MIL56], [COW01]; drawing [WAM16]; sketch maps [JAE23] (no proven gain: retrieval practice and self-check).
+# "שרטוט מהזיכרון" and "קיבוץ לצברים" are the course's own Hebrew wording; no Hebrew navigation source was found for them.
+- id: route-story
+  term: סיפור דרך
+  en: route story (route narrative)
+  definition: >-
+    תיאור רציף של הציר, רגל אחר רגל, כפי שתפגשו אותו בשטח: לאן פונים, איך השטח עולה ויורד ובאיזו צורת שטח, מה פוגשים
+    בדרך ומה יגיד שטעיתם, ואיך תדעו שהגעתם או שעברתם את היעד. בקורס כל רגל בנויה מכארבעה צברים: פנייה וכיוון, צורת
+    השטח, בדיקה, עצירה. המונח מופיע באתר הניווטיה ובמאמר ניווט ישראלי (מקורות משניים): לימוד הציר הוא "חלוקה למקטעים,
+    בניית סיפור דרך ושינונו".
+  reject: []
+  lesson: '6.2'
+
+- id: memory-sketch
+  term: שרטוט מהזיכרון
+  en: sketch map from memory
+  definition: >-
+    ציור של הציר על דף ריק בלי להסתכל במפה: חץ צפון והצפון למעלה, הרגליים לפי הסדר בכיוון ובאורך יחסי נכונים בערך,
+    הפניות, צורות השטח העיקריות, נקודות האימות וקווי העצירה. אחר כך משווים אותו למפה. בקורס הוא תרגול שליפה ובדיקה
+    עצמית שמראה מה עוד לא ידוע; הוא לא צריך להיות מדויק, ולא הוכח כשיטה שמשפרת ניווט.
+  reject: []
+  lesson: '6.2'
+
+- id: chunking
+  term: קיבוץ לצברים
+  en: chunking
+  definition: >-
+    איחוד של כמה פרטים ליחידה אחת בזיכרון (צבר), למשל "שביל וכביש יחד, ומיד אחריהם הוואדי". לפי סקירה של Cowan
+    (2001) אדם מחזיק בבת אחת בממוצע כארבעה צברים; "7±2" של Miller (1956) היה הערכה גסה, לא חוק. לכן בקורס סיפור של
+    רגל בנוי מכארבעה צברים.
+  reject: []
+  lesson: '6.2'

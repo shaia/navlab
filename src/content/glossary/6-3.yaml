@@ -1,0 +1,32 @@
+# Terms first defined in lesson 6.3 (practising memorisation).
+# Verified facts: .claude/sources/facts-2026-12-10.md, Chapters 6–7 Addendum (6.1–6.3 learning science): testing
+# effect [RK06], [KR08], [DUN13]; spacing [CEP06], [CEP08]; expanding vs equal gaps [KR07], [KANG14].
+# The Hebrew names are the course's own: no Hebrew source for them was opened.
+- id: retrieval-practice
+  term: תרגול שליפה
+  en: retrieval practice (practice testing, the testing effect)
+  definition: >-
+    ללמוד על ידי הוצאה מהזיכרון, בלי לראות את החומר: לכסות את טבלת הציר ולספר את הרגל, לענות על שאלות על הציר, לשרטט
+    אותו מהזיכרון, ואחר כך לבדוק. בניסויים היא שומרת על הזיכרון טוב יותר מקריאה חוזרת באותו זמן (כעבור שבוע $56\%$ מול
+    $42\%$ בניסוי של רודיגר וקרפיקה, 2006), אף שקריאה חוזרת מרגישה טובה יותר ומנצחת במבחן מיידי.
+  reject: []
+  lesson: '6.3'
+
+- id: spaced-review
+  term: חזרה מרווחת
+  en: spaced review (distributed practice)
+  definition: >-
+    לחלק את זמן החזרה לכמה סבבים קצרים בימים שונים, עם רווחים ביניהם, במקום סבב אחד ארוך. הרווח הטוב ביותר גדל ככל
+    שהמבחן רחוק יותר; למבחן בעוד שבוע הוא כ-20% עד 40% מהזמן (ספדה ועמיתיו, 2008). בקורס: רווחים שווים של כ-30% מהזמן
+    עד הניווט, וחזרה אחרונה ביום שלפניו. רווחים מתרחבים לא הוכחו טובים יותר מרווחים שווים.
+  reject: []
+  lesson: '6.3'
+
+- id: massed-practice
+  term: שינון מרוכז
+  en: massed practice (cramming)
+  definition: >-
+    כל זמן הלימוד ברצף אחד, בלי רווחים, בדרך כלל סמוך למבחן: למשל שעה של קריאה בציר בערב שלפני הניווט. הוא נותן תחושת
+    שליטה ועשוי לעבוד במבחן מיידי, אבל לזכירה כעבור ימים חזרות מרווחות טובות ממנו.
+  reject: []
+  lesson: '6.3'

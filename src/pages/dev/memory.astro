@@ -1,0 +1,22 @@
+---
+/** Dev page: the chapter 6 route-memory figure in each of its modes, for visual checks (not linked from the course). */
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import RouteMemory from '~/sims/memory/RouteMemory.astro';
+import '~/styles/lesson.css';
+
+const route = { points: ['village-1', 'peak-9', 'spring-1', 'trig'] };
+---
+
+<BaseLayout title="לימוד ושינון ציר (פיתוח)">
+  <div class="lesson">
+    <section class="sheet"><h2 class="ltr">study</h2><RouteMemory id="dev-study" mode="study" route={route} leg={1} tasks={['study-all-legs']} /></section>
+    <section class="sheet"><h2 class="ltr">study, covered</h2><RouteMemory id="dev-cover" mode="study" route={route} leg={2} cover /></section>
+    <section class="sheet"><h2 class="ltr">study, way leg</h2><RouteMemory id="dev-way" mode="study" route={{ points: ['village-1', 'trig'], follow: ['path-1'] }} leg={1} /></section>
+    <section class="sheet"><h2 class="ltr">recall, map hidden</h2><RouteMemory id="dev-recall" mode="recall" route={route} seed={1} tasks={['recall-8']} /></section>
+    <section class="sheet"><h2 class="ltr">recall, contours only</h2><RouteMemory id="dev-recall-contours" mode="recall" route={route} layers={{ contours: true }} kinds={['turn', 'mag-azimuth', 'side']} /></section>
+    <section class="sheet"><h2 class="ltr">sketch, on the map</h2><RouteMemory id="dev-sketch" mode="sketch" route={route} tasks={['sketch-ok']} /></section>
+    <section class="sheet"><h2 class="ltr">sketch, free</h2><RouteMemory id="dev-free" mode="sketch" sketchOn="free" route={route} tasks={['sketch-ok']} /></section>
+    <section class="sheet"><h2 class="ltr">schedule</h2><RouteMemory id="dev-schedule" mode="schedule" route={route} navInDays={10} tasks={['plan-reviews']} /></section>
+    <section class="sheet"><h2 class="ltr">brief</h2><RouteMemory id="dev-brief" mode="brief" route={route} tasks={['brief-order', 'examiner-5']} startTime="08:00" /></section>
+  </div>
+</BaseLayout>

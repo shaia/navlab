@@ -1,0 +1,8 @@
+---
+/** <Spread figure={RouteMemory} figureProps={{…}}>. The API (modes, props, step keys, readouts, tasks) is in the header of RouteMemory.tsx. */
+import RouteMemory, { type RouteMemoryProps } from './RouteMemory';
+import './memory.css';
+type Props = RouteMemoryProps;
+---
+
+<RouteMemory client:visible {...Astro.props} />

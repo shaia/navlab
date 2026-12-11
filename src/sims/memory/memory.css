@@ -1,0 +1,316 @@
+/* Styles for the chapter 6 route-memory figure: the map is a printed sheet, the cards and panels follow the page theme. */
+
+.memory-sim .sim-stage canvas {
+  background: #f8f4e6;
+  touch-action: none;
+}
+
+.mem-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+}
+.mem-panel .group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.mem-panel .toggle:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.mem-block {
+  display: grid;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+  min-width: 0;
+}
+.mem-block h4 {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--ink-2);
+}
+.mem-block p {
+  margin: 0;
+}
+.mem-note {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 0.88rem;
+}
+.mem-warn {
+  color: var(--bad);
+}
+.mem-q {
+  font-size: 1rem;
+  font-weight: 600;
+}
+.mem-done {
+  font-weight: 600;
+}
+
+.mem-card {
+  margin: 0;
+  display: grid;
+  gap: 6px;
+}
+.mem-field {
+  display: grid;
+  grid-template-columns: minmax(6.5em, 9em) minmax(0, 1fr);
+  gap: 8px;
+  align-items: start;
+  padding-block: 4px;
+  border-bottom: 1px solid var(--rule);
+}
+.mem-field dt {
+  font-weight: 600;
+  color: var(--ink-2);
+  font-size: 0.88rem;
+}
+.mem-field dd {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.mem-field .mem-line {
+  display: block;
+}
+.mem-open,
+.mem-shown {
+  min-height: 34px;
+  max-width: 100%;
+  padding: 3px 10px;
+  border-radius: 6px;
+  border: 1px dashed var(--ink-3);
+  background: transparent;
+  color: var(--ink-2);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.mem-shown {
+  border-style: solid;
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+.mem-open:focus-visible,
+.mem-shown:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.mem-choice.ok {
+  border-color: var(--ok);
+  background: var(--ok-soft);
+  opacity: 1 !important;
+}
+.mem-choice.bad {
+  border-color: var(--bad);
+  background: var(--bad-soft);
+  opacity: 1 !important;
+}
+.mem-num {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.mem-in {
+  width: 6em;
+  min-height: 34px;
+  padding: 2px 6px;
+  border-radius: 6px;
+  border: 1px solid var(--ink-3);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  text-align: end;
+}
+.mem-in.ok {
+  border-color: var(--ok);
+  background: var(--ok-soft);
+}
+.mem-in.bad {
+  border-color: var(--bad);
+  background: var(--bad-soft);
+}
+
+.mem-feedback {
+  display: grid;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--rule);
+}
+.mem-feedback.ok {
+  border-color: var(--ok);
+  background: var(--ok-soft);
+}
+.mem-feedback.bad {
+  border-color: var(--bad);
+  background: var(--bad-soft);
+}
+
+.mem-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+.mem-badge.good {
+  background: var(--ok-soft);
+  color: var(--ok);
+}
+.mem-badge.partial,
+.mem-badge.poor {
+  background: rgba(198, 47, 107, 0.14);
+  color: #a61e4d;
+}
+.mem-list {
+  margin: 0;
+  padding-inline-start: 0;
+  list-style: none;
+  display: grid;
+  gap: 3px;
+  font-size: 0.9rem;
+}
+.mem-list li.ok {
+  color: var(--ok);
+}
+.mem-list li.bad {
+  color: var(--bad);
+}
+.mem-report {
+  display: grid;
+  gap: 6px;
+}
+
+.mem-days {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.mem-day {
+  min-width: 28px;
+  height: 28px;
+  padding-inline: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  border: 1px solid var(--rule);
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-2);
+}
+.mem-day.study {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--ink);
+}
+.mem-day.plan {
+  border: 2px solid var(--accent);
+  color: var(--ink);
+  font-weight: 700;
+}
+.mem-day.nav {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  font-weight: 700;
+}
+.mem-day.did::after {
+  content: '✓';
+  margin-inline-start: 2px;
+  color: var(--ok);
+}
+.mem-day.today {
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+}
+
+.mem-table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sm);
+}
+.mem-table-wrap:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.mem-table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+.mem-table th,
+.mem-table td {
+  padding: 5px 8px;
+  text-align: start;
+  border-bottom: 1px solid var(--rule);
+}
+.mem-table thead th {
+  background: var(--paper-2);
+  color: var(--ink-2);
+}
+.mem-table tr.due th,
+.mem-table tr.due td:nth-child(3) {
+  color: #b45309;
+  font-weight: 700;
+}
+
+.mem-picked {
+  margin: 0;
+  padding-inline-start: 1.6em;
+  display: grid;
+  gap: 4px;
+}
+.mem-picked li.ok::marker {
+  color: var(--ok);
+}
+.mem-picked li.bad::marker {
+  color: var(--bad);
+}
+.mem-picked li.bad .mem-pickedbtn {
+  border-color: var(--bad);
+  background: var(--bad-soft);
+}
+.mem-pickedbtn {
+  min-height: 32px;
+  padding: 2px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--ink-3);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+.mem-script {
+  display: grid;
+  gap: 8px;
+}
+.mem-script-sec {
+  display: grid;
+  gap: 2px;
+  font-size: 0.9rem;
+}
+.mem-script-sec .mem-line {
+  display: block;
+}
+.mem-timer {
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
