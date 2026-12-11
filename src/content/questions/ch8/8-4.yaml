@@ -4,7 +4,7 @@
 #   OBJ-8.4-1  navigate a whole route with the map closed in the simulation, from memorising to the destination
 #   OBJ-8.4-2  debrief a navigation: compare the walked route with the plan, find the source of the error, conclude
 # Verified facts: .claude/sources/facts-2026-12-10.md, Chapter 8 Addendum §8.4 ([IDF011] §3א(13), §13ג(8), template
-# p.58 and §21; [ARI-AAR]; [TC701]; [MEGILA]; [BOF-AN]; [OUSA]; [FM01] F-4b(1)), §8.1 ([IDF011] §19ז lost procedure,
+# p.58; [ARI-AAR]; [TC701]; [MEGILA]; [BOF-AN]; [OUSA]; [FM01] F-4b(1)), §8.1 ([IDF011] §19ז lost procedure,
 # נספח 2 "חתומה או גלויה"); Chapters 6–7 Addendum ([FM01] 5-3a pace tally; 9-4e ≈ 18 m per degree per 1000 m).
 # Numbers (hills2 village-1 building-1 peak-3 peak-4; magnetic = grid − 5°; 65 double paces / 100 m):
 #   memory-facts hills2 village-1 building-1 peak-3 peak-4: grid 148.2 / 55.6 / 77.2, mag 143.2 / 50.6 / 72.2,
@@ -245,7 +245,7 @@ questions:
           נכון. שני מקורות מתחומים שונים, אותו עיקרון: מחפשים סיבות.
       - text: 'בצה״ל התחקיר נועד לתת ציון לכל מנווט'
         feedback: >-
-          המנחה של צה״ל מדבר על ניתוח פערי הביצוע ועל לקחים שעוברים לניווט הבא, לא על ציון.
+          המנחה של צה״ל מדבר על ניתוח פערי הביצוע ועל רישום הלקחים, לא על ציון.
         misconception: MC-c8-debrief-is-blame
       - text: 'בזוג אין צורך בתחקיר, כי כל אחד בודק את השני בדרך'
         feedback: >-
