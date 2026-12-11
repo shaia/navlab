@@ -1,0 +1,57 @@
+# Terms first defined in lesson 10.2 (navigation apps and the phone).
+# Verified facts: .claude/sources/facts-2026-12-10.md, Chapter 10 Addendum §10.2: [APP-IHM], [APP-MAPEAK] (blazed trails,
+# track recording, offline maps by subscription or additional purchase), [AA-WEB] / [APP-AA] (marked-trails layer, the
+# trail-marking map as an in-app purchase), [GMAPS-OFF] (offline: no walking directions; maps expire), [GMAPS-LS]
+# (link up to 24 h, recipients see the battery), [WA-LL] (WhatsApp Live Location); "both need data" is reasoning.
+# Chapter 3 Addendum (GPS from satellites). Vendor features are dated December 2026. The coverage numbers are the
+# course's simplified model (src/terrain/phone.ts; npx tsx scripts/phone-facts.ts hills coverage).
+- id: map-app
+  term: אפליקציית מפות
+  en: map app (navigation app)
+  definition: >-
+    אפליקציה בטלפון שמציגה מפה ועליה את המיקום שלכם מה-GPS. בזמן כתיבת השיעור (דצמבר 2026), חלק מהאפליקציות מציגות
+    שבילים מסומנים, מקליטות את הדרך שהלכתם, מאפשרות להוריד אזור מפה לשימוש בלי רשת (לפעמים במנוי בתשלום) ולשתף מיקום.
+    התכונות משתנות מגרסה לגרסה, ולכן לומדים את המיומנות (להוריד, לבדוק, להקליט, לשתף), לא את התפריט. אפליקציה אינה
+    מחליפה מפה מודפסת ומצפן.
+  reject: []
+  lesson: '10.2'
+
+- id: offline-area
+  term: אזור מפה לא מקוון
+  en: offline area (downloaded map area)
+  definition: >-
+    החלק של המפה שמורידים לטלפון מראש, כשיש רשת, כדי שהאפליקציה תציג אותו גם בלי קליטה. בוחרים אזור שמכיל את כל
+    המסלול ועוד שוליים (במודל של הקורס: $100$ מ׳ מכל צד), ובודקים אותו בבית במצב טיסה. בזמן כתיבת השיעור (דצמבר 2026),
+    ב-Google Maps אזורים כאלה פגים ומתעדכנים, ובאפליקציות טיולים מסוימות ההורדה דורשת מנוי.
+  reject: []
+  lesson: '10.2'
+
+- id: track-recording
+  term: הקלטת מסלול
+  en: track recording
+  definition: >-
+    האפליקציה שומרת נקודות של המיקום שלכם תוך כדי הליכה, ומהן נבנה קו הדרך שהלכתם בפועל (בסימולציה של הקורס: נקודה כל
+    $50$ מ׳). המיקום בא מה-GPS, ולכן ההקלטה לא צריכה קליטה סלולרית. משתמשים בה כדי לחזור בדרך שבאתם אל הנקודה המזוהה
+    האחרונה, וכדי להשוות אחרי הטיול בין המתוכנן לבין מה שקרה.
+  reject: []
+  lesson: '10.2'
+
+- id: live-location
+  term: שיתוף מיקום חי
+  en: live location sharing
+  definition: >-
+    שליחה רציפה של המיקום שלכם לאנשים שבחרתם, לזמן מוגבל. בזמן כתיבת השיעור (דצמבר 2026): ב-Google Maps קישור משתף
+    את המיקום עד $24$ שעות, והמקבלים רואים גם את מצב הסוללה; וב-WhatsApp יש "מיקום בזמן אמת" שבוחרים לו משך ואפשר
+    לעצור אותו. כדי שמיקום חדש יגיע, הטלפון צריך חיבור לרשת: במקום בלי קליטה המקבלים לא מקבלים עדכון.
+  reject: []
+  lesson: '10.2'
+
+- id: cell-coverage
+  term: קליטה סלולרית
+  en: cell coverage
+  definition: >-
+    המקומות שבהם הטלפון מתחבר לרשת הסלולרית: שיחות, הודעות, אריחי מפה מהרשת ושיתוף מיקום. ה-GPS לא צריך אותה. במודל
+    הפשוט של הקורס יש כיסוי כשנמצאים עד $4000$ מ׳ מאנטנה אחת ויש קו ראייה אל ראש התורן. רשת אמיתית מסובכת יותר, אבל
+    הלקח נשאר: התבליט מסתיר קליטה, ובוואדי או מאחורי רכס היא נעלמת.
+  reject: []
+  lesson: '10.2'
