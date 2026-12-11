@@ -1,0 +1,38 @@
+# Terms first defined in lesson 8.1 (principles of closed-map navigation).
+# Verified facts: .claude/sources/facts-2026-12-10.md, Chapter 8 Addendum §8.1: [IDF011 נספח 2 §1ו] the navigator's map
+# "חתומה או גלויה" (the only mention of a closed map; IDF011 does not define closed-map navigation or its purpose);
+# [IDF011 §19ז] the lost procedure (report; back along the route; up to a high place; "פתיחת מפה בהנחיה ולא המלצה");
+# [IDF011 §20 case 6] "יפתח מפה וינוע ע"ב הציר הקצר"; [NIV] (third party) "המפה נפתחת רק במקרה חירום או אובדן דרך".
+# Hebrew terms: "ניווט מפה סגורה" is attested only as a name (academies file, [NIV]); "פתיחת מפה" and "מפה … חתומה"
+# are attested in [IDF011]. The definitions and the opening rule below are the course's own.
+- id: closed-map-navigation
+  term: ניווט במפה סגורה
+  en: closed-map navigation (navigating from memory)
+  definition: >-
+    ניווט שבו המפה נשארת סגורה בכיס לאורך הרגל: הולכים לפי הציר ששיננתם, במצפן ובספירת צעדים, ומשווים כל הזמן בין
+    מה שזוכרים לבין מה שרואים בשטח. את המפה פותחים בחירום מיד, ובאי-התאמה לפי הסדר של הקורס (פתיחת מפה). ההגדרה
+    של הקורס: השם מופיע בתיק ההדרכה של המכינות ובאתר הניווטיה, ובהנחיית צה״ל אין לו הגדרה.
+  reject: []
+  lesson: '8.1'
+
+- id: sealed-map
+  term: מפה חתומה
+  en: sealed map
+  definition: >-
+    מפה שנושאים בניווט סגורה. בהנחיית הבטיחות של צה״ל (מנחה 011) מפת הציר היא חלק מהציוד האישי בניווט, "חתומה או
+    גלויה", וההנחיה אינה מפרטת איך חותמים אותה. בקורס: מפה סגורה שכל פתיחה שלה נרשמת (שעה, מניין צעדים
+    וסיבה) ונבדקת בתחקיר. מפה חתומה נמצאת תמיד בהישג יד, ואפשר לפתוח אותה בכל רגע.
+  reject: []
+  lesson: '8.1'
+
+- id: map-opening
+  term: פתיחת מפה
+  en: opening the map
+  definition: >-
+    ההחלטה להוציא ולפתוח את המפה בניווט במפה סגורה. בנוהל הברבור של צה״ל, כשיש קשר, היא באה אחרי דיווח, חזרה בציר
+    ועלייה למקום גבוה, "בהנחיה ולא המלצה". הסדר של הקורס (לא כלל של צה״ל לאזרחים): בחירום (פציעה, סכנה, חושך או שעת
+    חזרה, מזג אוויר) פותחים מיד; באי-התאמה עוצרים ורושמים מניין ושעה, חושבים מהזיכרון (הנקודה האחרונה שזוהתה בוודאות,
+    נקודה ולא קו), חוזרים אליה במפה סגורה או עולים למקום גבוה אם היא קרובה ויש אור, ואם זה לא הכריע, פותחים. כשהכול
+    מתאים, לא פותחים. פתיחה בזמן אינה כישלון.
+  reject: []
+  lesson: '8.1'

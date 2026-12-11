@@ -1,0 +1,49 @@
+# Terms first defined in lesson 8.2 (self-checking without the map).
+# Verified facts: .claude/sources/facts-2026-12-10.md, Chapter 8 Addendum §8.2 ([FM01] 11-5c: compass reading and
+# checkpoints "in their anticipated positions and sequences", "a combination of both"; [PAPO] distance and direction from
+# the last known feature; [FM01] 11-6a(1) elapsed time as a distance measure; [OACT10] climbing / dropping / contouring;
+# [B5] the route per מגמה "לזהות במהירות בשטח כל סטייה"; [BOF-AN] comparing the mental picture with the terrain).
+# NOT attested (Chapter 8 addendum, Hebrew terms): "בקרה עצמית" (in IDF011 "בקרה" is HQ control); "ערוץ בקרה" and
+# "שגיאת מניין" are the course's own terms too. "אי-התאמה" is plain Hebrew, used as the course's term.
+- id: self-check
+  term: בקרה עצמית
+  en: self-check (checking progress without the map)
+  definition: >-
+    השוואה מתמדת, בלי מפה, בין מה שעובר עליכם בשטח לבין הציר שבזיכרון: הספירה, השעון, המצפן, צורת השטח והאירועים
+    שהרגל מבטיחה, כל אחד מול מה שהזיכרון אומר בספירה הנוכחית. חוזרים עליה אחרי כל קטע הליכה ובכל אירוע, לא רק בסוף
+    הרגל. שם של הקורס: בצה״ל "בקרה" היא של המפקדים, כמו ב"נקודת בקרה".
+  reject: []
+  lesson: '8.2'
+
+- id: check-channel
+  term: ערוץ בקרה
+  en: check channel
+  definition: >-
+    דבר אחד שאפשר לקרוא בלי מפה ולהשוות לזיכרון: הספירה (כמה הלכתם), השעון (כמה זמן עבר לעומת הזמן שבזיכרון), המצפן
+    (האם הוא על המספר שבזיכרון), צורת השטח (עולים, יורדים או בגובה) והאירועים (מה הופיע, באיזה סדר ובאיזו ספירה).
+    בסימולציה של הקורס, טעויות שונות מופיעות בערוצים שונים: טעות כיוון באירועים, בצורת השטח ובסוף; חרוז שנשמט קודם
+    בשעון, וחרוז כפול קודם באירועים. שם של הקורס.
+  reject: []
+  lesson: '8.2'
+
+- id: mismatch
+  term: אי-התאמה
+  en: mismatch (between the remembered route and the ground)
+  definition: >-
+    מקום שבו ערוץ בקרה אומר משהו אחר ממה שבזיכרון: אירוע שלא הגיע בטווח הצעדים שלו, קו שנחצה ולא היה בזיכרון, שטח
+    שעולה כשהזיכרון אומר יורד (ולא רק לרגע), שעון רחוק מהזמן שהזיכרון נותן לספירה, או יעד שלא נמצא בסוף הספירה. שטח
+    מישורי כשהזיכרון אומר עלייה או ירידה אינו אי-התאמה. האי-התאמה הראשונה היא הרגע לעצור.
+  reject: []
+  lesson: '8.2'
+
+- id: count-slip
+  term: שגיאת מניין
+  en: count slip (a lost or doubled pace tally)
+  definition: >-
+    קפיצה של ספירת הצעדים בבת אחת, לא בגלל אורך הצעד: חרוז שנשמט (לא הועבר), אבן שלא עברה כיס, או חרוז כפול (מאה
+    שנספרה פעמיים). בכיול של 65 צעדים כפולים ל-100 מ׳, חרוז אחד הוא 100 מ׳. מאותו רגע הספירה טועה בהפרש קבוע:
+    האירועים מגיעים כולם, בסדר ובצד הנכון, באותו הפרש, והשעון לא מתאים לספירה. בסימולציה של הקורס, חרוז שנשמט מופיע
+    קודם בשעון, וחרוז כפול קודם באירועים. שונה מספירה שמתארכת לאט בעלייה (תיקון המניין לשטח, שיעור
+    7.1). שם של הקורס.
+  reject: []
+  lesson: '8.2'

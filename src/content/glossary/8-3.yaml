@@ -1,0 +1,56 @@
+# Terms first defined in lesson 8.3 (solo, pairs and night).
+# Verified facts: .claude/sources/facts-2026-12-10.md, Chapter 8 Addendum §8.3: [IDF011 §1, p.4] the definitions of
+# ניווט בדד, ניווט זוגות או חוליות and ניווט עם מלווה ("גולם"); [IDF011 נספח 8 §3יא] "חוליה לא תיפרד במהלך הניווט
+# למעט במקרה חרום הקשור בהצלת חיים"; [CIRC 4.2.4] a חוליה of at least four students; [CIRC 4.3 item 4] pairs with
+# constant eye contact; [CIRC 5.4.7ו(13)] training in open terrain only in pairs, a whistle each.
+# Hebrew terms (addendum): ניווט בדד, ניווט זוגות או חוליות, חוליה, ניווט עם מלווה ("גולם") are attested; "ניווט בודד"
+# is NOT (the course title uses it; the lesson says the IDF word is בדד). "בדיקה הדדית" is the course's own term: no
+# source assigns roles inside a pair or shows that a second compass or count catches errors.
+- id: solo-navigation
+  term: ניווט בדד
+  en: solo navigation
+  definition: >-
+    במנחה 011 של צה״ל: "ניווט המבוצע באופן עצמאי ע״י יחיד". בצה״ל מותר לחייל רק בתנאים (ניווטי לילה עם מלווה, ניווט
+    בדד ביום לפני לילה, אישור מפקד, מכשיר קשר ומערכת איתור), ואלה כללים לחיילים, לא למי שלומד לבד. בכותרת השיעור
+    קוראים לו "ניווט בודד". בקורס: במפה סגורה לבד רק ביום, בשטח מוכר, ואף פעם לא בלילה.
+  reject: []
+  lesson: '8.3'
+
+- id: pair-navigation
+  term: ניווט בזוגות
+  en: navigating in pairs
+  definition: >-
+    ניווט של שניים שהולכים יחד. במנחה 011 של צה״ל: "ניווט זוגות או חוליות", "ניווט רגלי המבוצע על ידי 2 חיילים
+    מנווטים יחד ומעלה". בחוזר מנכ״ל משרד החינוך בני הזוג שומרים על קשר עין קבוע ושומרים זה על זה, ולכל אחד משרוקית.
+    חלוקת התפקידים בתוך הזוג (מי שמוביל ומי שבודק, ומחליפים בכל רגל) היא הצעה של הקורס.
+  reject: []
+  lesson: '8.3'
+
+- id: navigation-squad
+  term: חוליה
+  en: navigation group (squad)
+  definition: >-
+    קבוצה שמנווטת יחד. מנחה 011 של צה״ל מגדיר "ניווט זוגות או חוליות" כניווט של 2 חיילים ומעלה, וקובע: "חוליה לא
+    תיפרד במהלך הניווט למעט במקרה חרום הקשור בהצלת חיים". בחוזר מנכ״ל משרד החינוך, חוליה היא ארבעה תלמידים לפחות,
+    ובידי ראש החוליה רשימת התלמידים ורשימת הטלפונים לשעת חירום.
+  reject: []
+  lesson: '8.3'
+
+- id: escorted-navigation
+  term: ניווט עם מלווה
+  en: escorted navigation
+  definition: >-
+    במנחה 011 של צה״ל: "ניווט המבוצע ע״י יחיד בליווי מלווה", ובשמו הצבאי "גולם": אדם אחד מנווט, ואדם נוסף מלווה. המנחה
+    דורש עשרה ניווטי לילה כאלה לפחות לפני שחייל מנווט ניווט בדד.
+  reject: []
+  lesson: '8.3'
+
+- id: cross-check
+  term: בדיקה הדדית
+  en: cross-check (between partners)
+  definition: >-
+    השוואה בין שני מספרים שכל אחד מבני הזוג הגיע אליו לבד: קריאה במצפן של כל אחד על הכיוון שבו הולכים, וספירה של כל
+    אחד בכיול האישי. היא תופסת טעות שיש רק לאחד (מצפן סוטה, חרוז שנשמט, כיול שגוי), ולא טעות ששניהם עשו (אזימוט ששוננו
+    יחד, מניין יום בלילה). הסכמה אינה הוכחה. שם של הקורס; אין מקור שמודד כמה טעויות היא חוסכת.
+  reject: []
+  lesson: '8.3'
