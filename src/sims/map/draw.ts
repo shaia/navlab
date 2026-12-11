@@ -1,7 +1,8 @@
 /**
  * Draw a generated map onto a canvas, in the order a printed sheet is built up: paper, land cover, contours,
  * water, ways, buildings and points, the grid, then names. Each layer can be switched off, so a lesson can show
- * only contours, or the map without its grid.
+ * only contours, or the map without its grid. The `areas` layer (fictional firing zones, target areas with their
+ * 200 m buffer, minefields: src/terrain/military.ts) is off by default and drawn over the points, under the names.
  */
 
 import type { View } from '~/sims/core/canvas';
@@ -10,7 +11,8 @@ import type { GeneratedMap } from '~/terrain/map';
 import { labelSpots } from '~/terrain/contours';
 import { drainageBasins, type DrainageBasinInfo } from '~/terrain/relief';
 import type { Pt } from '~/terrain/geo';
-import { MAP, buildingBlock, contourStroke, label, pointSymbol, wadiStroke, wayStroke } from './symbols';
+import { TARGET_BUFFER_M, bufferOutline, trainingAreas } from '~/terrain/military';
+import { MAP, buildingBlock, contourStroke, firingZoneSymbol, label, minefieldSymbol, pointSymbol, targetAreaSymbol, wadiStroke, wayStroke } from './symbols';
 
 export interface Layers {
   cover: boolean;
@@ -26,6 +28,8 @@ export interface Layers {
   gridLabels: boolean;
   hillshade: boolean;
   divides: boolean;
+  /** the fictional training areas of chapter 9 (src/terrain/military.ts): firing zones, target areas, minefields */
+  areas: boolean;
 }
 
 export const ALL_LAYERS: Layers = {
@@ -42,6 +46,7 @@ export const ALL_LAYERS: Layers = {
   gridLabels: true,
   hillshade: false,
   divides: false,
+  areas: false,
 };
 
 /** Grid label of a coordinate in metres: the whole kilometres (the convention is set in src/terrain/gridref.ts). */
@@ -252,6 +257,29 @@ export function drawMap(ctx: CanvasRenderingContext2D, v: View, m: GeneratedMap,
       if (layers.heights && (p.kind === 'peak' || p.kind === 'trig') && p.z !== undefined) {
         label(ctx, String(p.z), sx + 6, sy + 1, { size: 11, weight: 600, align: 'left' });
       }
+    }
+  }
+
+  if (layers.areas) {
+    const areas = trainingAreas(m);
+    for (const a of areas) {
+      const pts = scr(v, a.polygon);
+      if (a.kind === 'firing') {
+        firingZoneSymbol(ctx, pts);
+        for (const t of a.targets ?? []) targetAreaSymbol(ctx, scr(v, t), scr(v, bufferOutline(t, TARGET_BUFFER_M)));
+      } else minefieldSymbol(ctx, pts);
+    }
+    for (const a of areas) {
+      let cx = 0;
+      let cy = 0;
+      for (const p of a.polygon) {
+        cx += p[0];
+        cy += p[1];
+      }
+      const [sx, sy] = toScreen(v, cx / a.polygon.length, cy / a.polygon.length);
+      const first = a.targets?.[0];
+      const topY = first ? toScreen(v, 0, Math.max(...first.map((p) => p[1])))[1] - TARGET_BUFFER_M * v.ppm - 6 : sy;
+      label(ctx, a.nameHe, a.kind === 'firing' ? sx : sx + 14, a.kind === 'firing' ? Math.min(sy, topY) : sy - 14, { size: 13, weight: 700, color: MAP.zone });
     }
   }
 

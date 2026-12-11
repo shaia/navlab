@@ -116,7 +116,7 @@ export function subPolyline(line: readonly Pt[], sa: number, sb: number): Pt[] {
 }
 
 /** Where segment a→b crosses segment c→d: the fraction along a→b, or null. */
-function segCross(a: Pt, b: Pt, c: Pt, d: Pt): number | null {
+export function segCross(a: Pt, b: Pt, c: Pt, d: Pt): number | null {
   const rx = b[0] - a[0];
   const ry = b[1] - a[1];
   const sx = d[0] - c[0];

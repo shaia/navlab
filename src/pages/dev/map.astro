@@ -5,6 +5,7 @@ import TopoMap from '~/sims/map/TopoMap.astro';
 import { PRESETS } from '~/terrain/presets';
 import '~/styles/lesson.css';
 const names = Object.keys(PRESETS) as (keyof typeof PRESETS)[];
+const withAreas = ['desert', 'ridges'];
 ---
 
 <BaseLayout title="מפות (פיתוח)">
@@ -13,7 +14,7 @@ const names = Object.keys(PRESETS) as (keyof typeof PRESETS)[];
       names.map((n) => (
         <section class="sheet" data-preset={n}>
           <h2 class="ltr">{n}</h2>
-          <TopoMap id={`dev-${n}`} preset={n} tools={['ruler', 'grid', 'azimuth']} layerChips={['contours', 'water', 'ways', 'cover', 'grid', 'names', 'hillshade']} legend={n === 'hills'} />
+          <TopoMap id={`dev-${n}`} preset={n} tools={['ruler', 'grid', 'azimuth']} layerChips={withAreas.includes(n) ? ['contours', 'water', 'ways', 'cover', 'grid', 'names', 'hillshade', 'areas'] : ['contours', 'water', 'ways', 'cover', 'grid', 'names', 'hillshade']} legend={n === 'hills' || withAreas.includes(n)} layers={withAreas.includes(n) ? { areas: true } : {}} />
         </section>
       ))
     }

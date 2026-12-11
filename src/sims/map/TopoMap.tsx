@@ -12,7 +12,9 @@
  *   preset      a map preset (src/terrain/presets.ts). Default 'hills'.
  *   center      the map point at the centre of the view, metres from the south-west corner. Default: the sheet's centre.
  *   span        the width of ground shown, metres. Default: the whole sheet.
- *   layers      a partial Layers (src/sims/map/draw.ts): which layers to draw. Default: all but hill shading.
+ *   layers      a partial Layers (src/sims/map/draw.ts): which layers to draw. Default: all but hill shading and
+ *               `areas` (the fictional training areas of chapter 9: firing zones, target areas with the 200 m buffer,
+ *               minefields; only on the presets in src/terrain/military.ts; the legend lists them when it is on).
  *   tool        the active tool: 'pan' | 'ruler' | 'grid' | 'azimuth'. Default 'pan'.
  *   tools       the tools offered as chips (pan is always offered when any is). Default none.
  *   markers     overlay markers: { id, at: [x, y] | grid: { e, n }, label }
@@ -102,6 +104,7 @@ const LAYER_LABEL: Partial<Record<keyof Layers, string>> = {
   heights: 'גבהים',
   hillshade: 'הצללה',
   divides: 'פרשת מים',
+  areas: 'שטחי אש',
 };
 const TASKS: Record<string, string> = {
   'measure-road': 'מדדו בסרגל אורך של דרך מתפתלת: לפחות 3 נקודות ו-800 מטר.',
@@ -574,7 +577,7 @@ export default function TopoMap(props: TopoMapProps) {
         onPointerUp={onPointerUp}
         cursor={tool === 'pan' && !props.onPick ? 'grab' : 'crosshair'}
       />
-      {props.legend && <Legend />}
+      {props.legend && <Legend areas={layers.areas} />}
     </div>
   );
 }

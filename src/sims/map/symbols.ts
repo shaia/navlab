@@ -22,6 +22,11 @@ export const MAP = {
   halo: 'rgba(248, 244, 230, 0.92)',
   overlay: '#c62f6b',
   overlay2: '#5b3fc4',
+  /** training areas: a firing zone's boundary and hatching, a target area, a minefield's warning marks */
+  zone: '#c1272d',
+  target: '#6e0d12',
+  mineYellow: '#f2c200',
+  mineRed: '#c1272d',
 } as const;
 
 type Ctx = CanvasRenderingContext2D;
@@ -226,4 +231,109 @@ export function marker(ctx: Ctx, x: number, y: number, text: string, color: stri
   ctx.fill();
   ctx.restore();
   if (text) label(ctx, text, x + 13, y - 12, { size: 14, weight: 700, color });
+}
+
+const polyPath = (ctx: Ctx, pts: readonly (readonly [number, number])[]) => {
+  ctx.beginPath();
+  pts.forEach(([x, y], i) => (i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y)));
+  ctx.closePath();
+};
+
+/** A firing zone (שטח אש): a red boundary with diagonal hatching inside it. */
+export function firingZoneSymbol(ctx: Ctx, pts: readonly (readonly [number, number])[]) {
+  ctx.save();
+  polyPath(ctx, pts);
+  ctx.fillStyle = 'rgba(193, 39, 45, 0.07)';
+  ctx.fill();
+  ctx.clip();
+  const xs = pts.map((p) => p[0]);
+  const ys = pts.map((p) => p[1]);
+  const x0 = Math.min(...xs);
+  const x1 = Math.max(...xs);
+  const y0 = Math.min(...ys);
+  const y1 = Math.max(...ys);
+  ctx.strokeStyle = 'rgba(193, 39, 45, 0.45)';
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  for (let k = x0 - (y1 - y0); k < x1; k += 8) {
+    ctx.moveTo(k, y1);
+    ctx.lineTo(k + (y1 - y0), y0);
+  }
+  ctx.stroke();
+  ctx.restore();
+  ctx.save();
+  ctx.strokeStyle = MAP.zone;
+  ctx.lineWidth = 2.2;
+  ctx.lineJoin = 'round';
+  polyPath(ctx, pts);
+  ctx.stroke();
+  ctx.restore();
+}
+
+/** A target area inside a firing zone: filled dark red, with its safety buffer as a dashed outline round it. */
+export function targetAreaSymbol(ctx: Ctx, pts: readonly (readonly [number, number])[], buffer?: readonly (readonly [number, number])[]) {
+  ctx.save();
+  if (buffer) {
+    ctx.strokeStyle = MAP.target;
+    ctx.lineWidth = 1.4;
+    ctx.setLineDash([6, 4]);
+    ctx.lineJoin = 'round';
+    polyPath(ctx, buffer);
+    ctx.stroke();
+    ctx.setLineDash([]);
+  }
+  polyPath(ctx, pts);
+  ctx.fillStyle = 'rgba(110, 13, 18, 0.55)';
+  ctx.fill();
+  ctx.strokeStyle = MAP.target;
+  ctx.lineWidth = 1.6;
+  ctx.lineJoin = 'round';
+  ctx.stroke();
+  ctx.restore();
+}
+
+/** A fenced minefield: a fence line with posts and small yellow-and-red warning marks along it. */
+export function minefieldSymbol(ctx: Ctx, pts: readonly (readonly [number, number])[]) {
+  ctx.save();
+  ctx.fillStyle = 'rgba(193, 39, 45, 0.1)';
+  polyPath(ctx, pts);
+  ctx.fill();
+  ctx.strokeStyle = MAP.ink;
+  ctx.lineWidth = 1.3;
+  ctx.lineJoin = 'round';
+  ctx.stroke();
+  // fence posts every 7 px and a warning mark (half yellow, half red) every 22 px
+  let acc = 0;
+  let mark = 0;
+  for (let i = 0; i < pts.length; i++) {
+    const [ax, ay] = pts[i];
+    const [bx, by] = pts[(i + 1) % pts.length];
+    const len = Math.hypot(bx - ax, by - ay);
+    if (len === 0) continue;
+    const ux = (bx - ax) / len;
+    const uy = (by - ay) / len;
+    for (let d = 7 - (acc % 7); d < len; d += 7) {
+      const x = ax + ux * d;
+      const y = ay + uy * d;
+      ctx.beginPath();
+      ctx.moveTo(x - uy * 2.2, y + ux * 2.2);
+      ctx.lineTo(x + uy * 2.2, y - ux * 2.2);
+      ctx.stroke();
+    }
+    acc += len;
+    for (let d = 11 - (mark % 22); d < len; d += 22) {
+      const x = ax + ux * d;
+      const y = ay + uy * d;
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(Math.atan2(uy, ux) + Math.PI / 4);
+      ctx.fillStyle = MAP.mineYellow;
+      ctx.fillRect(-2.6, -2.6, 5.2, 2.6);
+      ctx.fillStyle = MAP.mineRed;
+      ctx.fillRect(-2.6, 0, 5.2, 2.6);
+      ctx.restore();
+    }
+    mark += len;
+  }
+  ctx.restore();
 }

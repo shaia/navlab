@@ -4,7 +4,13 @@ import BaseLayout from '~/layouts/BaseLayout.astro';
 import RouteBuilder from '~/sims/route/RouteBuilder.astro';
 import '~/styles/lesson.css';
 
+import { buildMap } from '~/terrain/map';
+import { PRESETS } from '~/terrain/presets';
+import { landmarkById } from '~/terrain/orientation';
+
 const way = { points: ['village-1', 'peak-9', 'spring-1', 'trig'] };
+const desert = buildMap(PRESETS.desert);
+const landmarkAt = (id: string) => landmarkById(desert, id)!.at;
 ---
 
 <BaseLayout title="בניית ציר (פיתוח)">
@@ -17,6 +23,9 @@ const way = { points: ['village-1', 'peak-9', 'spring-1', 'trig'] };
     <section class="sheet"><h2 class="ltr">tactics</h2><RouteBuilder id="dev-tactics" mode="tactics" route={{ points: ['trig', 'peak-9'] }} leg={1} center={[4400, 2000]} span={3200} show={['checkpoints', 'catching', 'cone', 'profile']} errDeg={6} /></section>
     <section class="sheet"><h2 class="ltr">aim-off</h2><RouteBuilder id="dev-aim" mode="tactics" route={{ points: ['peak-4', [3165, 1292]] }} leg={1} center={[2750, 1500]} span={1800} show={['aimoff']} aim={{ leg: 1, feature: 'road-2', deg: 8, side: 'right' }} tasks={['aim-off']} /></section>
     <section class="sheet"><h2 class="ltr">safety</h2><RouteBuilder id="dev-safety" mode="safety" route={way} startTime="14:00" sunset="16:40" factors={[{ label: 'יום', value: 1 }, { label: 'לילה ומשא', value: 1.5 }]} tasks={['plan-safety']} /></section>
+    <section class="sheet"><h2 class="ltr">military</h2><RouteBuilder id="dev-military" mode="military" preset="desert" startTime="20:00" night breaks={10} controls={[2]} sector={[[300, 700], [3900, 3600]]} longest={9000} overlayText={{ names: 'דנה ויובל', team: '4', phone: '050-0000000' }} requirements={{ start: landmarkAt('ruin-1'), end: landmarkAt('village-1') }} route={{ points: ['ruin-1', [947, 1470], 'village-1'], follow: [null, 'road-1'] }} editable factors={[{ label: 'יום', value: 1 }, { label: 'לילה ומשא', value: 1.5 }]} tasks={['clear-route', 'set-cutoff', 'two-controls']} /></section>
+    <section class="sheet"><h2 class="ltr">military, route through a zone</h2><RouteBuilder id="dev-military-bad" mode="military" preset="desert" startTime="20:00" sector={[[300, 700], [3900, 3600]]} route={{ points: ['ruin-1', 'village-1'] }} editable /></section>
+    <section class="sheet"><h2 class="ltr">military, safety overlay</h2><RouteBuilder id="dev-military-overlay" mode="military" preset="desert" startTime="20:00" overlay sector={[[300, 700], [3900, 3600]]} route={{ points: ['ruin-1', [947, 1470], 'village-1'], follow: [null, 'road-1'] }} controls={[2]} overlayText={{ names: 'דנה ויובל', team: '4', phone: '050-0000000' }} /></section>
     <section class="sheet"><h2 class="ltr">workshop</h2><RouteBuilder id="dev-workshop" mode="workshop" requirements={{ start: [2200, 700], end: [5150, 2900], visit: ['spring-1'], maxLegLength: 1500, maxBlind: 900 }} route={{ points: [[2200, 700], [3725, 1550], [5150, 2900]] }} editable tasks={['meet-requirements']} /></section>
   </div>
 </BaseLayout>
