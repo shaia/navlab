@@ -51,7 +51,8 @@
  *   sector      the sector boundary (גבולות גזרה): a polygon [[x, y], …] or two points, the SW and NE corners of a rectangle.
  *   controls    point numbers (1-based) marked as control points (נקודות בקרה) at the start.
  *   startTime   'HH:MM' (as above). night, heavy: night time / more than 40 % of body weight, for the IDF pace.
- *   breaks      minutes of rest in the cut-off and of halt at each control point. extra: minutes for heat or cold.
+ *   breaks      minutes of halt at each control point (not the first or last point); the cut-off adds one halt per
+ *               such control point. extra: minutes for heat or cold.
  *   longest     metres of the longest route, for the safety cut-off (the route built is also considered).
  *   overlay     start with the safety overlay on: a blank sheet with the grid, the sector, the areas, the route and its
  *               numbered points. overlayText: { names?, team?, phone? } printed in the overlay's text box.

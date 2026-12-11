@@ -100,7 +100,9 @@ export function milFacts(map: GeneratedMap, plan: RoutePlan, lengthM: number, ro
   const startOk = start !== null;
   const rows = plan.points.length ? pointTable(map, plan, { start: startOk ? startTime : '00:00', factor, controls: mil.controls, breaksMin: mil.breaks }) : [];
   const longestM = Math.max(lengthM, longest ?? 0);
-  const opts = { night: mil.night, heavy: mil.heavy, start: startTime, breaksMin: mil.breaks, extraMin: mil.extra };
+  // `breaks` is the halt at each control point (not the first or last point, as in pointTable); the cut-off adds every halt
+  const halts = rows.filter((r) => r.control && r.n > 1 && r.n < rows.length).length;
+  const opts = { night: mil.night, heavy: mil.heavy, start: startTime, breaksMin: mil.breaks * halts, extraMin: mil.extra };
   const have = startOk && plan.points.length >= 2;
   const cut = have ? cutoff({ ...opts, lengthM }) : null;
   const safety = have ? safetyCutoff([{ lengthM }, { lengthM: longestM }], opts) : null;
@@ -354,7 +356,7 @@ export function MilitaryPanel(p: MilitaryPanelProps) {
           <Toggle label="משא מעל 40% ממשקל הגוף" on={mil.heavy} onChange={() => p.onMil({ heavy: true })} />
         </div>
         <div class="group" role="group" aria-label="הפסקות ותוספת">
-          <NumberField label="הפסקות (דק׳)" value={mil.breaks} onChange={(n) => p.onMil({ breaks: n })} />
+          <NumberField label="עצירה בכל נקודת בקרה (דק׳)" value={mil.breaks} onChange={(n) => p.onMil({ breaks: n })} />
           <NumberField label="תוספת חום או קור (דק׳)" value={mil.extra} onChange={(n) => p.onMil({ extra: n })} />
         </div>
         {!f.startOk && <p><span class="route-badge warn">כתבו שעת יציאה בצורה 20:00.</span></p>}
