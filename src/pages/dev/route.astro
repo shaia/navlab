@@ -1,0 +1,22 @@
+---
+/** Dev page: the chapter 5 route builder in each of its modes, for visual checks (not linked from the course). */
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import RouteBuilder from '~/sims/route/RouteBuilder.astro';
+import '~/styles/lesson.css';
+
+const way = { points: ['village-1', 'peak-9', 'spring-1', 'trig'] };
+---
+
+<BaseLayout title="בניית ציר (פיתוח)">
+  <div class="lesson">
+    <section class="sheet"><h2 class="ltr">build</h2><RouteBuilder id="dev-build" mode="build" tasks={['build-3-legs', 'follow-way']} /></section>
+    <section class="sheet"><h2 class="ltr">build, route given</h2><RouteBuilder id="dev-given" mode="build" editable route={way} leg={2} show={['profile']} /></section>
+    <section class="sheet"><h2 class="ltr">way leg</h2><RouteBuilder id="dev-way" mode="build" editable route={{ points: ['village-1', 'trig'], follow: ['path-1'] }} /></section>
+    <section class="sheet"><h2 class="ltr">fill</h2><RouteBuilder id="dev-fill" mode="fill" route={way} tasks={['fill-table']} /></section>
+    <section class="sheet"><h2 class="ltr">review</h2><RouteBuilder id="dev-review" mode="review" route={way} table={[{ gridAz: 0 }, {}, {}]} tasks={['find-errors']} /></section>
+    <section class="sheet"><h2 class="ltr">tactics</h2><RouteBuilder id="dev-tactics" mode="tactics" route={{ points: ['trig', 'peak-9'] }} leg={1} center={[4400, 2000]} span={3200} show={['checkpoints', 'catching', 'cone', 'profile']} errDeg={6} /></section>
+    <section class="sheet"><h2 class="ltr">aim-off</h2><RouteBuilder id="dev-aim" mode="tactics" route={{ points: ['peak-4', [3165, 1292]] }} leg={1} center={[2750, 1500]} span={1800} show={['aimoff']} aim={{ leg: 1, feature: 'road-2', deg: 8, side: 'right' }} tasks={['aim-off']} /></section>
+    <section class="sheet"><h2 class="ltr">safety</h2><RouteBuilder id="dev-safety" mode="safety" route={way} startTime="14:00" sunset="16:40" factors={[{ label: 'יום', value: 1 }, { label: 'לילה ומשא', value: 1.5 }]} tasks={['plan-safety']} /></section>
+    <section class="sheet"><h2 class="ltr">workshop</h2><RouteBuilder id="dev-workshop" mode="workshop" requirements={{ start: [2200, 700], end: [5150, 2900], visit: ['spring-1'], maxLegLength: 1500, maxBlind: 900 }} route={{ points: [[2200, 700], [3725, 1550], [5150, 2900]] }} editable tasks={['meet-requirements']} /></section>
+  </div>
+</BaseLayout>

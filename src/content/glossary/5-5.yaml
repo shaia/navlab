@@ -1,0 +1,32 @@
+# Terms first defined in lesson 5.5 (workshop: building a whole route).
+# Verified facts: .claude/sources/facts-2026-12-10.md §6 (the pre-military academies training file lists "בניית צירים
+# (מעברי חובה…)" as a name only; הניווטיה lists "מ.ח (mandatory crossing)") and the Chapter 5 Addendum (5.1 route
+# selection factors [FM01 11-5b], [B5]). The definitions are the course's own: no source defines these terms.
+- id: route-alternative
+  term: חלופת ציר
+  en: route alternative (candidate route)
+  definition: >-
+    ציר אפשרי אחד מכמה שמשרטטים לאותן דרישות, לפני שבוחרים. מתכננים לפחות שתי חלופות, למשל קווים ישרים, צמידות לדרכים
+    ושילוב ביניהם, ומשווים אותן לפי קריטריונים: זמן, עלייה, ודאות נקודות הציון, נקודות אימות וקווי עצירה, ובטיחות. הציר
+    שנבחר אינו בהכרח הקצר או המהיר שבהן.
+  reject: []
+  lesson: '5.5'
+
+- id: mandatory-crossing
+  term: מעבר חובה
+  en: mandatory crossing (a point the route must pass)
+  definition: >-
+    נקודה שהציר חייב לעבור בה, כחלק מהדרישות שקובע מי שמזמין את הציר: מעיין, פסגה, נקודת ביקורת. השם מופיע ברשימות
+    של מכינות קדם-צבאיות ובהניווטיה, בלי הגדרה. בקורס מעבר חובה מתקיים כשאחת מנקודות הציון של הציר נמצאת בתוך כ-80 מ׳
+    מהנקודה.
+  reject: []
+  lesson: '5.5'
+
+- id: planning-trade-off
+  term: שקלול בתכנון
+  en: planning trade-off
+  definition: >-
+    ההחלטה מה מוותרים ומה מקבלים כשבוחרים בין חלופות: למשל עוד 20 דקות הליכה תמורת קו עצירה בסוף כל רגל באזימוט. שקלול
+    טוב נכתב במספרים (כמה זמן, כמה עלייה, כמה מטרים בלי נקודת אימות) ובנימוק אחד ברור, ולא רק "קצר יותר".
+  reject: []
+  lesson: '5.5'

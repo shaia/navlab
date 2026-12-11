@@ -1,0 +1,60 @@
+# Terms first defined in lesson 5.1 (route choice).
+# Verified facts: .claude/sources/facts-2026-12-10.md §6 and the Chapter 5 Addendum (5.1 Route choice, Hebrew terms).
+# ציר / ציר התקדמות is attested (של"ח b5); קו מוביל, קו עצירה, נקודת תקיפה and הטיה מכוונת are attested only by
+# הניווטיה (secondary); נקודת ציר is the course's own term. The English names and definitions follow FM 3-25.26 (2001)
+# 11-6b and 9-4e and the orienteering sources of the addendum.
+- id: route
+  term: ציר
+  en: route
+  definition: >-
+    הנתיב שבוחרים כדי לנוע ממקום למקום ("ציר התקדמות"), בנוי מנקודות ציר ומרגליים ביניהן. ציר טוב אינו בהכרח הקו
+    הישר: הוא מאזן בין מרחק ההליכה לבין העליות והירידות, ומאפשר לדעת לאורך כל הדרך שאתם עליו.
+  reject: []
+  lesson: '5.1'
+
+- id: waypoint
+  term: נקודת ציר
+  en: waypoint
+  definition: >-
+    נקודה בציר שבה רגל אחת נגמרת והבאה מתחילה, ושם משנים כיוון. היא חייבת להיות נקודת ציון שמזהים בשטח בוודאות:
+    מפגש של תוואים קוויים (צומת, פיצול, מפגש נחלים) או צורת תבליט בולטת, ולא צומח או מבנה שעלולים להשתנות.
+  reject: []
+  lesson: '5.1'
+
+- id: handrail
+  term: קו מוביל
+  en: handrail
+  definition: >-
+    תוואי קווי שעובר בערך בכיוון ההליכה ו"נצמדים" אליו: כביש, דרך עפר, שביל, ואדי, קו רכס או קו מתח. כל עוד הולכים
+    עליו אין סטייה צידית. נקרא גם קו מנחה.
+  reject: []
+  lesson: '5.1'
+
+- id: catching-feature
+  term: קו עצירה
+  en: catching feature
+  definition: >-
+    תוואי בולט שנמצא מעבר ליעד וחוצה את כיוון ההליכה, כמו כביש, ואדי גדול או תחילת ירידה. כשמגיעים אליו יודעים
+    שעברתם את היעד: עוצרים וחוזרים. רשת הביטחון של הרגל.
+  reject: []
+  lesson: '5.1'
+
+- id: attack-point
+  term: נקודת תקיפה
+  en: attack point
+  definition: >-
+    נקודה בולטת וודאית קרובה ליעד קטן, רצוי עד כ-500 מ׳ ממנו, שמגיעים אליה מהר ובביטחון. ממנה עושים רגל קצרה וזהירה
+    במצפן ובספירת צעדים אל היעד עצמו. נקראת גם נקודת התקפה.
+  reject: []
+  lesson: '5.1'
+
+- id: aim-off
+  term: הטיה מכוונת
+  en: aiming off (deliberate offset)
+  symbol: '\alpha'
+  definition: >-
+    כיוון מכוון של האזימוט לצד אחד של יעד שנמצא על תוואי קווי (כביש, ואדי), בכ-10 מעלות, יותר מהטעות הצפויה.
+    פוגשים את התוואי בצד ידוע של היעד, ולכן יודעים לאיזה צד לפנות לאורכו. נקראת גם סטייה מכוונת, ואין לה קשר לסטייה
+    המגנטית.
+  reject: []
+  lesson: '5.1'

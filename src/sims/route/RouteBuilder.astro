@@ -1,0 +1,8 @@
+---
+/** <Spread figure={RouteBuilder} figureProps={{…}}>. The API (props, step keys, readouts, tasks) is in the header of RouteBuilder.tsx. */
+import RouteBuilder, { type RouteBuilderProps } from './RouteBuilder';
+import './route.css';
+type Props = RouteBuilderProps;
+---
+
+<RouteBuilder client:visible {...Astro.props} />
