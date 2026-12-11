@@ -12,7 +12,8 @@
  * PROPS (all optional except `id`)
  *   preset      map preset (src/terrain/presets.ts). Default 'hills'.
  *   mode        'azimuth' (7.1) | 'detour' (7.1 obstacle) | 'track' (7.2) | 'relief' (7.3) | 'night' (7.4) |
- *               'lost' (7.5) | 'debrief'. Default 'azimuth'.
+ *               'lost' (7.5) | 'debrief' | chapter 8: 'closed' (8.1, 8.2) | 'pair' (8.3) | 'exercise' (8.4).
+ *               Default 'azimuth'. In the chapter 8 modes `mapOpen` and `showMe` default to false (see below).
  *   route       { points: (Pt | landmark id)[], follow?: (way id | null)[] }: the plan (a RoutePlan). The legs are
  *               walked from their planned waypoints. Default: none (free walking from `start`).
  *   start       where the walker stands: a point or a landmark id. Default: the route's first point, else the sheet's centre.
@@ -25,8 +26,9 @@
  *   correctPace the walker corrects his pace for the terrain (lesson 7.1). Default false.
  *   night       a moonless night. Default false ('night' mode: true).
  *   visibility  meteorological visibility, metres. Default 25000.
- *   mapOpen     the map panel is shown. Default true. False: the map is behind an "open the map" button that counts
- *               the openings (chapter 8); `closable` adds a "close the map" button (default: true when mapOpen is false).
+ *   mapOpen     the map panel is shown. Default true (false in the chapter 8 modes). False: the map is behind an "open
+ *               the map" button that counts the openings (chapter 8); `closable` adds a "close the map" button (default:
+ *               true when mapOpen is false or in the chapter 8 modes).
  *   showMe      the walker's own position and track show on the map while walking. Default: true in 'detour',
  *               'relief' and 'debrief', else false (a navigator does not see his dot); `reveal` shows them too.
  *   obstacles   polygons (arrays of points) the walker cannot enter ('detour': the walk stops at their edge).
@@ -39,16 +41,37 @@
  *   reveal      show the truth: true position and track, true distance, lateral error, the lost walker's place. Default false.
  *   tasks       task ids (below)
  *   alt         accessible description
+ *   Chapter 8 (src/terrain/closed.ts; every number is its COURSE MODEL):
+ *   memoryError { azimuthDeg?, pacesDelta? } | (… | null)[]  the reader's memory slip: the azimuth and the count they
+ *               carry (the compass starts on the remembered azimuth); an array is per leg (0-based; null: none).
+ *   countSlip   { atM, paces } | (… | null)[]  the reader loses (negative) or doubles paces from true distance atM on
+ *               the leg: the count and the estimate shown change, the ground does not (withCountSlip).
+ *   partner     'pair': { biasDeg?, pacesPer100m?, truePacesPer100m?, slip? } the partner's compass bias, calibration,
+ *               true pace and own slip (Partner). The navigator's own compass error is `biasDeg`.
+ *   'closed'    a "מה שבזיכרון" card (the leg's remembered azimuth, paces, minutes, trends with pace ranges, events with
+ *               expected paces and windows, the stop line) that a button hides, and readouts to compare by oneself:
+ *               paces, clock, compass, the ground under the feet. The figure does not announce a mismatch: the reader
+ *               presses "עצירה" and is told whether one was already noticeable and on which channel (selfCheck). Opening
+ *               the map records the opening and shows its verdict (openingVerdict).
+ *   'pair'      adds the partner's compass reading at the last comparison and their count, and a "השוו" button.
+ *   'exercise'  the whole `route` with the map closed; "הגעתי" ends a leg and the next one starts from where the reader
+ *               really stands (no snapping); the openings are counted per leg. At the end: the debrief on the map and a
+ *               table: for each leg the reader first chooses the source of the error, then sees the engine's diagnosis.
  *
  * STEP-SETTABLE KEYS: mode, at, heading, center, span, night, visibility, mapOpen, reveal, leg, method, biasDeg,
- * correctPace. `at` moves the walker (and clears the leg's walk); `leg` selects a leg, puts the walker on its start
- * and sets the compass. A step never ticks a task.
+ * correctPace, memoryCard (the memory card is shown). `at` moves the walker (and clears the leg's walk); `leg` selects a
+ * leg, puts the walker on its start and sets the compass (on the remembered azimuth in the chapter 8 modes). A step never
+ * ticks a task. `memoryError`, `countSlip` and `partner` are props only.
  *
  * READOUTS carry data-readout = "heading" (data-mag, data-grid), "compass" (data-mag), "paces" (data-count: double
  * paces counted on the leg so far), "distance-est" (data-metres: what the count says), "distance-true"
  * (data-metres, only when the truth is shown), "lateral" (data-metres, signed: + right; only when the truth is
  * shown), "clock" (data-minutes), "marks" (data-count), "thumb-error" (data-metres), "noticed-at" (data-metres),
- * "map-opens" (data-count), "leg" (data-leg), "detour" (data-lateral), "arrival" (data-metres).
+ * "map-opens" (data-count), "leg" (data-leg), "detour" (data-lateral), "arrival" (data-metres). Chapter 8: "ground"
+ * (data-trend: up | down | level, the grade over the last 60 m walked), "expected-min" (data-minutes: the remembered clock
+ * at the estimated distance), "opening" (data-verdict: no-need | after-stop | without-stop | late; data-at), "stop-verdict"
+ * (data-channel, data-at), "memory-azimuth" / "memory-paces" / "memory-minutes", "partner-compass" (data-az),
+ * "partner-count" (data-paces), "compare-compass" / "compare-count" (data-flag), "engine-source" (data-leg, data-source).
  *
  * TASKS (ticked only by the learner's own moves)
  *   walk-marks      arrive ("הגעתי") within 50 m of a leg's end having walked it with marks only
@@ -59,6 +82,11 @@
  *   contour-ok      a contour walk of 400 m or more that never strays more than 10 m in height
  *   night-leg       arrive within 80 m of a leg's end at night
  *   relocate        'lost': walk to a catching line, then mark your position within 100 m of the true one
+ *   notice-mismatch stop ("עצירה") within 150 m (by the count) after the first mismatch became noticeable, not before it
+ *   open-right      open the map only after stopping at or after a mismatch (the opening verdict is "after-stop")
+ *   pair-catch      compare ("השוו") after the first flag of the pair and stop within 150 m after it
+ *   exercise-done   walk every leg of the exercise, the last end within 100 m of the destination
+ *   debrief-source  choose the engine's main source of error for a leg that has an error
  */
 
 import { useEffect, useMemo, useRef, useState } from "preact/hooks";
@@ -78,7 +106,7 @@ import SimShell, {
 } from "~/sims/core/SimShell";
 import { buildMap, type GeneratedMap } from "~/terrain/map";
 import { PRESETS, isPreset, type PresetName } from "~/terrain/presets";
-import { dist, norm360, pathLength, azimuth, type Pt } from "~/terrain/geo";
+import { dist, norm360, pathLength, azimuth, travel, type Pt } from "~/terrain/geo";
 import { gridToMagnetic, magneticToGrid } from "~/terrain/compass";
 import { landmarkById, sightings, type Sighting } from "~/terrain/orientation";
 import {
@@ -91,6 +119,30 @@ import {
   type RoutePlan,
 } from "~/terrain/route";
 import { lineOfSight } from "~/terrain/relief";
+import {
+  NOTICE_WINDOW_M,
+  diagnose,
+  groundTrendAt,
+  legMemory,
+  openingVerdict,
+  pairCheck,
+  selfCheck,
+  walkFromTrack,
+  withCountSlip,
+  type ErrorSource,
+  type MemoryError,
+  type OpeningVerdict,
+  type Partner,
+  type SelfCheck,
+} from "~/terrain/closed";
+import {
+  ExerciseTable,
+  GroundReadout,
+  MemoryCard,
+  OpeningReadout,
+  PairPanel,
+  StopVerdict,
+} from "./ClosedPanels";
 import { ALL_LAYERS, drawMap, type Layers } from "~/sims/map/draw";
 import { MAP, label, marker, strokePath } from "~/sims/map/symbols";
 import {
@@ -126,10 +178,40 @@ import {
   type WalkMethod,
   type WalkOpts,
   type WalkPoint,
+  type WalkResult,
 } from "~/terrain/walk";
 
 export type WalkMode =
-  "azimuth" | "detour" | "track" | "relief" | "night" | "lost" | "debrief";
+  | "azimuth"
+  | "detour"
+  | "track"
+  | "relief"
+  | "night"
+  | "lost"
+  | "debrief"
+  | "closed"
+  | "pair"
+  | "exercise";
+
+/** The modes of chapter 8: the map starts closed and the reader works from memory. */
+const CLOSED_MODES: readonly WalkMode[] = ["closed", "pair", "exercise"];
+
+/** A value for every leg, or one per leg (0-based; null: none). */
+type PerLeg<T> = T | (T | null)[];
+const perLeg = <T,>(v: PerLeg<T> | undefined, i: number): T | undefined =>
+  Array.isArray(v) ? (v[i] ?? undefined) : v;
+
+interface ExState {
+  walks: WalkResult[];
+  /** the walked distance at which the reader first stopped after a mismatch was noticeable, per leg */
+  noticed: (number | null)[];
+  /** the openings of the map per leg */
+  opens: number[];
+  done: boolean;
+  picks: Record<number, ErrorSource>;
+}
+const emptyEx = (): ExState => ({ walks: [], noticed: [], opens: [], done: false, picks: {} });
+const NO_CHECK: SelfCheck = { mismatches: [], first: null, byChannel: {}, events: [] };
 
 export interface WalkRouteInit {
   points: (Pt | string)[];
@@ -163,6 +245,9 @@ export interface WalkSimProps {
   span?: number;
   fov?: number;
   reveal?: boolean;
+  memoryError?: PerLeg<MemoryError>;
+  countSlip?: PerLeg<{ atM: number; paces: number }>;
+  partner?: Partner;
   tasks?: string[];
   alt?: string;
 }
@@ -183,6 +268,16 @@ const TASKS: Record<string, string> = {
   "night-leg": "לכו רגל בלילה, והגיעו במרחק של עד 80 מ׳ מסופה.",
   relocate:
     "לכו באזימוט עד קו עצירה, וסמנו את מיקומכם במרחק של עד 100 מ׳ מהמיקום האמיתי.",
+  "notice-mismatch":
+    "לכו רגל בלי מפה, ועצרו (״עצירה״) בתוך 150 מ׳ מהרגע שבו כבר אפשר היה לדעת שמשהו לא מתאים לזיכרון, לא לפניו.",
+  "open-right":
+    "פתחו את המפה רק אחרי שעצרתם בנקודה שבה כבר היה סימן לטעות או אחריה.",
+  "pair-catch":
+    "השוו עם בן או בת הזוג אחרי שהופיעה אי־הסכמה, ועצרו בתוך 150 מ׳ ממנה.",
+  "exercise-done":
+    "לכו את כל רגלי התרגיל בלי מפה, והגיעו במרחק של עד 100 מ׳ מהיעד האחרון.",
+  "debrief-source":
+    "בתחקיר, בחרו את מקור הטעות העיקרי ברגל שיש בה טעות, והשוו לאבחון של הסימולציה.",
 };
 
 const METHOD_HE: Record<WalkMethod, string> = {
@@ -367,18 +462,34 @@ export default function WalkSim(props: WalkSimProps) {
           : plan
             ? plan.points[0]
             : [map.terrain.width / 2, map.terrain.height / 2];
-    const bearing = lf
-      ? Math.round(lf.magAz) % 360
-      : Math.round(gridToMagnetic(props.heading ?? 0)) % 360;
+    const closedFig = CLOSED_MODES.includes(md);
+    const remembered =
+      closedFig && plan && lf
+        ? legMemory(map, plan, leg - 1, {
+            pacesPer100m: props.pacesPer100m,
+            error: perLeg(props.memoryError, leg - 1),
+          }).magAz
+        : null;
+    const bearing = remembered !== null
+      ? Math.round(remembered) % 360
+      : lf
+        ? Math.round(lf.magAz) % 360
+        : Math.round(gridToMagnetic(props.heading ?? 0)) % 360;
     return {
       at: start,
       leg,
       bearing,
-      heading: props.heading ?? (lf ? lf.gridAz : 0),
+      heading:
+        props.heading ??
+        (remembered !== null
+          ? magneticToGrid(bearing)
+          : lf
+            ? lf.gridAz
+            : 0),
       method: props.method ?? ("marks" as WalkMethod),
       night: props.night ?? md === "night",
       visibility: props.visibility ?? 25000,
-      mapOpen: props.mapOpen ?? true,
+      mapOpen: props.mapOpen ?? !closedFig,
       reveal: props.reveal ?? false,
       center:
         props.center ??
@@ -438,6 +549,17 @@ export default function WalkSim(props: WalkSimProps) {
   const [reliefDist, setReliefDist] = useState<number>(400);
   const [caughtNow, setCaughtNow] = useState<string | null>(null);
   const [dbgLeg, setDbgLeg] = useState<number>(1);
+  const [cardOn, setCardOn] = useState(true);
+  const [opening, setOpening] = useState<{
+    verdict: OpeningVerdict;
+    at: number;
+  } | null>(null);
+  const [compareAt, setCompareAt] = useState<number | null>(null);
+  const [ex, setEx] = useState<ExState>(emptyEx);
+  const stopLog = useRef<{ est: number | null; noticedS: number | null }>({
+    est: null,
+    noticedS: null,
+  });
   const fromStep = useRef(false);
   const walks = useRef(0);
   const dotRef = useRef<{ trail: Pt[]; dot: Pt } | null>(null);
@@ -460,7 +582,11 @@ export default function WalkSim(props: WalkSimProps) {
     (props.showMe ??
       (mode === "detour" || mode === "relief" || mode === "debrief"));
   const truth =
-    reveal || mode === "debrief" || arrival !== null || stopped !== null;
+    reveal ||
+    mode === "debrief" ||
+    arrival !== null ||
+    stopped !== null ||
+    ex.done;
   const walkOpts = (): WalkOpts => ({
     method,
     seed: `${props.seed ?? 1}:${walks.current++}`,
@@ -485,6 +611,9 @@ export default function WalkSim(props: WalkSimProps) {
     setStopped(null);
     setNoticed(null);
     setDetourRes(null);
+    setOpening(null);
+    setCompareAt(null);
+    stopLog.current = { est: null, noticedS: null };
     setMsg("");
   };
 
@@ -493,10 +622,21 @@ export default function WalkSim(props: WalkSimProps) {
     if (!f) return;
     setLeg(n);
     setAt(f.from);
-    setBearing(Math.round(f.magAz) % 360);
-    setHeading(f.gridAz);
+    const remembered = CLOSED_MODES.includes(props.mode ?? "azimuth")
+      ? rememberedAz(n)
+      : null;
+    setBearing(Math.round(remembered ?? f.magAz) % 360);
+    setHeading(remembered !== null ? magneticToGrid(Math.round(remembered)) : f.gridAz);
     resetWalk(f.from);
   };
+  /** The azimuth the reader remembers for leg n (1-based), with their memory slip. */
+  const rememberedAz = (n: number): number | null =>
+    plan && legs[n - 1]
+      ? legMemory(map, plan, n - 1, {
+          pacesPer100m: props.pacesPer100m,
+          error: perLeg(props.memoryError, n - 1),
+        }).magAz
+      : null;
 
   const reset = () => {
     const s = initial();
@@ -518,6 +658,8 @@ export default function WalkSim(props: WalkSimProps) {
     setThumbs([]);
     setThumbArmed(false);
     setCaughtNow(null);
+    setCardOn(true);
+    setEx(emptyEx());
     arrivals.current = [];
     walks.current = 0;
     resetWalk(s.at);
@@ -543,11 +685,68 @@ export default function WalkSim(props: WalkSimProps) {
         if (typeof st.method === "string") setMethod(st.method as WalkMethod);
         if (typeof st.biasDeg === "number") setBias(st.biasDeg);
         if (typeof st.correctPace === "boolean") setCorrect(st.correctPace);
+        if (typeof st.memoryCard === "boolean") setCardOn(st.memoryCard);
         setMsg("");
       }),
     [legs],
   );
   useEffect(() => () => cancelAnimationFrame(rafRef.current), []);
+
+  // ------------------------------------------------------------------------------------------------------------
+  // chapter 8: what the reader remembers, and what the walk so far says about it
+
+  const closedMode = CLOSED_MODES.includes(mode);
+  const memory = useMemo(
+    () =>
+      closedMode && plan && lf
+        ? legMemory(map, plan, leg - 1, {
+            pacesPer100m: props.pacesPer100m,
+            night,
+            correctPace: correct,
+            marks: method === "marks",
+            error: perLeg(props.memoryError, leg - 1),
+          })
+        : null,
+    [closedMode, plan, leg, night, correct, method, map],
+  );
+  const slip = perLeg(props.countSlip, leg - 1);
+  /** The walk of this leg so far as the reader's count has it (the slip applied). */
+  const walkNow: WalkResult | null = useMemo(() => {
+    if (!closedMode || !lf || acc.track.length < 2) return null;
+    const gridAz = magneticToGrid(bearing);
+    const w = walkFromTrack(map, acc.track, {
+      intended: [acc.track[0].at, travel(acc.track[0].at, gridAz, lf.air)],
+      gridAz,
+      pacesPer100m: pp,
+    });
+    return slip ? withCountSlip(w, slip.atM, slip.paces) : w;
+  }, [closedMode, acc, lf, bearing, slip?.atM, slip?.paces]);
+  const lastPt = walkNow?.track[walkNow.track.length - 1];
+  const pacesNow = lastPt ? lastPt.paces : acc.paces;
+  const estNow = lastPt ? lastPt.est : acc.est;
+  const check: SelfCheck | null = useMemo(
+    () =>
+      walkNow && memory && plan ? selfCheck(map, memory, plan, walkNow) : null,
+    [walkNow, memory],
+  );
+  const pair = useMemo(
+    () =>
+      mode === "pair" && walkNow
+        ? pairCheck(map, walkNow, props.partner ?? {}, { pacesPer100m: pp })
+        : null,
+    [mode, walkNow],
+  );
+  const pairFirst = pair
+    ? [pair.firstCompass, pair.firstCount]
+        .filter((x): x is NonNullable<typeof x> => x !== null)
+        .sort((a, b) => a.noticeAt - b.noticeAt)[0]
+    : undefined;
+  const ground = walkNow ? groundTrendAt(walkNow.track, walkNow.track.length - 1) : null;
+  const exRun = useMemo(() => {
+    if (mode !== "exercise" || !ex.done || !plan) return null;
+    const d = debrief(map, plan, ex.walks, { noticed: ex.noticed });
+    return { rw: { plan, legs: ex.walks }, d, diag: diagnose(map, plan, ex.walks, d) };
+  }, [mode, ex, plan]);
 
   // ------------------------------------------------------------------------------------------------------------
   // what is seen (re-computed only when the walker moves)
@@ -591,7 +790,7 @@ export default function WalkSim(props: WalkSimProps) {
         : null,
     [acc, lf],
   );
-  const debriefRun = useMemo(() => {
+  const debriefRun0 = useMemo(() => {
     if (mode !== "debrief" || !plan) return null;
     const rw = walkRoute(map, plan, {
       method,
@@ -604,6 +803,10 @@ export default function WalkSim(props: WalkSimProps) {
     });
     return { rw, d: debrief(map, plan, rw.legs) };
   }, [mode, plan, method, bias, night, visibility, correct, map]);
+  const debriefRun = useMemo(
+    () => debriefRun0 ?? (exRun ? { rw: exRun.rw, d: exRun.d } : null),
+    [debriefRun0, exRun],
+  );
 
   // ------------------------------------------------------------------------------------------------------------
   // drawing
@@ -1328,9 +1531,26 @@ export default function WalkSim(props: WalkSimProps) {
 
   const stop = () => {
     learner();
-    const est = acc.est;
+    const est = closedMode ? estNow : acc.est;
     setStopped({ est });
     setNoticed(est);
+    if (closedMode) {
+      stopLog.current.est = est;
+      const first = check?.first;
+      if (first && est >= first.noticeAt) {
+        if (stopLog.current.noticedS === null) stopLog.current.noticedS = acc.trueM;
+        if (est - first.noticeAt <= NOTICE_WINDOW_M) done("notice-mismatch");
+      }
+      if (
+        mode === "pair" &&
+        pairFirst &&
+        compareAt !== null &&
+        compareAt >= pairFirst.noticeAt &&
+        est - pairFirst.noticeAt <= NOTICE_WINDOW_M
+      )
+        done("pair-catch");
+      return;
+    }
     if (
       tracking?.first &&
       est - tracking.first.noticeAt >= 0 &&
@@ -1353,6 +1573,53 @@ export default function WalkSim(props: WalkSimProps) {
     learner();
     setMapOpen(true);
     setOpens((n) => n + 1);
+    if (closedMode) {
+      const verdict = openingVerdict(check ?? NO_CHECK, {
+        openedAt: estNow,
+        stoppedAt: stopLog.current.est,
+      });
+      setOpening({ verdict, at: estNow });
+      if (verdict === "after-stop") done("open-right");
+      if (mode === "exercise")
+        setEx((e) => {
+          const opens = [...e.opens];
+          opens[leg - 1] = (opens[leg - 1] ?? 0) + 1;
+          return { ...e, opens };
+        });
+    }
+  };
+
+  /** Exercise: "הגעתי" ends the leg where the reader really stands; the next leg starts from there. */
+  const exerciseArrive = () => {
+    learner();
+    if (!walkNow || !plan) return setMsg("לכו קודם את הרגל.");
+    const walks = [...ex.walks, walkNow];
+    const noticedLegs = [...ex.noticed, stopLog.current.noticedS];
+    const opens = [...ex.opens];
+    opens[leg - 1] = opens[leg - 1] ?? 0;
+    if (leg < legs.length) {
+      const nextAz = rememberedAz(leg + 1);
+      setEx({ ...ex, walks, noticed: noticedLegs, opens });
+      setLeg(leg + 1);
+      const b = Math.round(nextAz ?? 0) % 360;
+      setBearing(b);
+      setHeading(magneticToGrid(b));
+      resetWalk(at);
+      setMapOpen(false);
+      setThumbArmed(false);
+      return;
+    }
+    setEx({ ...ex, walks, noticed: noticedLegs, opens, done: true });
+    setMapOpen(true);
+    setStopped(null);
+    if (dist(walkNow.end, plan.points[plan.points.length - 1]) <= 100)
+      done("exercise-done");
+  };
+  const pickSource = (n: number, src: ErrorSource) => {
+    learner();
+    setEx((e) => ({ ...e, picks: { ...e.picks, [n]: src } }));
+    const g = exRun?.diag[n - 1];
+    if (g && g.sources[0] !== "none" && g.sources[0] === src) done("debrief-source");
   };
 
   // pointer: drag in the view turns; in the map, drag pans; a click picks a mark / marks the position
@@ -1468,7 +1735,22 @@ export default function WalkSim(props: WalkSimProps) {
         {night && <span> · לילה</span>}
         {visibility < 25000 && <span> · טווח ראות {fmtM(visibility)}</span>}
       </p>
-      {lf && mode !== "lost" && mode !== "debrief" && (
+      {closedMode && lf && !ex.done && (
+        <p data-readout="leg" data-leg={leg}>
+          <b>רגל {leg}</b>
+          <span> מתוך {legs.length}</span>
+        </p>
+      )}
+      {closedMode && memory && !ex.done && (
+        <MemoryCard
+          memory={memory}
+          est={estNow}
+          shown={cardOn}
+          onToggle={() => (learner(), setCardOn((on) => !on))}
+          expectedMin={memory.timeAt(estNow)}
+        />
+      )}
+      {lf && mode !== "lost" && mode !== "debrief" && !closedMode && (
         <p data-readout="leg" data-leg={leg}>
           <b>רגל {leg}</b>
           <span> מתוך {legs.length}: אזימוט מגנטי </span>
@@ -1481,12 +1763,12 @@ export default function WalkSim(props: WalkSimProps) {
       {mode !== "debrief" && (
         <p>
           <span>זוגות צעדים: </span>
-          <b data-readout="paces" data-count={r0(acc.paces)}>
-            {r0(acc.paces)}
+          <b data-readout="paces" data-count={r0(pacesNow)}>
+            {r0(pacesNow)}
           </b>
           <span> ← הערכה </span>
-          <b data-readout="distance-est" data-metres={r0(acc.est)}>
-            {fmtM(acc.est)}
+          <b data-readout="distance-est" data-metres={r0(estNow)}>
+            {fmtM(estNow)}
           </b>
           {truth && (
             <>
@@ -1509,6 +1791,16 @@ export default function WalkSim(props: WalkSimProps) {
             </>
           )}
         </p>
+      )}
+      {closedMode && <GroundReadout trend={ground} />}
+      {mode === "pair" && (
+        <PairPanel
+          pair={pair}
+          est={estNow}
+          compared={compareAt !== null}
+          onCompare={() => (learner(), setCompareAt(estNow))}
+          navigatorAz={bearing}
+        />
       )}
       {last && (
         <p>
@@ -1581,7 +1873,7 @@ export default function WalkSim(props: WalkSimProps) {
             {fmtM(noticed)}
           </b>
           <span> של הליכה לפי הספירה.</span>
-          {tracking?.first && (
+          {!closedMode && tracking?.first && (
             <span>
               {" "}
               {tracking.first.kind === "missed"
@@ -1590,6 +1882,10 @@ export default function WalkSim(props: WalkSimProps) {
             </span>
           )}
         </p>
+      )}
+      {closedMode && stopped && check && <StopVerdict check={check} />}
+      {closedMode && opening && (
+        <OpeningReadout verdict={opening.verdict} at={opening.at} />
       )}
       {mode === "track" && events.length > 0 && (
         <ol class="walk-events" aria-label="מה צפוי בדרך">
@@ -1678,6 +1974,15 @@ export default function WalkSim(props: WalkSimProps) {
           </table>
         </div>
       )}
+      {exRun && (
+        <ExerciseTable
+          debrief={exRun.d}
+          diagnosis={exRun.diag}
+          picks={ex.picks}
+          opens={ex.opens}
+          onPick={pickSource}
+        />
+      )}
       {stopped && props.stopItems && props.stopItems.length > 0 && (
         <div class="walk-stop" role="region" aria-label="עצירה">
           <ol>
@@ -1710,18 +2015,19 @@ export default function WalkSim(props: WalkSimProps) {
       {text}
     </button>
   );
-  const canWalk = !stopped && mode !== "debrief";
+  const canWalk = !stopped && mode !== "debrief" && !ex.done;
   const walking =
+    closedMode ||
     mode === "azimuth" ||
     mode === "night" ||
     mode === "track" ||
     mode === "detour" ||
     mode === "lost" ||
     mode === "relief";
-  const closable = props.closable ?? props.mapOpen === false;
+  const closable = props.closable ?? (props.mapOpen === false || closedMode);
   const controls = (
     <div class="walk-panel">
-      {mode !== "debrief" && (
+      {mode !== "debrief" && !ex.done && (
         <>
           <WideSlider
             label="המצפן: אזימוט מגנטי שנקבע"
@@ -1755,7 +2061,8 @@ export default function WalkSim(props: WalkSimProps) {
       )}
       {canWalk &&
         walking &&
-        (mode === "azimuth" ||
+        (closedMode ||
+          mode === "azimuth" ||
           mode === "night" ||
           mode === "track" ||
           mode === "detour") && (
@@ -1778,7 +2085,8 @@ export default function WalkSim(props: WalkSimProps) {
           </div>
         )}
       {canWalk &&
-        (mode === "azimuth" ||
+        (closedMode ||
+          mode === "azimuth" ||
           mode === "night" ||
           mode === "track" ||
           mode === "detour") && (
@@ -1875,8 +2183,17 @@ export default function WalkSim(props: WalkSimProps) {
           {button("לכו באזימוט עד דרך או ואדי", relocate)}
         </div>
       )}
+      {canWalk && mode === "exercise" && lf && (
+        <div class="group" role="group" aria-label="סיום רגל">
+          {button("הגעתי", exerciseArrive)}
+        </div>
+      )}
       {canWalk &&
-        (mode === "azimuth" || mode === "night" || mode === "track") &&
+        (closedMode ||
+          mode === "azimuth" ||
+          mode === "night" ||
+          mode === "track") &&
+        mode !== "exercise" &&
         lf && (
           <div class="group" role="group" aria-label="סיום רגל">
             {button("הגעתי", arrive)}
@@ -1968,7 +2285,7 @@ export default function WalkSim(props: WalkSimProps) {
   const seenNow = seen
     .filter((s) => s.visible && Math.abs(relAngle(s.gridAz, heading)) < fov / 2)
     .map((s) => s.landmark.label);
-  const live = `מבט לאזימוט מגנטי ${magH} מעלות. ${seenNow.length ? `נראים: ${seenNow.join(", ")}.` : "אין עצם בולט בשדה הראייה."} ספרתם ${r0(acc.paces)} זוגות צעדים.${mapOpen ? "" : " המפה סגורה."}`;
+  const live = `מבט לאזימוט מגנטי ${magH} מעלות. ${seenNow.length ? `נראים: ${seenNow.join(", ")}.` : "אין עצם בולט בשדה הראייה."} ספרתם ${r0(pacesNow)} זוגות צעדים.${mapOpen ? "" : " המפה סגורה."}`;
 
   return (
     <div class={`walk-sim${night ? " night" : ""}`}>

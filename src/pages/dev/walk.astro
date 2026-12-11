@@ -6,6 +6,8 @@ import '~/styles/lesson.css';
 
 const leg = { points: ['village-1', 'peak-9'] };
 const full = { points: ['village-1', 'peak-9', 'spring-1', 'trig'] };
+const closedLeg = { points: ['building-1', 'village-1'] };
+const exercise = { points: ['village-1', 'building-1', 'peak-3', 'peak-4'] };
 const gorge: [number, number][][] = [[[2100, 1100], [2300, 1100], [2300, 1300], [2100, 1300]]];
 ---
 
@@ -20,5 +22,8 @@ const gorge: [number, number][][] = [[[2100, 1100], [2300, 1100], [2300, 1300], 
     <section class="sheet"><h2 class="ltr">lost</h2><WalkSim id="dev-lost" mode="lost" start="peak-9" heading={120} tasks={['relocate']} /></section>
     <section class="sheet"><h2 class="ltr">map closed</h2><WalkSim id="dev-closed" mode="azimuth" route={leg} mapOpen={false} /></section>
     <section class="sheet"><h2 class="ltr">debrief</h2><WalkSim id="dev-debrief" mode="debrief" route={full} method="glance" biasDeg={4} /></section>
+    <section class="sheet"><h2 class="ltr">closed (8.1, 8.2): azimuth remembered 5° too low, a bead lost at 500 m</h2><WalkSim id="dev-closed-mem" mode="closed" preset="hills2" route={closedLeg} correctPace memoryError={{ azimuthDeg: -5 }} countSlip={{ atM: 500, paces: -65 }} tasks={['notice-mismatch', 'open-right']} stopItems={['(פריטי העצירה באים מהשיעור)']} /></section>
+    <section class="sheet"><h2 class="ltr">pair (8.3): navigator 5°, partner 0</h2><WalkSim id="dev-pair" mode="pair" preset="hills2" route={closedLeg} correctPace biasDeg={5} partner={{ biasDeg: 0 }} tasks={['pair-catch']} /></section>
+    <section class="sheet"><h2 class="ltr">exercise (8.4): three legs, map closed</h2><WalkSim id="dev-exercise" mode="exercise" preset="hills2" route={exercise} correctPace biasDeg={6} countSlip={[null, { atM: 400, paces: -65 }, null]} tasks={['exercise-done', 'debrief-source']} /></section>
   </div>
 </BaseLayout>

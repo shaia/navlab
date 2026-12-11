@@ -346,6 +346,24 @@ export function signedLateral(line: readonly Pt[], p: Pt): number {
   return rel > 0 ? q.d : -q.d;
 }
 
+/**
+ * Signed lateral distance of a leg's end point: as signedLateral, but a point past the line's last point is measured
+ * from the line's extension (straight on beyond the end), so walking too far is not reported as a sideways error.
+ */
+export function endLateral(line: readonly Pt[], p: Pt): number {
+  const n = line.length;
+  if (n < 2) return 0;
+  const a = line[n - 2];
+  const b = line[n - 1];
+  const len = Math.max(dist(a, b), 1e-9);
+  const ux = (b[0] - a[0]) / len;
+  const uy = (b[1] - a[1]) / len;
+  const beyond = (p[0] - b[0]) * ux + (p[1] - b[1]) * uy;
+  if (beyond <= 0) return signedLateral(line, p);
+  // right of the walking direction (x east, y north) is positive
+  return (p[0] - b[0]) * uy - (p[1] - b[1]) * ux;
+}
+
 function inPolygon(p: Pt, poly: readonly Pt[]): boolean {
   let inside = false;
   for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
@@ -1798,7 +1816,7 @@ export interface DebriefLeg {
   estimatedLength: number;
   /** walked − planned, metres */
   distanceError: number;
-  /** signed lateral error at the end of the leg, metres (positive: to the right) */
+  /** signed lateral error at the end of the leg, metres (positive: to the right); past the end, from the line's extension */
   lateralEnd: number;
   /** the end's distance from the planned waypoint, metres */
   endError: number;
@@ -1857,7 +1875,7 @@ export function debrief(
       walkedLength: w.trueDistance,
       estimatedLength: w.distanceEstimated,
       distanceError: w.trueDistance - f.length,
-      lateralEnd: signedLateral(f.path, w.end),
+      lateralEnd: endLateral(f.path, w.end),
       endError: dist(w.end, plan.points[i + 1]),
       plannedMinutes: f.minutes,
       walkedMinutes: w.minutes,

@@ -88,3 +88,36 @@
   background: var(--paper-2);
   font-weight: 600;
 }
+
+/* Chapter 8: the card of what the reader remembers, the partner's panel and the exercise debrief. */
+.walk-card {
+  padding: 8px 12px;
+  border: 1px solid var(--rule);
+  border-inline-start: 4px solid var(--accent);
+  border-radius: var(--radius-sm);
+  background: var(--paper-2);
+  min-width: 0;
+}
+.walk-card p {
+  margin: 4px 0;
+}
+.walk-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  justify-content: space-between;
+}
+.walk-card-list {
+  margin: 2px 0 6px;
+  padding-inline-start: 1.3em;
+  font-size: 0.88rem;
+}
+.walk-diag td {
+  white-space: normal;
+  vertical-align: top;
+  min-width: 6rem;
+}
+.walk-diag .walk-pick .toggle {
+  margin: 2px;
+}
