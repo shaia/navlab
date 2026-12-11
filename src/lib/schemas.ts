@@ -331,4 +331,4 @@ export const workbookSchema = z.object({
   });
 
 /** End-of-chapter summary: what to remember and how to solve the chapter's problems. */
-export const summarySchema = z.object({ chapter: z.number().int().min(0).max(9), title: z.string() });
+export const summarySchema = z.object({ chapter: z.number().int().min(0).max(10), title: z.string() });
