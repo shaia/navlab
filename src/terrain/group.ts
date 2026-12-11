@@ -8,7 +8,8 @@
  *
  * MODEL SPECIFICATION
  *   System      A path (a polyline on a generated map, e.g. a route's path), n walkers (default DEFAULT_WALKERS) in
- *               single file; walker 0 is the leader; with a sweep, walker n − 1 is the sweep. Positions are arc
+ *               single file; walker 0 is the leader; a sweep, when there is one, is one more person behind them (the
+ *               group keeps its n walkers). Positions are arc
  *               lengths along the path (the walker at the back starts at 0, the others SPACING_M apart in front).
  *   Dynamics    - Speed: every walker has a comfortable fraction of Naismith's pace, drawn (seeded) as
  *                 1 + SPEED_SD_FRAC × a standard normal, kept within [SPEED_MIN_FRAC, SPEED_MAX_FRAC]; all n are
@@ -53,7 +54,7 @@
  *               who stop to look or to tie a lace, a gap that someone closes by running, voices and whistles, phones,
  *               dusk, and a real person's attention. A real column's gaps are lumpier than this.
  *   Valid when  Paths up to the sheet's size, 2 to about 30 walkers.
- *   Failure     A path with no junction can have no separation. Fewer than 2 walkers, a slow walker that is the sweep,
+ *   Failure     A path with no junction can have no separation. Fewer than 2 walkers, a slow walker outside the group,
  *   modes       or a speeds list of the wrong length throws a RangeError.
  */
 
@@ -301,25 +302,28 @@ export function inContact(m: GeneratedMap, a: Pt, b: Pt): boolean {
 
 /** Run a group along a path. Deterministic in the options. */
 export function simulateGroup(m: GeneratedMap, path: readonly Pt[], opts: GroupOpts = {}): GroupRun {
-  const n = opts.walkers ?? DEFAULT_WALKERS;
-  if (!Number.isInteger(n) || n < 2) throw new RangeError('a group needs at least 2 walkers');
+  // `walkers` counts the group (the leader included); a sweep is one more person, added behind the last walker, so
+  // switching the sweep on never removes a walker from the group
+  const nGroup = opts.walkers ?? DEFAULT_WALKERS;
+  if (!Number.isInteger(nGroup) || nGroup < 2) throw new RangeError('a group needs at least 2 walkers');
   const pace = opts.pace ?? 'own';
-  const sweep = !!opts.sweep && n >= 3;
+  const sweep = !!opts.sweep;
+  const n = nGroup + (sweep ? 1 : 0);
   const wait = !!opts.waitAtJunctions;
   const countEvery = opts.countEveryMin ?? COUNT_EVERY_MIN_DEFAULT;
   const sweepIdx = sweep ? n - 1 : -1;
-  if (opts.speeds && opts.speeds.length !== n) throw new RangeError('speeds needs one fraction per walker');
+  if (opts.speeds && opts.speeds.length !== nGroup) throw new RangeError('speeds needs one fraction per walker');
 
   const r = rng(seedOf(opts.seed ?? 1));
-  const drawn = Array.from({ length: n }, () => Math.max(SPEED_MIN_FRAC, Math.min(SPEED_MAX_FRAC, 1 + SPEED_SD_FRAC * gauss(r))));
+  const drawn = Array.from({ length: nGroup }, () => Math.max(SPEED_MIN_FRAC, Math.min(SPEED_MAX_FRAC, 1 + SPEED_SD_FRAC * gauss(r))));
   const frac = opts.speeds ? [...opts.speeds] : drawn;
   if (opts.slow) {
-    const idx = opts.slow.index ?? (sweep ? n - 2 : n - 1);
-    if (idx === sweepIdx) throw new RangeError('the sweep cannot be the slow walker');
+    const idx = opts.slow.index ?? nGroup - 1;
+    if (idx < 0 || idx >= nGroup) throw new RangeError('the slow walker must be one of the group');
     frac[idx] = opts.slow.frac ?? STRAGGLER_SPEED_FRAC;
   }
-  const participants = frac.filter((_, i) => i !== sweepIdx);
-  if (sweep) frac[sweepIdx] = Math.max(...participants);
+  const participants = [...frac];
+  if (sweep) frac.push(Math.max(...participants));
   const mult = frac.map((f, i) => (i === 0 && pace === 'slowest' ? Math.min(...participants) : f));
   const walkers: WalkerInfo[] = frac.map((f, i) => ({ index: i, role: i === 0 ? 'leader' : i === sweepIdx ? 'sweep' : 'walker', speedFrac: f }));
 
@@ -411,15 +415,15 @@ export function simulateGroup(m: GeneratedMap, path: readonly Pt[], opts: GroupO
   const endT = frames[frames.length - 1].t;
   const counts: HeadCount[] = [];
   if (countEvery > 0) {
-    for (let c = countEvery; c < endT - 1e-9; c += countEvery) counts.push(countOf(frames, n, c, 'scheduled'));
+    for (let c = countEvery; c < endT - 1e-9; c += countEvery) counts.push(countOf(frames, nGroup, c, 'scheduled'));
   }
-  if (finishedAt !== null) counts.push(countOf(frames, n, finishedAt, 'arrival'));
+  if (finishedAt !== null) counts.push(countOf(frames, nGroup, finishedAt, 'arrival'));
 
   const run: GroupRun = {
     path: [...path],
     length: L,
     junctions,
-    opts: { walkers: n, pace, sweep, waitAtJunctions: wait, countEveryMin: countEvery },
+    opts: { walkers: nGroup, pace, sweep, waitAtJunctions: wait, countEveryMin: countEvery },
     walkers,
     frames,
     atRisk,
@@ -433,7 +437,8 @@ export function simulateGroup(m: GeneratedMap, path: readonly Pt[], opts: GroupO
 
 function countOf(frames: readonly Frame[], n: number, t: number, kind: HeadCount['kind']): HeadCount {
   const f = frames[Math.min(frames.length - 1, Math.max(0, Math.round(t / DT_MIN)))];
-  const missing = f.strayed.map((s, i) => (s ? i : -1)).filter((i) => i >= 0);
+  // the count is of the group: a sweep (an extra person behind it, never at risk) is not counted
+  const missing = f.strayed.slice(0, n).map((s, i) => (s ? i : -1)).filter((i) => i >= 0);
   return { t: f.t, present: n - missing.length, expected: n, missing, kind };
 }
 

@@ -64,12 +64,14 @@ describe("the walk", () => {
     expect(b.frames).toEqual(a.frames);
     expect(c.walkers.map((w) => w.speedFrac)).not.toEqual(a.walkers.map((w) => w.speedFrac));
   });
-  it("a toggle does not change anyone's speed: the draw is the same with and without the sweep", () => {
+  it("a sweep is one more person behind the group: nobody's speed changes and nobody is removed", () => {
     const off = simulateGroup(hills, path, { seed: 5 });
     const on = simulateGroup(hills, path, { seed: 5, sweep: true });
-    expect(on.walkers.slice(0, 7).map((w) => w.speedFrac)).toEqual(off.walkers.slice(0, 7).map((w) => w.speedFrac));
-    expect(on.walkers[7].role).toBe("sweep");
-    expect(on.walkers[7].speedFrac).toBe(Math.max(...off.walkers.slice(0, 7).map((w) => w.speedFrac)));
+    expect(on.walkers).toHaveLength(9);
+    expect(on.walkers.slice(0, 8).map((w) => w.speedFrac)).toEqual(off.walkers.map((w) => w.speedFrac));
+    expect(on.walkers[8].role).toBe("sweep");
+    expect(on.walkers[7].role).toBe("walker");
+    expect(on.walkers[8].speedFrac).toBe(Math.max(...off.walkers.map((w) => w.speedFrac)));
     expect(on.walkers[0].role).toBe("leader");
   });
   it("speeds stay within the limits of the model", () => {
@@ -95,10 +97,10 @@ describe("the walk", () => {
     expect(last.arcs[0]).toBeCloseTo(pathLength(path), 6);
     expect(columnLength(last)).toBeLessThanOrEqual(7 * SPACING_M + 1e-6);
   });
-  it("a group needs two walkers; speeds one per walker; the sweep is not the slow walker", () => {
+  it("a group needs two walkers; speeds one per walker; the slow walker is one of the group", () => {
     expect(() => simulateGroup(hills, path, { walkers: 1 })).toThrow(RangeError);
     expect(() => simulateGroup(hills, path, { speeds: [1, 1] })).toThrow(RangeError);
-    expect(() => simulateGroup(hills, path, { sweep: true, slow: { index: 7 } })).toThrow(RangeError);
+    expect(() => simulateGroup(hills, path, { sweep: true, slow: { index: 8 } })).toThrow(RangeError);
   });
 });
 
@@ -138,13 +140,18 @@ describe("recorded scene: waiting at junctions and a sweep keep everyone in cont
     expect(waiting.frames.some((f) => f.waiting)).toBe(true);
     for (const j of waiting.junctions) {
       const f = waiting.frames.find((fr) => fr.arcs[0] > j.s + 1e-6)!;
-      expect(columnLength(f)).toBeLessThanOrEqual(7 * SPACING_M + 12);
+      expect(columnLength(f)).toBeLessThanOrEqual(8 * SPACING_M + 12);
     }
   });
-  it("the column still stretches between junctions (about 400 m), because each walks at their own pace", () => {
+  it("the column still stretches between junctions (about 620 m), because each walks at their own pace", () => {
     const st = runStats(waiting);
-    expect(st.maxColumnM).toBeCloseTo(396, -1);
-    expect(st.minutes).toBeCloseTo(94.3, 0);
+    expect(st.maxColumnM).toBeCloseTo(624, -1);
+    expect(st.minutes).toBeCloseTo(115.9, 0);
+  });
+  it("a sweep without waiting does not help the walkers behind a fast leader: six are cut off at the first junction", () => {
+    const swept = simulateGroup(hills, path, { speeds: SPEEDS, pace: "own", sweep: true });
+    expect(swept.atRisk.filter((a) => a.junction === 0).length).toBe(6);
+    expect(swept.counts[0].present).toBe(2);
   });
   it("waiting alone (no sweep) also keeps everyone, and the walk takes about 116 minutes", () => {
     const w = simulateGroup(hills, path, { speeds: SPEEDS, waitAtJunctions: true });
@@ -197,7 +204,8 @@ describe("recorded scene: the straggler", () => {
   });
   it("with a sweep behind the slow walker, nobody is cut off", () => {
     const swept = simulateGroup(hills, path, { speeds: EVEN, sweep: true, slow: {} });
-    expect(swept.walkers[6].speedFrac).toBe(STRAGGLER_SPEED_FRAC);
+    expect(swept.walkers[7].speedFrac).toBe(STRAGGLER_SPEED_FRAC);
+    expect(swept.walkers[8].role).toBe("sweep");
     expect(swept.atRisk).toEqual([]);
     expect(swept.counts.every((c) => c.present === 8)).toBe(true);
   });

@@ -21,7 +21,7 @@
  *   scene       'free' | 'straggler'. 'straggler': one slow walker (`slow`), the toggles start off, and, once a head count
  *               shows someone missing (or `reveal`), the place and minute where they left the route and where they were
  *               last seen are drawn. Default 'free'.
- *   walkers     number of walkers (leader and, with a sweep, the sweep included). Default 8.
+ *   walkers     number of walkers in the group (the leader included). A sweep is one more person behind them. Default 8.
  *   seed        seed of the walkers' speeds. Default 1.
  *   speeds      each walker's fraction of Naismith's pace, instead of the seeded draw (one per walker).
  *   slow        { index?, frac? }: one slow walker. Default in the straggler scene: the last walker, half of Naismith's pace.
@@ -184,7 +184,8 @@ export default function GroupSim(props: GroupSimProps) {
   const endT = run.frames[run.frames.length - 1].t;
   const tt = Math.min(t, endT);
   const frame = frameAt(run, tt);
-  const on = frame.strayed.map((s, i) => (s ? -1 : i)).filter((i) => i >= 0);
+  // walkers of the group on the route (a sweep, an extra person behind the group, is not counted)
+  const on = frame.strayed.slice(0, n).map((s, i) => (s ? -1 : i)).filter((i) => i >= 0);
 
   const steps = props.steps;
   const [order, setOrder] = useState<number[]>(() => (steps ? shuffled(steps.length, `${props.id}:order`) : []));
@@ -390,7 +391,7 @@ export default function GroupSim(props: GroupSimProps) {
 
     // the walkers
     const pts = frame.at.map((p) => S(p));
-    for (let i = n - 1; i >= 0; i--) {
+    for (let i = run.walkers.length - 1; i >= 0; i--) {
       const [x, y] = pts[i];
       const role = run.walkers[i].role;
       const lost = frame.strayed[i];
