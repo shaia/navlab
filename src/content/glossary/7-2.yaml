@@ -1,0 +1,36 @@
+# Terms first defined in lesson 7.2 (continuous tracking on the map).
+# Verified facts: .claude/sources/facts-2026-12-10.md, Chapters 6–7 Addendum §7.2: [FM01] F-10b (thumbing, the map
+# folded small, the thumb "directly next to" the location), 11-6b(1)(a) and 11-6c (the map oriented while moving),
+# 11-6a(11) (confirm the position at every known feature; the pace count begins anew); [PAPO] (folded small, double fold
+# so the next control stays visible; map setting); [STEP] (thumbing and folding the map as first-level techniques);
+# [B5] (the route description is there "לזהות במהירות בשטח כל סטייה"); [4X4] ("לבדוק שוב את סיפור הדרך").
+# NOT attested in Hebrew: "שיטת האגודל", "מעקב רציף" (addendum, Hebrew terms). "סימון באגודל", "קיפול מפה" and
+# "התמונה הצפויה" are the course's own terms.
+- id: thumbing
+  term: סימון באגודל
+  en: thumbing
+  definition: >-
+    שיטה לעקוב כל הזמן אחרי המיקום על המפה: מקפלים את המפה קטן, ומחזיקים את האגודל ממש ליד המקום שבו אתם נמצאים
+    עכשיו. בכל תוואי שמזהים בשטח ובמפה מזיזים את האגודל אליו, ובין תוואי לתוואי מקדמים אותו לפי ספירת הצעדים. כך לא
+    צריך לחפש את עצמכם על כל המפה בכל מבט. שם של הקורס; באנגלית thumbing, ובמטרות השיעור "שיטת האגודל".
+  reject: []
+  lesson: '7.2'
+
+- id: map-folding
+  term: קיפול מפה
+  en: folding the map
+  definition: >-
+    קיפול הגיליון כך שגלויים רק הרגל שהולכים בה והרגל הבאה, עם מעט שטח מסביבן. מפה מקופלת קל להחזיק ברוח, לכוון
+    ולהניח עליה אגודל. בכל נקודת ציר מקפלים מחדש לרגל הבאה.
+  reject: []
+  lesson: '7.2'
+
+- id: expected-picture
+  term: התמונה הצפויה
+  en: expected picture (of a leg)
+  definition: >-
+    מה שאמור להופיע ברגל, לפי סיפור הדרך: הקווים שחוצים (דרכים, ואדיות), העצמים שבצד הרגל ובאיזה צד, והתבליט (עולים,
+    יורדים, ראש רכס), כל אחד עם המרחק, הצעדים הכפולים והדקות שבהם הוא צפוי. בשטח משווים אליה כל הזמן: האירוע הצפוי
+    הראשון שלא הגיע בזמן הוא הרגע לעצור ולבדוק.
+  reject: []
+  lesson: '7.2'

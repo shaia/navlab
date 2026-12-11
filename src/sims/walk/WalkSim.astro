@@ -1,0 +1,9 @@
+---
+/** <Spread figure={WalkSim} figureProps={{…}}>. The API (props, step keys, readouts, tasks) is in the header of WalkSim.tsx. */
+import WalkSim, { type WalkSimProps } from './WalkSim';
+import '../compass/compass.css';
+import './walk.css';
+type Props = WalkSimProps;
+---
+
+<WalkSim client:visible {...Astro.props} />

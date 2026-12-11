@@ -1,0 +1,35 @@
+# Terms first defined in lesson 7.3 (navigating by relief).
+# Verified facts: .claude/sources/facts-2026-12-10.md, Chapters 6–7 Addendum §7.3 and "Hebrew terms (Chapters 6–7)".
+# "ניווט לפי תבליט" and "שמירה על גובה" are NOT attested in any source found: the course coins "ניווט לפי תבליט" and
+# "הליכה בגובה קבוע" and says so in the lesson ("הסתמכות על תבליט" is attested in [4X4]). "גס" / "עדין" follow the
+# principle quoted by הניווטיה [NIV] (secondary); FM 3-25.26 11-6b(2)(c) calls the same split area navigation and
+# point navigation. Contouring follows [OACT10] ("contour across a hillside, neither gaining nor losing height").
+- id: relief-navigation
+  term: ניווט לפי תבליט
+  en: navigating by relief (following terrain features)
+  definition: >-
+    הליכה לאורך קווים שכתובים במפה בקווי הגובה: אפיק של ואדי, קו רכס, שלוחה, או קו גובה. הקו בשטח מוביל, וסטייה
+    הצידה מרגישים ברגליים, ולכן הטעות לא מצטברת כמו בהליכה באזימוט. צמתים ואוכפים הם נקודות האימות שלו, והמצפן
+    משמש לבחירת ענף ולבדיקת כיוון. זה המונח של הקורס; במקורות ישראליים נאמר גם "הסתמכות על תבליט".
+  reject: []
+  lesson: '7.3'
+
+- id: contouring
+  term: הליכה בגובה קבוע
+  en: contouring
+  definition: >-
+    הליכה לאורך מדרון בלי לעלות ובלי לרדת, כלומר לאורך קו גובה אחד. משמשת להגיע אל יעד שנמצא באותו גובה, למשל
+    מעיין במקום שבו קו הגובה חוצה ואדי. קל לסטות בה למטה או למעלה בלי לשים לב, ולכן בודקים: מכוונים אל עצם בולט
+    בגובה שלכם, ואומרים לעצמכם אם צריך לטפס, לרדת או לשמור על גובה. זה המונח של הקורס.
+  reject: []
+  lesson: '7.3'
+
+- id: coarse-fine-navigation
+  term: ניווט גס ועדין
+  en: coarse and fine navigation (area and point navigation)
+  definition: >-
+    חלוקה של רגל לשני חלקים: גס, הליכה מהירה ובטוחה לאורך קווים מובילים עד נקודת תקיפה ברורה; ועדין, הליכה איטית
+    עם מצפן, ספירת צעדים וחיפוש, בקטע הקצר מנקודת התקיפה אל היעד, ומעבר לו קו עצירה. FM 3-25.26 קורא לשני החלקים
+    ניווט לאזור וניווט לנקודה.
+  reject: []
+  lesson: '7.3'

@@ -1,0 +1,24 @@
+---
+/** Dev page: the chapter 7 walking simulation in each of its modes, for visual checks (not linked from the course). */
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import WalkSim from '~/sims/walk/WalkSim.astro';
+import '~/styles/lesson.css';
+
+const leg = { points: ['village-1', 'peak-9'] };
+const full = { points: ['village-1', 'peak-9', 'spring-1', 'trig'] };
+const gorge: [number, number][][] = [[[2100, 1100], [2300, 1100], [2300, 1300], [2100, 1300]]];
+---
+
+<BaseLayout title="הליכה בשטח (פיתוח)">
+  <div class="lesson">
+    <section class="sheet"><h2 class="ltr">azimuth</h2><WalkSim id="dev-az" mode="azimuth" route={leg} tasks={['walk-marks', 'compare-glance']} /></section>
+    <section class="sheet"><h2 class="ltr">azimuth, bias, glance, pace corrected</h2><WalkSim id="dev-az2" mode="azimuth" route={leg} method="glance" biasDeg={6} correctPace reveal /></section>
+    <section class="sheet"><h2 class="ltr">detour</h2><WalkSim id="dev-detour" mode="detour" preset="hills" start={[1800, 1200]} heading={95} obstacles={gorge} tasks={['detour-ok']} /></section>
+    <section class="sheet"><h2 class="ltr">track</h2><WalkSim id="dev-track" mode="track" route={leg} biasDeg={10} tasks={['thumb-3', 'notice-deviation']} stopItems={['(פריטי העצירה באים מהשיעור)']} /></section>
+    <section class="sheet"><h2 class="ltr">relief</h2><WalkSim id="dev-relief" mode="relief" start={[4575, 1175]} heading={200} tasks={['contour-ok']} /></section>
+    <section class="sheet"><h2 class="ltr">night</h2><WalkSim id="dev-night" mode="night" route={leg} visibility={1500} tasks={['night-leg']} /></section>
+    <section class="sheet"><h2 class="ltr">lost</h2><WalkSim id="dev-lost" mode="lost" start="peak-9" heading={120} tasks={['relocate']} /></section>
+    <section class="sheet"><h2 class="ltr">map closed</h2><WalkSim id="dev-closed" mode="azimuth" route={leg} mapOpen={false} /></section>
+    <section class="sheet"><h2 class="ltr">debrief</h2><WalkSim id="dev-debrief" mode="debrief" route={full} method="glance" biasDeg={4} /></section>
+  </div>
+</BaseLayout>

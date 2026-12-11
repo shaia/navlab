@@ -1,0 +1,42 @@
+# Terms first defined in lesson 7.1 (moving on an azimuth and a distance).
+# Verified facts: .claude/sources/facts-2026-12-10.md, Chapters 6–7 Addendum §7.1 (FM 3-25.26 5-3a, 9-4d, 11-6a).
+# None of the four Hebrew names is attested in a Hebrew navigation source: they are the course's own renderings of
+# FM 3-25.26's terms (keeping the pace count, adjusting it for the terrain, the 90° offset detour, a back azimuth to a
+# feature behind). The IDF's "עקיפת מכשולים" means going round hazards in general, not the 90° technique.
+- id: pace-tally
+  term: סימון המניין
+  en: keeping the pace count (pebbles, knots, notebook)
+  definition: >-
+    רישום מניין הצעדים מחוץ לראש: אבן שעוברת מכיס לכיס, קשר בחוט או סימן במחברת בכל 100 מ׳. לפי FM 3-25.26, "אל
+    תנסו לזכור את המניין". מה שנרשם אפשר לבדוק בכל רגע. את הסימון מאפסים בכל נקודה שבה המיקום מאושר על המפה.
+  reject: []
+  lesson: '7.1'
+
+- id: pace-correction
+  term: תיקון המניין לשטח
+  en: pace count adjustment
+  definition: >-
+    שינוי מספר הצעדים הכפולים ל-100 מ׳ מהכיול במישור, לפי מה שמשנה את אורך הצעד: שיפוע (בעלייה הצעד מתקצר, בירידה
+    מתארך), רוח, סוג הקרקע, גשם, ביגוד ונעליים, וראות. את המספרים לוקחים ממסלול כיול בשטח דומה, ולא מניחים שהצעד
+    במישור נשאר בכל מקום.
+  reject: []
+  lesson: '7.1'
+
+- id: box-detour
+  term: עקיפה בזוויות ישרות
+  en: box detour (90° offset)
+  definition: >-
+    עקיפת מכשול על קו האזימוט: פונים 90 מעלות לצד אחד וסופרים צעדים, חוזרים לאזימוט והולכים עד שעוברים את המכשול,
+    פונים 90 מעלות לצד השני וסופרים אותו מספר צעדים, וממשיכים באזימוט. רק הצעדים קדימה נספרים במניין הראשי. בסימולציה
+    של הקורס נקראת "עקיפה בריבוע".
+  reject: []
+  lesson: '7.1'
+
+- id: back-sight
+  term: כיוון לאחור
+  en: back sight (back azimuth to a feature behind)
+  definition: >-
+    בדיקת הקו כשאין עצם עזר לפנים: מכוונים את המצפן אל עצם שמאחור שנמצא על הקו (למשל נקודת ההתחלה). על הקו הקריאה
+    היא האזימוט החוזר. קריאה גדולה ממנו פירושה שאתם מימין לקו, וקטנה ממנו שאתם משמאל.
+  reject: []
+  lesson: '7.1'

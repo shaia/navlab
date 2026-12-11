@@ -1,0 +1,31 @@
+# Terms first defined in lesson 7.4 (night navigation).
+# Verified facts: .claude/sources/facts-2026-12-10.md, Chapters 6–7 Addendum §7.4 (NPS-R averted vision; FM 3-25.26
+# 9-5c stars, 11-7 night pace course) and the Chapter 4 Addendum (night). The Hebrew terms are the course's own:
+# none of the three is attested in a Hebrew navigation source.
+- id: averted-vision
+  term: ראייה צידית
+  en: averted vision
+  definition: >-
+    הסתכלות מעט לצד עצם עמום, מעליו או מתחתיו, במקום ישר אליו. בחושך התאים שרואים באור חלש נמצאים בשולי הרשתית,
+    ולכן עצם שמביטים בו ישירות "נעלם", ומבט מעט הצידה מחזיר אותו. אסטרונומים משתמשים בה כדי לראות כוכבים חלשים.
+  reject: []
+  lesson: '7.4'
+
+- id: guide-star
+  term: כוכב מנחה
+  en: guide star
+  definition: >-
+    כוכב בהיר, נמוך מעל האופק, שנמצא מעל כיוון ההליכה, והולכים לעברו בלילה בהיר במקום להסתכל כל הזמן במצפן. את
+    הכיוון קובעים קודם במצפן. כוכבים נעים לאורך הלילה, ולכן כוכב מנחה משמש לזמן מוגבל: בודקים אותו מול המצפן בכל
+    עצירה ומחליפים אותו כשסטה.
+  reject: []
+  lesson: '7.4'
+
+- id: night-pace
+  term: מניין לילה
+  en: night pace count
+  definition: >-
+    מספר הצעדים הכפולים ל-100 מ׳ שנמדד בהליכה על מסלול מדוד בלילה. בלילה הצעד קצר יותר מביום, ולכן מי שסופר בלילה
+    לפי המניין של היום עוצר לפני היעד. בניווט לילה סופרים רק לפי מניין לילה.
+  reject: []
+  lesson: '7.4'

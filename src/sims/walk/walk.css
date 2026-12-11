@@ -1,0 +1,90 @@
+/* Styles for the chapter 7 walking simulation: the view and the map are a canvas; panels follow the page theme. */
+
+.walk-sim .sim-stage canvas {
+  background: #e9e4d4;
+  touch-action: none;
+}
+
+.walk-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+}
+.walk-panel .group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.walk-panel .toggle:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.walk-lab {
+  font-size: 0.85rem;
+  color: var(--ink-2);
+}
+
+.walk-events {
+  margin: 4px 0;
+  padding-inline-start: 1.4em;
+  font-size: 0.88rem;
+}
+.walk-events li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: baseline;
+}
+
+.walk-stop {
+  margin: 6px 0;
+  padding: 8px 12px;
+  border: 1px solid var(--rule);
+  border-inline-start: 4px solid var(--accent);
+  border-radius: var(--radius-sm);
+  background: var(--paper-2);
+}
+.walk-stop ol {
+  margin: 0;
+  padding-inline-start: 1.3em;
+}
+
+.walk-table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+}
+.walk-table-wrap:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.walk-table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+.walk-table th,
+.walk-table td {
+  padding: 5px 8px;
+  text-align: start;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--rule);
+}
+.walk-table thead th {
+  font-weight: 600;
+  color: var(--ink-2);
+  background: var(--paper-2);
+}
+.walk-table tbody tr {
+  cursor: pointer;
+}
+.walk-table tbody tr.sel {
+  background: var(--paper-2);
+  font-weight: 600;
+}
