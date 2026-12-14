@@ -1,9 +1,7 @@
 /**
  * Draw a generated map onto a canvas, in the order a printed sheet is built up: paper, land cover, contours,
  * water, ways, buildings and points, the grid, then names. Each layer can be switched off, so a lesson can show
- * only contours, or the map without its grid. The `areas` layer (fictional firing zones, target areas with their
- * 200 m buffer, minefields: src/terrain/military.ts) is off by default and drawn over the points, under the names.
- * The `trails` layer (chapter 9: fictional marked trails in their colour with a white casing and a number, and the
+ * only contours, or the map without its grid. The `trails` layer (chapter 9: fictional marked trails in their colour with a white casing and a number, and the
  * nature reserve as a green outline with its name: src/terrain/trails.ts) is off by default; the trails are drawn over
  * the ways, under the points, and their numbers and the reserve's name over the points.
  */
@@ -14,10 +12,9 @@ import type { GeneratedMap } from '~/terrain/map';
 import { labelSpots } from '~/terrain/contours';
 import { drainageBasins, type DrainageBasinInfo } from '~/terrain/relief';
 import type { Pt } from '~/terrain/geo';
-import { TARGET_BUFFER_M, bufferOutline, trainingAreas } from '~/terrain/military';
 import { markedTrails, natureReserves } from '~/terrain/trails';
 import { pointAtArc } from '~/terrain/route';
-import { MAP, buildingBlock, contourStroke, firingZoneSymbol, label, minefieldSymbol, pointSymbol, reserveSymbol, targetAreaSymbol, trailNumber, trailStroke, wadiStroke, wayStroke } from './symbols';
+import { MAP, buildingBlock, contourStroke, label, pointSymbol, reserveSymbol, trailNumber, trailStroke, wadiStroke, wayStroke } from './symbols';
 
 export interface Layers {
   cover: boolean;
@@ -33,8 +30,6 @@ export interface Layers {
   gridLabels: boolean;
   hillshade: boolean;
   divides: boolean;
-  /** the fictional training areas of chapter 9 (src/terrain/military.ts): firing zones, target areas, minefields */
-  areas: boolean;
   /** the fictional marked trails and nature reserve of chapter 9 (src/terrain/trails.ts) */
   trails: boolean;
 }
@@ -53,7 +48,6 @@ export const ALL_LAYERS: Layers = {
   gridLabels: true,
   hillshade: false,
   divides: false,
-  areas: false,
   trails: false,
 };
 
@@ -288,29 +282,6 @@ export function drawMap(ctx: CanvasRenderingContext2D, v: View, m: GeneratedMap,
       }
       const [sx, sy] = toScreen(v, cx / r.polygon.length, top[1]);
       label(ctx, r.nameHe, sx, sy + 14, { size: 13, weight: 700, color: MAP.reserve });
-    }
-  }
-
-  if (layers.areas) {
-    const areas = trainingAreas(m);
-    for (const a of areas) {
-      const pts = scr(v, a.polygon);
-      if (a.kind === 'firing') {
-        firingZoneSymbol(ctx, pts);
-        for (const t of a.targets ?? []) targetAreaSymbol(ctx, scr(v, t), scr(v, bufferOutline(t, TARGET_BUFFER_M)));
-      } else minefieldSymbol(ctx, pts);
-    }
-    for (const a of areas) {
-      let cx = 0;
-      let cy = 0;
-      for (const p of a.polygon) {
-        cx += p[0];
-        cy += p[1];
-      }
-      const [sx, sy] = toScreen(v, cx / a.polygon.length, cy / a.polygon.length);
-      const first = a.targets?.[0];
-      const topY = first ? toScreen(v, 0, Math.max(...first.map((p) => p[1])))[1] - TARGET_BUFFER_M * v.ppm - 6 : sy;
-      label(ctx, a.nameHe, a.kind === 'firing' ? sx : sx + 14, a.kind === 'firing' ? Math.min(sy, topY) : sy - 14, { size: 13, weight: 700, color: MAP.zone });
     }
   }
 

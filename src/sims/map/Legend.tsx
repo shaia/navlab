@@ -4,7 +4,7 @@
  */
 
 import { useEffect, useRef } from 'preact/hooks';
-import { MAP, contourStroke, pointSymbol, wadiStroke, wayStroke, buildingBlock, firingZoneSymbol, minefieldSymbol, reserveSymbol, targetAreaSymbol, trailNumber, trailStroke, type PointKind, type WayKind } from './symbols';
+import { MAP, contourStroke, pointSymbol, wadiStroke, wayStroke, buildingBlock, reserveSymbol, trailNumber, trailStroke, type PointKind, type WayKind } from './symbols';
 
 type Swatch =
   | { kind: 'way'; way: WayKind }
@@ -15,9 +15,6 @@ type Swatch =
   | { kind: 'orchard' }
   | { kind: 'village' }
   | { kind: 'grid' }
-  | { kind: 'fire' }
-  | { kind: 'target' }
-  | { kind: 'mines' }
   | { kind: 'trail' }
   | { kind: 'reserve' };
 
@@ -39,13 +36,6 @@ export const LEGEND: { id: string; label: string; swatch: Swatch }[] = [
   { id: 'wood', label: 'חורש או יער', swatch: { kind: 'wood' } },
   { id: 'orchard', label: 'מטע', swatch: { kind: 'orchard' } },
   { id: 'grid', label: 'קו רשת (כל קילומטר)', swatch: { kind: 'grid' } },
-];
-
-/** The training-area entries: listed after the others only when the map shows the `areas` layer (`<Legend areas />`). */
-export const AREA_LEGEND: { id: string; label: string; swatch: Swatch }[] = [
-  { id: 'fire-zone', label: 'שטח אש (גבול אדום וקווים אלכסוניים)', swatch: { kind: 'fire' } },
-  { id: 'target-area', label: 'אזור מטרות (בקו מקווקו: 200 מ׳ סביבו)', swatch: { kind: 'target' } },
-  { id: 'minefield', label: 'שדה מוקשים (גדר וסימני אזהרה)', swatch: { kind: 'mines' } },
 ];
 
 /** The marked-trail entries (the course's own style): listed after the others only when the map shows the `trails` layer (`<Legend trails />`). */
@@ -90,19 +80,6 @@ function drawSwatch(ctx: CanvasRenderingContext2D, s: Swatch, w: number, h: numb
       buildingBlock(ctx, w / 2 + 3, h / 2 - 3, 2.5, 0.2);
       buildingBlock(ctx, w / 2 + 6, h / 2 + 4, 2.5, 0.2);
       break;
-    case 'fire':
-      firingZoneSymbol(ctx, [[6, 4], [w - 6, 4], [w - 6, h - 4], [6, h - 4]]);
-      break;
-    case 'target':
-      targetAreaSymbol(
-        ctx,
-        [[16, 8], [w - 16, 8], [w - 16, h - 8], [16, h - 8]],
-        [[8, 3], [w - 8, 3], [w - 8, h - 3], [8, h - 3]],
-      );
-      break;
-    case 'mines':
-      minefieldSymbol(ctx, [[7, 4], [w - 7, 4], [w - 7, h - 4], [7, h - 4]]);
-      break;
     case 'trail':
       trailStroke(ctx, 'red', line);
       trailNumber(ctx, 'red', '1', w / 2, h / 2 - 3);
@@ -141,9 +118,9 @@ function SwatchCanvas({ s }: { s: Swatch }) {
   return <canvas ref={ref} class="legend-swatch" width={44} height={22} aria-hidden="true" />;
 }
 
-export default function Legend({ only, areas, trails }: { only?: string[]; areas?: boolean; trails?: boolean }) {
+export default function Legend({ only, trails }: { only?: string[]; trails?: boolean }) {
   const base = only ? LEGEND.filter((l) => only.includes(l.id)) : LEGEND;
-  const items = [...base, ...(areas ? AREA_LEGEND : []), ...(trails ? TRAIL_LEGEND : [])];
+  const items = [...base, ...(trails ? TRAIL_LEGEND : [])];
   return (
     <section class="map-legend" aria-label="מקרא">
       <h4>מקרא</h4>

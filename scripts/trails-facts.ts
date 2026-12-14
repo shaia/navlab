@@ -14,7 +14,7 @@ import { PRESETS, isPreset } from '../src/terrain/presets.ts';
 import { landmarkById } from '../src/terrain/orientation.ts';
 import type { Pt } from '../src/terrain/geo.ts';
 import type { RoutePlan } from '../src/terrain/route.ts';
-import { pointInPolygon } from '../src/terrain/military.ts';
+import { pointInPolygon } from '../src/terrain/polygon.ts';
 import { legFactsWithTrails, markedTrails, natureReserves, routeTrailCheck, describeTrailCheck, sameColourMeetings, trailFullName, trailRefs, ON_TRAIL_M, ON_WAY_M, SAMPLE_M, trailRouteOk } from '../src/terrain/trails.ts';
 
 const args = process.argv.slice(2);

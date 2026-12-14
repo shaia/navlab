@@ -13,8 +13,6 @@
  *   center      the map point at the centre of the view, metres from the south-west corner. Default: the sheet's centre.
  *   span        the width of ground shown, metres. Default: the whole sheet.
  *   layers      a partial Layers (src/sims/map/draw.ts): which layers to draw. Default: all but hill shading and
- *               `areas` (the fictional training areas of chapter 9: firing zones, target areas with the 200 m buffer,
- *               minefields; only on the presets in src/terrain/military.ts; the legend lists them when it is on) and
  *               `trails` (chapter 9: the fictional marked trails, each in its colour with its number, and the nature
  *               reserve; only on the presets in src/terrain/trails.ts: hills, hills2, desert; off by default, and the
  *               legend lists them when it is on).
@@ -107,7 +105,6 @@ const LAYER_LABEL: Partial<Record<keyof Layers, string>> = {
   heights: 'גבהים',
   hillshade: 'הצללה',
   divides: 'פרשת מים',
-  areas: 'שטחי אש',
   trails: 'שבילים מסומנים',
 };
 const TASKS: Record<string, string> = {
@@ -581,7 +578,7 @@ export default function TopoMap(props: TopoMapProps) {
         onPointerUp={onPointerUp}
         cursor={tool === 'pan' && !props.onPick ? 'grab' : 'crosshair'}
       />
-      {props.legend && <Legend areas={layers.areas} trails={layers.trails} />}
+      {props.legend && <Legend trails={layers.trails} />}
     </div>
   );
 }

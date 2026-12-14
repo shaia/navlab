@@ -5,7 +5,6 @@ import TopoMap from '~/sims/map/TopoMap.astro';
 import { PRESETS } from '~/terrain/presets';
 import '~/styles/lesson.css';
 const names = Object.keys(PRESETS) as (keyof typeof PRESETS)[];
-const withAreas = ['desert', 'ridges'];
 const withTrails = ['hills', 'hills2', 'desert'];
 ---
 
@@ -21,11 +20,10 @@ const withTrails = ['hills', 'hills2', 'desert'];
             tools={['ruler', 'grid', 'azimuth']}
             layerChips={[
               'contours', 'water', 'ways', 'cover', 'grid', 'names', 'hillshade',
-              ...(withAreas.includes(n) ? (['areas'] as const) : []),
               ...(withTrails.includes(n) ? (['trails'] as const) : []),
             ]}
-            legend={n === 'hills' || withAreas.includes(n) || withTrails.includes(n)}
-            layers={{ ...(withAreas.includes(n) ? { areas: true } : {}), ...(withTrails.includes(n) ? { trails: true } : {}) }}
+            legend={n === 'hills' || withTrails.includes(n)}
+            layers={withTrails.includes(n) ? { trails: true } : {}}
           />
         </section>
       ))

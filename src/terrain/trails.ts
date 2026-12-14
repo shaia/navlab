@@ -49,7 +49,7 @@ import { dist, pathLength } from './geo';
 import { leastCostPath, simplify, smooth, type Way } from './features';
 import { streamNetwork } from './drainage';
 import { landmarkById } from './orientation';
-import { pointInPolygon } from './military';
+import { pointInPolygon } from './polygon';
 import { formatGridRef } from './gridref';
 import { legFacts, pointAtArc, projectOnPolyline, subPolyline, type LegFacts, type LegPlan, type RoutePlan } from './route';
 
@@ -146,7 +146,7 @@ interface PresetTrails {
  *   trail-3 green 3  a new footpath spring-1 → ruin-1 → peak-4, in the reserve.
  *   trail-4 black 4  a new footpath trig → peak-7 → peak-1 (the north-east).
  *   reserve          שמורת טבע עין חרוב: the southern block with both springs, the ruin and trail-3.
- * desert (seed navlab-desert-1; trails keep out of the chapter 9 training areas):
+ * desert (seed navlab-desert-1):
  *   trail-1 red 1    village-1 → trig along path-1 (an existing footpath, whole).
  *   trail-2 blue 2   the dirt track track-2 from village-1 to building-1, then a new footpath to peak-1.
  *   trail-3 green 3  a new footpath peak-5 → peak-1.

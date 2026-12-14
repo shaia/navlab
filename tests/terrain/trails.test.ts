@@ -4,7 +4,7 @@ import { PRESETS } from '~/terrain/presets';
 import { pathLength, type Pt } from '~/terrain/geo';
 import { landmarkById, landmarks } from '~/terrain/orientation';
 import { naismithMinutes, SNAP_TO_WAY, projectOnPolyline } from '~/terrain/route';
-import { isSimplePolygon, pathPolygonDistance, pointInPolygon, trainingAreas, TARGET_BUFFER_M } from '~/terrain/military';
+import { isSimplePolygon, pointInPolygon } from '~/terrain/polygon';
 import {
   DEFAULT_MIN_TRAIL_PCT,
   ON_TRAIL_M,
@@ -114,17 +114,6 @@ describe('the course trails', () => {
     expect(polylineGap(a, b)).toBeLessThan(SAME_COLOUR_GAP_M);
     expect(polylineGap(a, [[0, 400], [900, 400]])).toBeCloseTo(400, 6);
   });
-
-  it('keeps every trail out of the chapter 9 training areas and 200 m from the target areas', () => {
-    for (const m of [desert, ridges, hills, hills2]) {
-      for (const a of trainingAreas(m)) {
-        for (const t of markedTrails(m)) {
-          expect(t.points.some((p) => pointInPolygon(a.polygon, p))).toBe(false);
-          for (const tg of a.targets ?? []) expect(pathPolygonDistance(t.points, tg).d).toBeGreaterThan(TARGET_BUFFER_M);
-        }
-      }
-    }
-  });
 });
 
 describe('nature reserves', () => {
@@ -139,7 +128,7 @@ describe('nature reserves', () => {
     expect(natureReserves(plain)).toEqual([]);
   });
 
-  it('keeps villages and training areas out, and lies inside the sheet', () => {
+  it('keeps villages out, and lies inside the sheet', () => {
     for (const m of [hills, hills2, desert]) {
       const r = natureReserves(m)[0];
       for (const v of m.features.villages) expect(pointInPolygon(r.polygon, v.at)).toBe(false);
@@ -148,10 +137,6 @@ describe('nature reserves', () => {
         expect(y).toBeGreaterThanOrEqual(0);
         expect(x).toBeLessThanOrEqual(m.terrain.width);
         expect(y).toBeLessThanOrEqual(m.terrain.height);
-      }
-      for (const a of trainingAreas(m)) {
-        expect(a.polygon.some((p) => pointInPolygon(r.polygon, p))).toBe(false);
-        expect(r.polygon.some((p) => pointInPolygon(a.polygon, p))).toBe(false);
       }
     }
   });
