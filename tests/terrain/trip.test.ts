@@ -127,7 +127,7 @@ describe('the route note', () => {
   });
 });
 
-describe('lesson 10.3 scene (hills, village-1 along trail-1 to trig and back)', () => {
+describe('lesson 9.3 scene (hills, village-1 along trail-1 to trig and back)', () => {
   it('158.4 min by Naismith; × 1.25 with 45 min of breaks from 12:00 it ends at 16:03 against a 16:34 sunset; water 3.3 L north', () => {
     const hills = buildMap(PRESETS.hills);
     const H = (id: string) => landmarkById(hills, id)!.at;

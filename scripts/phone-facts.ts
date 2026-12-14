@@ -1,8 +1,8 @@
 /**
- * Phone facts on a generated map, for writing lesson 10.2 (the phone on a hike): where the course's simplified model gives
+ * Phone facts on a generated map, for writing lesson 9.2 (the phone on a hike): where the course's simplified model gives
  * coverage, which stretches of a route have none, what an offline rectangle covers, a battery plan on numbers the reader
  * would enter, a recorded track and the location message. Every number a lesson, question or workbook problem of lesson
- * 10.2 quotes from the figures comes from here (or from src/terrain/phone.ts in a test). The coverage is a COURSE MODEL
+ * 9.2 quotes from the figures comes from here (or from src/terrain/phone.ts in a test). The coverage is a COURSE MODEL
  * (range and line of sight to one antenna; constants at the top of src/terrain/phone.ts), not a network. There is no
  * default drain: every battery number below is an input the command line states.
  *

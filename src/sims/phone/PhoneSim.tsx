@@ -1,5 +1,5 @@
 /**
- * PhoneSim: lesson 10.2, the phone on a hike. A phone-shaped frame shows the generated map as a map app would: the
+ * PhoneSim: lesson 9.2, the phone on a hike. A phone-shaped frame shows the generated map as a map app would: the
  * position dot with its GPS error circle, map tiles only where there is a (simulated) cell signal or a downloaded area,
  * the route, a recorded track. Three modes: 'offline' (download an area that covers the whole route), 'battery' (a plan
  * on the reader's own numbers) and 'share' (a location message, only from a place with coverage).
@@ -9,8 +9,8 @@
  * real carrier. The battery has NO default drain: the reader enters their own measured figures. The figure says both
  * on its face.
  *
- * Use:   <Spread fig="fig-10-2a" … figure={PhoneSim} figureProps={{ mode: 'offline', route: { points: ['village-1', 'trig'] }, tasks: ['offline-ready'] }}>
- *        <Step fig="fig-10-2a" set={{ t: 40, showCoverage: true }}>
+ * Use:   <Spread fig="fig-9-2a" … figure={PhoneSim} figureProps={{ mode: 'offline', route: { points: ['village-1', 'trig'] }, tasks: ['offline-ready'] }}>
+ *        <Step fig="fig-9-2a" set={{ t: 40, showCoverage: true }}>
  * The canvas is LTR; Hebrew text stays outside it.
  *
  * ---------------------------------------------------------------------------------------------------------------

@@ -1,74 +1,56 @@
-# Terms first defined in lesson 9.4 (firing zones and coordination).
-# Verified facts: .claude/sources/facts-2026-12-10.md, Chapter 9 Addendum §9.4: [WP-FZ]/[HAM-FZ] (Regulation 125 "שטח
-# מסוגר", dry / wet / נתירים, signs and fences; SECONDARY), [IDF011] §1ו (מתא"ם), §1כ–כא (training areas), §9 (200 m,
-# approvals, scan for ordnance, sector boundaries), template p.52 (master map), §13ב(2)א (the navigator's map);
-# [JDN23] (minefields: barbed-wire fence, yellow-red signs); [MOE-AMMO], [MOE-FZ], [SRUG26] (ordnance).
-# The official text of Regulation 125 was not opened: "שטח מסוגר" is quoted through Wikipedia.
-- id: firing-zone
-  term: שטח אש
-  en: firing zone (military training area)
+# Terms first defined in lesson 9.4 (leading a group, a missing or injured participant).
+# Verified facts: .claude/sources/facts-2026-12-10.md, Chapter 9 Addendum §9.4: [TEY16 נספח יד 1, 5, 7, 8, 4ח] (single
+# file, guide in front, escort and medical escort at the back; a break in the column reported and the walk stopped;
+# counts before starting, after a halt and every hour; a pupil cut off sits and waits); [MAPBACK]/[YOUTH19 p.13] item 6
+# (the guide who walks first and sets the pace is not overtaken; wait at a trail junction for the sweep; an adult sweep;
+# a pupil cut off waits "במקומו בצמוד לשביל"; eye contact with the one ahead) and item 7 ("ספירה והתפקדות"); [CIRC
+# p.87] "יוגדר מוביל ומאסף".
+# Hebrew terms (addendum): מאסף, מוביל / המדריך המוביל, ספירה והתפקדות, נתק בטור / נתק בטיול, מנותק מהקבוצה are
+# attested. "ספירה" alone is not a fixed term (it appears as "ספירה והתפקדות"); "משתתף שנותק" is the course's wording
+# of "מנותק מהקבוצה". "Pace of the slowest" is NOT an Israeli rule.
+- id: group-leader
+  term: מדריך מוביל
+  en: group leader (the one who leads the column)
   definition: >-
-    שטח שהצבא מתאמן בו. לפי ויקיפדיה, בשטח אש יבש מותר לבצע תרגילי תנועה, ובשטח אש רטוב יחידה יכולה לבצע ירי חי לפי
-    מה שאושר; ו"נאסרת הכניסה לשטחים אלו על כל גורם שאיננו מתואם עם שלטונות הצבא". במנחה הניווט של צה״ל (מנחה 011)
-    שטח אש הוא אחד משני סוגי שטח האימונים. מטיילים נכנסים רק כשצה״ל מודיע שהשטח נפתח, ובתיאום מראש.
+    מי שהולך בראש הטור, מוביל את הקבוצה בדרך וקובע את קצב ההליכה. בתדריך של משרד החינוך: "איסור עקיפה של המדריך ההולך
+    ראשון והקובע את קצב ההליכה", ו"המתנה במפגש שבילים להגעת מאסף". המקורות לא קובעים לפי איזה קצב; ללכת בקצב של
+    האיטי ביותר הוא הנימוק של הקורס, לא כלל ישראלי.
   reject: []
   lesson: '9.4'
 
-- id: closed-area
-  term: שטח מסוגר
-  en: closed area (Regulation 125)
+- id: sweep
+  term: מאסף
+  en: sweep (back marker)
   definition: >-
-    שטח שמפקד צבאי הכריז עליו בצו לפי תקנה 125 לתקנות ההגנה (שעת חירום), 1945. לפי ויקיפדיה, כניסה אליו או יציאה ממנו
-    בלי היתר בכתב היא עבירה. זו המילה בתקנה: "שטח מסוגר", לא "שטח סגור" (את הנוסח הרשמי לא פתחנו). בקורס "אזור סגור"
-    הוא כל אזור שאסור להיכנס אליו בלי אישור: שטח אש, שטח מסוגר אחר, שדה מוקשים, אזור שנסגר זמנית.
+    מבוגר שמכיר את הדרך והולך אחרון בטור, כך שאף אחד לא נשאר מאחוריו. בטיולי בתי ספר המורה המלווה והמלווה הרפואי
+    הולכים בסוף הטור, ובתדריך של משרד החינוך: "קביעת מאסף מבוגר", והמוביל ממתין בכל מפגש שבילים עד שהמאסף מגיע.
   reject: []
   lesson: '9.4'
 
-- id: training-area
-  term: שטח אימונים
-  en: training area
+- id: head-count
+  term: ספירה (ספירה והתפקדות)
+  en: head count
   definition: >-
-    במנחה 011 של צה״ל: "אזור בעל גבולות מוגדרים בו נעשה שימוש כשטח אימונים (באש וביבש)". יש לו שני סוגים: שטח אש,
-    ושטח אזרחי ("שטח פתוח"), שאינו שטח אש ומתאמנים בו מעת לעת. גם ניווט בשטח אזרחי מתואם מול המתא״ם.
+    בדיקה שכל המשתתפים נמצאים, מול רשימה שמית. בחוזר משרד החינוך סופרים לפני תחילת ההליכה, אחרי חנייה ומדי שעה;
+    בתדריך גם "לאחר נקודות תורפה" ובהפסקות. ספירה מגלה שמישהו חסר רק אחרי שהוא חסר: כמה מוקדם, תלוי בכמה פעמים סופרים.
   reject: []
   lesson: '9.4'
 
-- id: target-area
-  term: אזור מטרות
-  en: target area
+- id: column-gap
+  term: נתק בטור
+  en: break in the column
   definition: >-
-    החלק בשטח אש שיורים אליו. לפי מנחה 011, בניווט בשטח אש נקודות וצירים נמצאים לפחות 200 מ׳ מאזור היעדים או המטרות
-    הידועים, והשטח הזה מסומן כאסור לתנועה במפת המאסטר ובמפות המנווטים. במפות של הקורס: מלבן כהה, וסביבו קו מקווקו של
-    200 מ׳.
+    מצב שבו חלק מהטור כבר לא רואה את מי שהולך לפניו. בחוזר משרד החינוך: "אם אירע נתק בטור הצועדים יש להעביר את הידיעה
+    מיד למדריך ולעצור את ההליכה". כל אחד שומר על קשר עין עם ההולך לפניו, ומי שאיבד אותו מדווח מיד.
   reject: []
   lesson: '9.4'
 
-- id: unexploded-ordnance
-  term: נפל
-  en: unexploded ordnance (UXO)
+- id: separated-participant
+  term: משתתף שנותק
+  en: separated participant
   definition: >-
-    תחמושת שנורתה ולא התפוצצה. לא נוגעים, לא מתקרבים, לא מזיזים ולא מצלמים מקרוב; מתרחקים, מרחיקים את האחרים ומדווחים
-    (משרד החינוך; הודעות דובר צה״ל כפי שדווחו בעיתונות): למשטרה (100), למרכז התיאום הפיקודי או לכוחות הביטחון. ביחידה, לפני ניווט בשטח אש
-    מוודאים שהשטח המוקצה לניווט נסרק ואין בו נפלים (מנחה 011).
-  reject: []
-  lesson: '9.4'
-
-- id: minefield
-  term: שדה מוקשים
-  en: minefield
-  definition: >-
-    שטח ממוקש. לפי הודעת דובר צה״ל כפי שדווחה בעיתונות, הוא מסומן בגדר תיל ובשילוט צהוב-אדום, ואסור לחצות את הגדר. משרד החינוך מזהיר ששטח
-    מגודר בלי שלט יכול להיות שדה מוקשים. במנחה 011 שדות המוקשים מופיעים במפת המאסטר של הניווט. במפה של 1:50,000 שדה
-    קטן הוא מילימטרים ספורים.
-  reject: []
-  lesson: '9.4'
-
-- id: training-coordination
-  term: מתא״ם
-  en: training coordination section (IDF)
-  definition: >-
-    במנחה 011 של צה״ל, המתא״ם הפיקודי הוא "מדור תיאום אימונים מרחבי, הממונה על ידי הפיקוד המרחבי, האחראי לבצע את פעולות
-    התיאום בין כל היחידות המתאמנות במרחב הפיקוד". מנהל הניווט מתאם מולו את שטח הניווט, ומדווחים לו (או לחמ״ל שטח האש)
-    על מפגעים. גם מטיילים מתאמים כניסה לשטח אש שנפתח מול המתא״ם של הפיקוד, בערוצים שבהודעת צה״ל העדכנית.
+    משתתף שמוצא את עצמו מנותק מהקבוצה. בחוזר משרד החינוך: "עליהם לשבת במקום ולהמתין עד שיגיעו מחלצים לאסוף אותם";
+    בתדריך: "עליו להמתין במקומו בצמוד לשביל". מי שנשאר ליד השביל נמצא על הדרך שבה יחפשו אותו; מי שממשיך ללכת מתרחק
+    ממנה.
   reject: []
   lesson: '9.4'

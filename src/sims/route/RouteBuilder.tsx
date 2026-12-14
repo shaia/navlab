@@ -63,7 +63,7 @@
  * Tasks added: clear-route (a route from the requirements' start to its end with no conflict), set-cutoff (the learner
  * types the cut-off, within 1 minute), two-controls (two control points marked on a clear route).
  *
- * MODE 'trails' (lesson 10.1; the panel is in CivilianPanels.tsx, the engine in src/terrain/trails.ts). Editable like
+ * MODE 'trails' (lesson 9.1; the panel is in CivilianPanels.tsx, the engine in src/terrain/trails.ts). Editable like
  * 'build'. The map shows the `trails` layer (fictional marked trails with their numbers, the nature reserve) unless
  * `layers` says otherwise. A leg may follow a marked trail as it follows a way: a trail id (trail-1 …) in `follow`
  * and in the leg's "how" select. In place of the leg table, the panel gives per leg the metres on a marked trail, on an
@@ -77,7 +77,7 @@
  * Task: trail-route (a route from the requirements' start to its end with no forbidden stretch and at least
  * minTrailPct percent on marked trails).
  *
- * MODE 'trip' (lesson 10.3; the panel is in CivilianPanels.tsx, the engine in src/terrain/trip.ts). Editable like
+ * MODE 'trip' (lesson 9.3; the panel is in CivilianPanels.tsx, the engine in src/terrain/trip.ts). Editable like
  * 'build'; the `trails` layer is on. The leg table stays, and under it the hike plan: start time, breaks, hikers, the
  * Naismith factor (a field, and the `factors` chips), region (north or south), the day (normal or hot) and the IMS
  * heat-load level (the six levels, verbatim). It shows the walking time (Naismith × factor), the finish and the two

@@ -8,7 +8,7 @@ test.describe('the home page', () => {
     await expect(page.locator('h1')).toHaveText('ניווט');
     await expect(page.locator('.chapters > li.chapter')).toHaveCount(chapters.length);
     await expect(page.locator('[data-lesson-id]')).toHaveCount(chapters.flatMap((c) => c.lessons).length);
-    for (const track of ['military', 'civilian'] as const) {
+    for (const track of ['civilian'] as const) {
       await expect(page.locator('.chapter').filter({ hasText: TRACK_LABEL[track] })).toHaveCount(chapters.filter((c) => c.track === track).length);
     }
   });

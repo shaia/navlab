@@ -15,7 +15,7 @@
  *   layers      a partial Layers (src/sims/map/draw.ts): which layers to draw. Default: all but hill shading and
  *               `areas` (the fictional training areas of chapter 9: firing zones, target areas with the 200 m buffer,
  *               minefields; only on the presets in src/terrain/military.ts; the legend lists them when it is on) and
- *               `trails` (chapter 10: the fictional marked trails, each in its colour with its number, and the nature
+ *               `trails` (chapter 9: the fictional marked trails, each in its colour with its number, and the nature
  *               reserve; only on the presets in src/terrain/trails.ts: hills, hills2, desert; off by default, and the
  *               legend lists them when it is on).
  *   tool        the active tool: 'pan' | 'ruler' | 'grid' | 'azimuth'. Default 'pan'.

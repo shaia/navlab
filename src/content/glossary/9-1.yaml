@@ -1,66 +1,70 @@
-# Terms first defined in lesson 9.1 (mils and the military נ״צ).
-# Verified facts: .claude/sources/facts-2026-12-10.md, Chapter 9 Addendum §9.1:
-#   mil rule: hamichlol "אלפית" ("'חוק האלפית' קובע כי אלפית לקילומטר = מטר"); [TM9254 5-8b] exact 0.982 m, error
-#     0.018 m; computed 2π·1000/6400 = 0.98175 m (src/terrain/military.ts MIL_EXACT_M_PER_KM).
-#   נ.צ: [IDF011] §1יא p.4 "נ.צ - נקודת ציון בניווט"; §3א(12); §8ח(3) codes on rocks or plates; נספח 4 columns.
-#   נדב״ר: [WP-NDBR] (SECONDARY, unsourced article); אלפבית צלילי: [WP-ALEPH] (SECONDARY).
-#   אותות קריאה: [IDF011] §19א p.21, §17ב p.20.
-# NOT attested: "תיקון באלפיות" is the course's own term. נדב״ר is not expanded (the sources used do not expand it).
-- id: mil-rule
-  term: חוק האלפית
-  en: mil rule (mil relation)
+# Terms first defined in lesson 9.1 (trail marking and trail-marking maps).
+# Verified facts: .claude/sources/facts-2026-12-10.md, §4 (the mark: 20 × 15 cm, three 5 cm columns; local colours
+# red/blue/green/black only identify the trail; purple/orange long regional trails; the National Trail white–blue–orange,
+# white higher = walking north; 1,088 km per SPNI 2025 via he.wikipedia), §1 (17 sheets), and the Chapter 9 Addendum
+# §9.1: [SPNI-GIS] (no statute; the ITC sets policy, SPNI marks; maps by SPNI and the Survey of Israel; ~9,000 km; about
+# half in reserves and national parks), [WP-SMS] (the map shows trails in their ground colour; marks on rocks and any
+# stable element; no fixed spacing), [TEY16 4.12.3] and [MAPBACK] (what counts as a marked trail), [INPA-S], [MAPBACK]
+# rule 1 (carry an up-to-date trail-marking map), [REG79] r.10 (walking in a reserve), [MAPBACK] rule 5 (reserves and
+# national parks). The framing of unmarked ways is the course's own (addendum 9.1, "Unmarked sections outside reserves").
+- id: trail-blaze
+  term: סימון שביל
+  en: trail blaze (trail mark)
   definition: >-
-    כלל האצבע "אלפית לקילומטר = מטר": זווית של אלפית אחת פורשת במרחק קילומטר כמטר אחד, ולכן רוחב במטרים ≈ אלפיות ×
-    קילומטרים. בחישוב מדויק אלפית פורשת בקילומטר 0.982 מ׳, כך שהכלל גבוה בכ-1.8 %, הרבה פחות מדיוק הקריאה של מצפן או
-    מד-זווית. הכלל נועד לזוויות קטנות: רוחב של עצם, מרחק מרוחב ידוע, סטייה מהקו.
+    הסימן הצבוע שמסמן שביל בשטח, "מלבן הסימון": מלבן בגובה 20 ס״מ וברוחב 15 ס״מ, משלוש עמודות אנכיות של 5 ס״מ.
+    העמודה האמצעית בצבע השביל, והצדדים בדרך כלל לבנים (לבן-צבע-לבן). הצבעים של שבילים מקומיים, אדום, כחול, ירוק
+    ושחור, רק מבחינים בין שבילים ואינם אומרים דבר על הקושי. הסימון צבוע בעיקר על סלעים, אבל גם על כל אלמנט יציב, ואין
+    מרחק קבוע בין סימון לסימון.
   reject: []
   lesson: '9.1'
 
-- id: mil-correction
-  term: תיקון באלפיות
-  en: bearing correction in mils
+- id: trail-marking-map
+  term: מפת סימון שבילים
+  en: trail-marking map
   definition: >-
-    שינוי הכיוון שמביא מנווט שסטה הצידה ישר אל סוף הרגל: המרחק הצידה במטרים, חלקי המרחק שנשאר בקילומטרים, נותן את
-    התיקון באלפיות (60 מ׳ הצידה כשנשארו 1.5 ק״מ: 40 אלפיות). מי שמימין לקו פונה שמאלה ומחסיר, מי שמשמאל פונה ימינה
-    ומוסיף. מתקנים כך רק כשיודעים כמה סטיתם ולאיזה צד. שם של הקורס.
+    מפה טופוגרפית שהשבילים המסומנים מודגשים בה בצבע הזהה לצבע הסימון בשטח, וממוספרים. לפי החברה להגנת הטבע (2021),
+    17 מפות בקנה מידה 1:50,000 מכסות את הארץ ומתעדכנות לפי השינויים בשטח; את המפות מפיקות החברה להגנת הטבע והמרכז
+    למיפוי ישראל. רשות הטבע והגנים ומשרד החינוך מבקשים לצאת לטיול עם מפת סימון שבילים מעודכנת של האזור.
   reject: []
   lesson: '9.1'
 
-- id: navigation-point
-  term: נ.צ (נקודת ציון בניווט)
-  en: numbered navigation point
+- id: marked-trail
+  term: שביל מסומן
+  en: marked trail
   definition: >-
-    במנחה 011 של צה״ל, "נ.צ - נקודת ציון בניווט": נקודה ממוספרת שהמפקד מחלק למנווטים, ושמסומנת בשטח בקוד שנכתב על
-    סלע או על לוחית. בהגעה אליה "דוקרים" נקודה או משאירים פתק עם השם, השעה ומספר הנ.צ, ובטופס השליטה רושמים את מספר
-    הנ.צ ואת שעת ההגעה. זה מספר ברשימה, לא קואורדינטה: הקואורדינטה של מקום היא הנ״צ.
+    לפי משרד החינוך (חוזר הטיולים, וגב מפת התכנון של 2020): שביל שהוועדה לשבילי ישראל סימנה, ושמופיע גם בשטח וגם
+    במפה; או שביל שרשות הטבע והגנים סימנה בשלטים ובחצים. קו במפה בלי סימון בשטח, או קו באפליקציה, אינו מספיק. את
+    המדיניות קובעת הוועדה לשבילי ישראל, ואת הסימון בפועל עושה החברה להגנת הטבע.
   reject: []
   lesson: '9.1'
 
-- id: radio-procedure
-  term: נדב״ר
-  en: radio voice procedure
+- id: national-trail
+  term: שביל ישראל
+  en: Israel National Trail
   definition: >-
-    לפי ויקיפדיה (ערך ללא מקורות, מקור משני): נוהל הדיבור "המקובל בצה״ל ובצבאות זרים לתקשורת באמצעות מכשירי קשר".
-    קריאה בנויה ממען הקריאה, הזדהות הפונה ("כאן"), ההודעה וסיום, עם מילות נוהל כמו "עבור", "סוף", "רות", "אמור שנית",
-    "המתן", "חיובי", "שלילי" ו"הקרא". לפי אותו ערך, מטרת הנוהל איננה הצפנה.
+    שביל ארצי שחוצה את הארץ לאורכה, 1,088 ק״מ לפי החברה להגנת הטבע (2025, דרך ויקיפדיה). הסימון שלו הוא שלושה פסים
+    אנכיים מדורגים, לבן, כחול וכתום (מימין לשמאל). כשהלבן גבוה יותר הולכים צפונה, וכשהכתום גבוה יותר הולכים דרומה.
+    לפי ויקיפדיה, במפת סימון שבילים הוא מסומן בוורוד.
   reject: []
   lesson: '9.1'
 
-- id: phonetic-alphabet
-  term: אלפבית צלילי
-  en: spelling (phonetic) alphabet
+- id: nature-reserve
+  term: שמורת טבע
+  en: nature reserve
   definition: >-
-    מילה קבועה לכל אות, כדי לאיית בקשר בלי שיתבלבלו באות: אלף, בועז, גימל, דוד, הגר, וו, זאב, חווה, טיח, יונה, כרמל,
-    לאה, משה, נשר, סמך, עין, פסל, ציפור, קורח, רות, שמיר, תלם. מקור משני (ויקיפדיה). כלל פומבי של צה״ל לאמירת ספרות
-    בקשר לא נמצא.
+    שטח שהחוק מגן עליו, ורשות הטבע והגנים מנהלת אותו. לפי תקנה 10 בתקנות שמורות הטבע (סדרים והתנהגות), התשל״ט-1979:
+    "לא יהלך אדם בתחום השמורה ולא יימצא בו אלא בדרכים ובשבילים שסומנו על ידי הרשות כמיועדים להולכי רגל". בשמורה
+    הולכים רק על שביל מסומן, אלא אם יש היתר. ההנחיות למטיילים בשמורות ובגנים הלאומיים אומרות אותו דבר.
   reject: []
   lesson: '9.1'
 
-- id: call-sign
-  term: אות קריאה (או״ק)
-  en: call sign
+- id: unmarked-way
+  term: דרך לא מסומנת
+  en: unmarked way (dirt road or path)
   definition: >-
-    השם שבו תחנה או חוליה נקראת ברשת הקשר, במקום שם אמיתי. לפי מנחה 011, לכל מנווט יש רשימה של כל אותות הקריאה של
-    החוליות המנווטות, ו"דף מנווט" עם תדרים, אותות קריאה ומספרי טלפון חיוניים.
+    דרך עפר או שביל שמופיעים במפה אבל אינם שביל מסומן. מחוץ לשמורות לא מצאנו איסור כללי בחוק ללכת בהם, אבל כל
+    המקורות הרשמיים ממליצים ללכת רק בשבילים מסומנים. המסגרת של הקורס (לא כלל רשמי): משלבים דרך כזאת עם שבילים
+    מסומנים רק מחוץ לשמורות ולגנים לאומיים, מחוץ לשטחי אש ולאזורים סגורים, בלי לחצות גדרות, ולא בקבוצה של תלמידים
+    או של נוער. ובכל מקרה דרך שבמפה, לא הליכה בשטח פתוח.
   reject: []
   lesson: '9.1'

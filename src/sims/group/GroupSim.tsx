@@ -1,16 +1,16 @@
 /**
- * GroupSim: lesson 10.4, leading a group. The map, zoomed on a path, with a column of walkers as numbered dots (the leader
+ * GroupSim: lesson 9.4, leading a group. The map, zoomed on a path, with a column of walkers as numbered dots (the leader
  * a diamond, the sweep a square), a time slider, the toggles of the model (the leader's pace, a sweep, waiting at
  * junctions), a head-count button, and, in the straggler scene, the place where one walker was last seen and a panel
  * where the reader orders the steps for a missing participant.
  *
  * THE GROUP IS A COURSE MODEL (src/terrain/group.ts; the numbers of the lesson come from scripts/group-facts.ts): it
  * illustrates a mechanism, it is not a procedure and not a measurement. "The pace of the slowest" is the course's
- * illustration, NOT an Israeli rule: the Israeli text says the leader sets the pace and is not overtaken (facts 10.4).
+ * illustration, NOT an Israeli rule: the Israeli text says the leader sets the pace and is not overtaken (facts 9.4).
  * THERE IS NO PROCEDURE TEXT IN THIS FILE: the steps for a missing participant are passed by the lesson as `steps`.
  *
- * Use:   <Spread fig="fig-10-4a" … figure={GroupSim} figureProps={{ route: { points: ['village-1', 'trig'], follow: ['path-1'] }, scene: 'straggler', steps: [...], tasks: ['count-found', 'procedure-order'] }}>
- *        <Step fig="fig-10-4a" set={{ t: 40, pace: 'own' }}>
+ * Use:   <Spread fig="fig-9-4a" … figure={GroupSim} figureProps={{ route: { points: ['village-1', 'trig'], follow: ['path-1'] }, scene: 'straggler', steps: [...], tasks: ['count-found', 'procedure-order'] }}>
+ *        <Step fig="fig-9-4a" set={{ t: 40, pace: 'own' }}>
  * The canvas is LTR; Hebrew text stays outside it.
  *
  * ---------------------------------------------------------------------------------------------------------------

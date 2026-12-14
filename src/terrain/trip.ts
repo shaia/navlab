@@ -1,5 +1,5 @@
 /**
- * Planning a hike (chapter 10, lesson 10.3): the daylight check, the water per person by each source side by side,
+ * Planning a hike (chapter 9, lesson 9.3): the daylight check, the water per person by each source side by side,
  * the heat-load warning, and the written route note. The route itself (its length, climb and Naismith time) comes
  * from src/terrain/route.ts and src/terrain/trails.ts; this module adds what the lesson adds on top of it.
  *
@@ -10,7 +10,7 @@
  *                 end about an hour before dark [TEY16 4.12.2]; the Nature and Parks Authority says to finish before
  *                 dark [MAPBACK r.4, IAS21]. The course takes "dark" to be the time of sunset: the figure is given the
  *                 sunset and does not model twilight (DARK_AFTER_SUNSET_MIN). Each rule is reported on its own line.
- *                 A civilian turnaround time is NOT sourced (facts addendum 10.3): the module has none.
+ *                 A civilian turnaround time is NOT sourced (facts addendum 9.3): the module has none.
  *               - Water per person by each source, never one number as "the Israeli rule":
  *                 · MoE [TEY16 4.16.2]: at least 1.5 L on a normal day, 3 L on a hot day, 4.5 L under heat load, for the
  *                   whole day including the drinking before and after the walk;

@@ -1,8 +1,8 @@
 /**
- * Group facts on a generated map, for writing lesson 10.4 (leading a group): the junctions of a path, a group walked along
+ * Group facts on a generated map, for writing lesson 9.4 (leading a group): the junctions of a path, a group walked along
  * it under the figure's toggles, the length of the column over time, who is at risk at a junction, and the straggler scene
  * with where and when a walker is separated and when a head count would show it. Every number a lesson, question or
- * workbook problem of 10.4 quotes from the figure comes from here (or from src/terrain/group.ts in a test). The group is a
+ * workbook problem of 9.4 quotes from the figure comes from here (or from src/terrain/group.ts in a test). The group is a
  * COURSE MODEL (constants at the top of src/terrain/group.ts): it illustrates a mechanism, it is not a procedure. "Pace of
  * the slowest" is the course's illustration, not an Israeli rule.
  *

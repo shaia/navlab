@@ -4,7 +4,7 @@
  * column is the trail's colour and the sides are white. The Israel National Trail (שביל ישראל) is three staggered
  * vertical stripes, white, blue and orange (right to left); white higher means walking north, orange higher means
  * walking south. The figure draws no turn, junction, start, end or side-path shapes: they are not sourced
- * (facts addendum 10.1, "Must NOT teach"), and it is the course's own drawing, not any published map's or mark's design.
+ * (facts addendum 9.1, "Must NOT teach"), and it is the course's own drawing, not any published map's or mark's design.
  *
  * Use:   <TrailBlaze marks={[{ colour: 'red' }, { colour: 'blue' }, { kind: 'national', north: true }]} caption="…" />
  *        <TrailBlaze kind="national" north={false} size={160} alt="…" />

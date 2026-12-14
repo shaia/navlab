@@ -10,7 +10,7 @@ export const objective = z.object({ id: z.string().regex(/^OBJ-\d+\.\d+-\d+$/), 
 
 export const lessonSchema = z.object({
     id: z.string().regex(/^\d+\.\d+$/),
-    chapter: z.number().int().min(0).max(10),
+    chapter: z.number().int().min(0).max(9),
     order: z.number().int().min(1),
     title: z.string(),
     subtitle: z.string().optional(),
@@ -331,4 +331,4 @@ export const workbookSchema = z.object({
   });
 
 /** End-of-chapter summary: what to remember and how to solve the chapter's problems. */
-export const summarySchema = z.object({ chapter: z.number().int().min(0).max(10), title: z.string() });
+export const summarySchema = z.object({ chapter: z.number().int().min(0).max(9), title: z.string() });

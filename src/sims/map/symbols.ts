@@ -27,7 +27,7 @@ export const MAP = {
   target: '#6e0d12',
   mineYellow: '#f2c200',
   mineRed: '#c1272d',
-  /** marked trails (chapter 10): the course's own colours for the four local trail colours, and the reserve's outline */
+  /** marked trails (chapter 9): the course's own colours for the four local trail colours, and the reserve's outline */
   trailRed: '#d12c2c',
   trailBlue: '#1f5fbf',
   trailGreen: '#2c8a3c',

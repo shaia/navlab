@@ -1,5 +1,5 @@
 /**
- * The phone on a hike (chapter 10, lesson 10.2): where a phone has a cell signal, what an offline map covers, how long
+ * The phone on a hike (chapter 9, lesson 9.2): where a phone has a cell signal, what an offline map covers, how long
  * a battery lasts on the reader's own numbers, a recorded track and a location message. Everything here is a COURSE
  * MODEL: it teaches the questions to ask, it is not a measurement of any network or any phone.
  *

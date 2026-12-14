@@ -1,10 +1,10 @@
 /**
- * The civilian modes of RouteBuilder (chapter 10): the panels under the map and the drawing they need.
+ * The civilian modes of RouteBuilder (chapter 9): the panels under the map and the drawing they need.
  *
- *   TrailsPanel   mode 'trails' (lesson 10.1): the route's legs against the marked trails and the nature reserve
+ *   TrailsPanel   mode 'trails' (lesson 9.1): the route's legs against the marked trails and the nature reserve
  *                 (src/terrain/trails.ts): per leg the metres on a marked trail, on an unmarked way and cross-country,
  *                 every forbidden stretch (inside the reserve and not on a marked trail), and a total line.
- *   TripPanel     mode 'trip' (lesson 10.3): the hike plan (src/terrain/trip.ts): the inputs, the finish time and the
+ *   TripPanel     mode 'trip' (lesson 9.3): the hike plan (src/terrain/trip.ts): the inputs, the finish time and the
  *                 two daylight rules, the water by each source side by side with the course's suggestion, the heat-load
  *                 warning, and the written route note.
  *   tripFacts     every number the trip panel shows, in one object (also read by the tasks in RouteBuilder).

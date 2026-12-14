@@ -3,8 +3,8 @@
  *
  * Land navigation for Hebrew-speaking learners who study alone (the user's decisions of 2026-12-10, in
  * .claude/plan.md): a shared core (chapters 1–8) in the order a navigator learns the craft, from reading a map to
- * navigating with the map closed, and two tracks: a military module (chapter 9, pre-army and IDF style) and a
- * civilian module (chapter 10, hikers and youth movements). The maps of exercises and questions are generated
+ * navigating with the map closed, and a civilian track (chapter 9, hikers and youth movements). A military track
+ * (pre-army and IDF style) was written and dropped on 2026-12-14. The maps of exercises and questions are generated
  * (src/terrain/); real map excerpts appear in lessons as examples only.
  *
  * Objectives live here, not only in lesson front matter, so that the question banks of every chapter can exist
@@ -30,14 +30,14 @@ export interface PlannedLesson {
   enrichment?: boolean;
 }
 
-export type Track = 'core' | 'military' | 'civilian';
+export type Track = 'core' | 'civilian';
 
 export interface Chapter {
   n: number;
   title: string;
   /** one line under the chapter title on the contents page */
   blurb: string;
-  /** the core, or one of the two tracks */
+  /** the core, or the civilian track */
   track: Track;
   /** kept for the platform (infi2lab): a chapter outside the core path, labelled so on the contents page */
   beyondSyllabus?: boolean;
@@ -52,7 +52,7 @@ const L = (id: string, title: string, texts: string[], extra: { enrichment?: boo
   ...extra,
 });
 
-export const TRACK_LABEL: Record<Track, string> = { core: 'ליבה', military: 'מסלול צבאי', civilian: 'מסלול אזרחי' };
+export const TRACK_LABEL: Record<Track, string> = { core: 'ליבה', civilian: 'מסלול אזרחי' };
 
 export const chapters: Chapter[] = [
   {
@@ -305,47 +305,23 @@ export const chapters: Chapter[] = [
   },
   {
     n: 9,
-    track: 'military',
-    title: 'מודול צבאי',
-    blurb: 'אלפיות, נ״צ וקשר בצבא, ההכנה הצבאית לניווט ואישור ציר, ניווט לילה מבצעי, ושטחי אש ותיאום.',
-    lessons: [
-      L('9.1', 'אלפיות ונ״צ בשפה הצבאית', [
-        'לעבוד באלפיות: להמיר ממעלות, למדוד ולתקן',
-        'למסור ולקבל מיקום בקשר ובכתב, ולהבחין בין נ״צ כקואורדינטה לבין נ.צ כנקודה ממוספרת',
-      ]),
-      L('9.2', 'ההכנה הצבאית לניווט ואישור ציר', [
-        'להכין את מה שמנווט מגיש: ציר על מפה או שקף, שקף בטיחות וטבלת נקודות עם שעות ושעת גג',
-        'לעבור אישור ציר ותחקיר לפני ניווט, בסדר הבדיקה של מנחה הניווט של צה״ל',
-      ]),
-      L('9.3', 'ניווט לילה מבצעי', [
-        'לתכנן ניווט לילה עם נקודות בקרה ועם זמנים',
-        'להבחין בין שקט והסתרה כעיקרון מבצעי לבין כללי התאורה והבטיחות באימון',
-      ]),
-      L('9.4', 'שטחי אש ותיאום', [
-        'לזהות במפה שטחי אש ואזורים סגורים',
-        'לתאם ניווט באזור אימונים ולדווח כנדרש',
-      ]),
-    ],
-  },
-  {
-    n: 10,
     track: 'civilian',
     title: 'מודול אזרחי',
     blurb: 'סימון שבילים בישראל, אפליקציות ניווט, תכנון טיול ודיווח, וניווט עם קבוצה.',
     lessons: [
-      L('10.1', 'סימון שבילים ומפות סימון', [
+      L('9.1', 'סימון שבילים ומפות סימון', [
         'לקרוא סימון שבילים בשטח ובמפת סימון שבילים',
         'לתכנן מסלול על שבילים מסומנים, ולדעת איפה מותר ללכת גם בדרכים לא מסומנות ואיפה אסור',
       ]),
-      L('10.2', 'אפליקציות ניווט', [
+      L('9.2', 'אפליקציות ניווט', [
         'להשתמש באפליקציית מפות לתכנון מסלול, לניווט ולשיתוף מיקום',
         'להכין את הטלפון לטיול: מפות לא מקוונות, סוללה וגיבוי',
       ]),
-      L('10.3', 'תכנון טיול ובטיחות', [
+      L('9.3', 'תכנון טיול ובטיחות', [
         'לתכנן טיול: מסלול, זמנים, מים, ציוד ומזג אוויר',
         'לדווח על מסלול ולדעת למי פונים בחירום ומה מוסרים',
       ]),
-      L('10.4', 'ניווט עם קבוצה', [
+      L('9.4', 'ניווט עם קבוצה', [
         'להוביל קבוצה בניווט: קצב, ספירה, חלוקת תפקידים ומאסף',
         'לנהל אירוע של משתתף שנעדר או נפגע',
       ]),

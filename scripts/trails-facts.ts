@@ -1,6 +1,6 @@
 /**
- * Facts for chapter 10 (the civilian module), part A: the fictional marked trails and nature reserves of each
- * generated map, and the check of a route against them. Every number a chapter 10 lesson, question or workbook
+ * Facts for chapter 9 (the civilian module), part A: the fictional marked trails and nature reserves of each
+ * generated map, and the check of a route against them. Every number a chapter 9 lesson, question or workbook
  * problem states about trails comes from here (or from src/terrain/trails.ts in a test), never from eyeballing.
  *
  *   npx tsx scripts/trails-facts.ts trails hills                 # each trail: colour, number, length, climb, segments, ends; the reserve and what is inside

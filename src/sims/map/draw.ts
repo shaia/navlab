@@ -3,7 +3,7 @@
  * water, ways, buildings and points, the grid, then names. Each layer can be switched off, so a lesson can show
  * only contours, or the map without its grid. The `areas` layer (fictional firing zones, target areas with their
  * 200 m buffer, minefields: src/terrain/military.ts) is off by default and drawn over the points, under the names.
- * The `trails` layer (chapter 10: fictional marked trails in their colour with a white casing and a number, and the
+ * The `trails` layer (chapter 9: fictional marked trails in their colour with a white casing and a number, and the
  * nature reserve as a green outline with its name: src/terrain/trails.ts) is off by default; the trails are drawn over
  * the ways, under the points, and their numbers and the reserve's name over the points.
  */
@@ -35,7 +35,7 @@ export interface Layers {
   divides: boolean;
   /** the fictional training areas of chapter 9 (src/terrain/military.ts): firing zones, target areas, minefields */
   areas: boolean;
-  /** the fictional marked trails and nature reserve of chapter 10 (src/terrain/trails.ts) */
+  /** the fictional marked trails and nature reserve of chapter 9 (src/terrain/trails.ts) */
   trails: boolean;
 }
 

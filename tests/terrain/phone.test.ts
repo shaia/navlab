@@ -217,7 +217,7 @@ describe("timeline", () => {
   });
 });
 
-describe('a plan that runs out (lesson 10.2)', () => {
+describe('a plan that runs out (lesson 9.2)', () => {
   it('60 % at 15 %/h for 5 h: the phone dies after 4 h; a plan that lasts has no death time', () => {
     const p = batteryPlan({ startPct: 60, drainPctPerHour: 15, hours: 5, reservePct: 20 });
     expect(p.endPct).toBeLessThan(0);

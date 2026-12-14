@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { freezeSteps, hydrated, inked, progress } from './helpers';
 
 /**
- * Chapter 10, part A (trails, the trail blaze, the trip planner), on the dev pages: the `trails` layer and its
+ * Chapter 9, part A (trails, the trail blaze, the trip planner), on the dev pages: the `trails` layer and its
  * legend on /dev/map/, the trail marks on /dev/trail/, and the route builder's modes 'trails' and 'trip' on /dev/route/.
  */
 

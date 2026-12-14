@@ -1,5 +1,5 @@
 /**
- * Marked trails and nature reserves on the generated maps (chapter 10, the civilian track), and the check of a route
+ * Marked trails and nature reserves on the generated maps (chapter 9, the civilian track), and the check of a route
  * against them: how much of each leg lies on a marked trail, on an unmarked way, or cross-country, and which stretches
  * lie inside a nature reserve off every marked trail.
  *
@@ -9,7 +9,7 @@
  *               polygon. A route is a RoutePlan (src/terrain/route.ts) whose legs are straight, follow a way, or
  *               follow a marked trail (a trail id in `follow`).
  *   Dynamics    - What counts as marked: a trail that is marked on the ground and appears on the map [TEY16 4.12.3,
- *                 MAPBACK; addendum 10.1]. Every trail here is drawn on the map by the `trails` layer, so every
+ *                 MAPBACK; addendum 9.1]. Every trail here is drawn on the map by the `trails` layer, so every
  *                 trail here is marked. The colour only tells trails apart (§4); two trails of one colour never
  *                 come within SAME_COLOUR_GAP_M of each other (§4: colours are chosen so that trails of the same
  *                 colour do not meet). The colours are the four local colours red, blue, green and black.
@@ -21,7 +21,7 @@
  *                 new footpath). All data below is the course's own invention and names no real trail.
  *               - Nature reserves: fictional polygons; the course's data below says which trails run in them.
  *                 Walking inside a reserve is allowed only on marked trails [REG79 r.10, SPNI-GIS p.23, MAPBACK r.5,
- *                 addendum 10.1]. The model applies this to every route: a stretch inside a reserve that is not on a
+ *                 addendum 9.1]. The model applies this to every route: a stretch inside a reserve that is not on a
  *                 marked trail is forbidden, whether it is a dirt road, an unmarked path or open ground.
  *               - Route check, per leg: the walked path (the straight segment, or the way or trail between the
  *                 projections of the leg's ends, within SNAP_TO_WAY) is cut into intervals of SAMPLE_M metres. An
@@ -35,7 +35,7 @@
  *               side paths, junction marks (not sourced), real reserve borders. Whether a dirt road is open to
  *               walkers outside a reserve is the lesson's business: the check only says it is not a marked trail.
  *               Outside reserves no source forbids leaving a marked trail, but every official source advises
- *               staying on one [INPA-S, INPA-B, addendum 10.1]; the check reports shares, it does not approve
+ *               staying on one [INPA-S, INPA-B, addendum 9.1]; the check reports shares, it does not approve
  *               unmarked sections.
  *   Valid when  Legs within the sheet (≤ 7.5 km); reserve polygons simple.
  *   Failure     A leg planned along a trail or way whose ends are more than SNAP_TO_WAY metres from it is walked

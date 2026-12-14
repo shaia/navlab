@@ -1,9 +1,9 @@
 /**
- * A group walking in single file along a path (chapter 10, lesson 10.4, leading a group): how a column stretches, what
+ * A group walking in single file along a path (chapter 9, lesson 9.4, leading a group): how a column stretches, what
  * the leader's pace, a sweep (מאסף) at the rear, waiting at junctions and head counts do to it, and how a walker is
  * separated at a junction. Everything here is a COURSE MODEL for an illustration: it shows the mechanism, it is not a
  * procedure, a rule or a measurement of real groups. The lessons quote only what the Israeli sources say (facts file,
- * Chapter 10 addendum, 10.4); the toggle "pace of the slowest" is the course's illustration, not an Israeli rule (the
+ * Chapter 9 addendum, 9.4); the toggle "pace of the slowest" is the course's illustration, not an Israeli rule (the
  * MoE text says the leader sets the pace and may not be overtaken). No procedure text lives in this module.
  *
  * MODEL SPECIFICATION
@@ -42,7 +42,7 @@
  *                 guide for anyone: the model does not let others follow them. They do not stop to wait: the MoE advice
  *                 for a walker who is cut off is a lesson matter, not part of the simulation.
  *               - Head counts: at the times k × countEveryMin (default COUNT_EVERY_MIN_DEFAULT, the MoE's "every hour",
- *                 facts 10.4) and on arrival, the count is the number of walkers still on the route. The model counts
+ *                 facts 9.4) and on arrival, the count is the number of walkers still on the route. The model counts
  *                 at those moments without simulating the halt itself; a walker only late is counted present.
  *               - The straggler scene: one walker slower than the rest (STRAGGLER_SPEED_FRAC of Naismith's pace, by
  *                 default the last), pace 'own', no sweep, no waiting. The first at-risk walker is reported with: where
@@ -89,7 +89,7 @@ export const SPACING_M = 3;
 export const CONTACT_M = 100;
 /** Eye and head height of a walker for the sight line, metres. */
 export const HUMAN_HEIGHT_M = 1.7;
-/** Head counts every this many minutes by default (the MoE's "every hour": facts 10.4). */
+/** Head counts every this many minutes by default (the MoE's "every hour": facts 9.4). */
 export const COUNT_EVERY_MIN_DEFAULT = 60;
 /** Simulation step, minutes. */
 export const DT_MIN = 0.1;
